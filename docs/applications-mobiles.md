@@ -132,6 +132,12 @@ La liste des transactions du mois : icône et couleur de la catégorie, coche si
 transaction est pointée, libellé, date et montant (vert pour un crédit, rouge pour une
 dépense de plus de 100 €).
 
+Sur iPhone, comme dans le portail, un badge **Mensuelle** suit la date des transactions
+**récurrentes** du mois (salaire, loyer, abonnements, factures), retrouvées par le serveur
+environ une fois par mois vers le même jour (voir
+[`GET /transaction/recurring`](api.md#get-transactionrecurring)). Avec un serveur antérieur
+à octobre 2026, les transactions s'affichent sans badge.
+
 ![Transactions du mois dans l'app Android](assets/mobile/android-transactions.png){ loading=lazy }
 { .mobile-screens }
 
