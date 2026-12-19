@@ -54,9 +54,7 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
-    # Off until carbure.org moves from carbure-org/Carbure to this repository: set the
-    # repository variable PAGES_DEPLOY to true once Pages is enabled here
-    if: github.event_name != 'pull_request' && vars.PAGES_DEPLOY == 'true'
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
