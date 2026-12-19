@@ -4,6 +4,10 @@ Documentation de [Carbure](https://github.com/carbure-org/Carbure), le gestionna
 du foyer libre et auto-hébergé, publiée sur **[carbure.org](https://carbure.org/)**
 (anglais sous [/en/](https://carbure.org/en/)).
 
+Ce site est à la fois la **documentation des fonctionnalités** pour l'utilisateur et la
+**spécification de référence** du projet (serveur, portail, API, applications mobiles) :
+une évolution de comportement d'un dépôt Carbure met à jour la page concernée ici.
+
 Site [MkDocs](https://www.mkdocs.org/) avec le thème Material et mkdocs-static-i18n :
 chaque page française `docs/page.md` a sa traduction anglaise `docs/page.en.md`
 (vérifié en CI par `tools/check-docs-english.sh`) ; les titres anglais gardent les ancres
