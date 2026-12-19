@@ -17,7 +17,7 @@ appliquez-les depuis le bandeau du portail ou avec `php tools/migrate.php`. Sur 
 la mise à jour du paquet s'en charge (voir [YunoHost](yunohost.md#mettre-a-jour-carbure)).
 Sauvegardez la base avant chaque mise à jour.
 
-## 1.14.0 — à paraître
+## 1.14.0 — 19 décembre 2026
 
 **Nouveautés**
 
