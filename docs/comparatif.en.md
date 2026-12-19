@@ -2,6 +2,9 @@
 title: "Comparison of self-hosted budget managers"
 description: "Carbure compared with Firefly III, Actual Budget, Kresus, Sure and ezBookkeeping: bank connection, budgets, mobile apps and AI agent."
 icon: material/scale-balance
+# The wide tables take the room of the left menu
+hide:
+  - navigation
 ---
 
 # Comparison
@@ -25,6 +28,8 @@ advanced analysis and the import of almost every file format (ezBookkeeping).
   neither budgets nor a bank connection.
 
 ✅ yes · ⚠️ partly · ➖ no
+
+<div class="comparison" markdown>
 
 ## Hosting { #hebergement }
 
@@ -74,6 +79,8 @@ advanced analysis and the import of almost every file format (ezBookkeeping).
 |---|---|---|---|---|---|---|
 | REST API | ✅ JWT, OpenAPI | ✅ OAuth2 | ⚠️ JavaScript API | ⚠️ internal | ✅ OpenAPI | ✅ HTTP API, tokens |
 | Built-in MCP server for AI agents | ✅ read-only, OAuth for Claude | ➖ community servers | ➖ community servers | ➖ | ✅ read and write, OAuth | ✅ read, adding transactions |
+
+</div>
 
 !!! note "Sources"
     Based on each project's documentation, as of October 2026. Spotted a mistake or an omission?

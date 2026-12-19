@@ -427,3 +427,54 @@
 .md-tabs {
   background-color: #8E1428;
 }
+
+/* ===== Comparison tables (comparatif) ===== */
+
+/* Seven columns read without scrolling sideways: the tables take the whole width of the
+   page (its left menu is hidden) and their columns share it, the text wrapping in them.
+   On a phone there is no room for seven columns: the table scrolls, its first column
+   (the criterion) stays in view. */
+.md-typeset .comparison .md-typeset__table {
+  display: block;
+}
+
+.md-typeset .comparison table:not([class]) {
+  font-size: 0.68rem;
+  hyphens: auto;
+}
+
+.md-typeset .comparison table:not([class]) th,
+.md-typeset .comparison table:not([class]) td {
+  padding: 0.6em 0.7em;
+}
+
+@media screen and (min-width: 60em) {
+  .md-typeset .comparison table:not([class]) {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .md-typeset .comparison table:not([class]) th:first-child {
+    width: 17%;
+  }
+}
+
+/* Until the page is wide enough, its table of contents gives its room to the tables */
+@media screen and (min-width: 60em) and (max-width: 76.234375em) {
+  .md-main__inner:has(.comparison) .md-sidebar--secondary {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 59.984375em) {
+  .md-typeset .comparison table:not([class]) th:first-child,
+  .md-typeset .comparison table:not([class]) td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 7.5rem;
+    background-color: var(--md-default-bg-color);
+    box-shadow: inset -1px 0 0 var(--md-typeset-table-color);
+  }
+}

@@ -2,6 +2,9 @@
 title: "Comparatif des gestionnaires de budget auto-hébergés"
 description: "Carbure comparé à Firefly III, Actual Budget, Kresus, Sure et ezBookkeeping : connexion bancaire, budgets, applications mobiles et agent IA."
 icon: material/scale-balance
+# The wide tables take the room of the left menu
+hide:
+  - navigation
 ---
 
 # Comparatif
@@ -26,6 +29,8 @@ formats de fichiers (ezBookkeeping).
   MCP. Il n'a ni budgets ni connexion bancaire.
 
 ✅ oui · ⚠️ en partie · ➖ non
+
+<div class="comparison" markdown>
 
 ## Hébergement
 
@@ -75,6 +80,8 @@ formats de fichiers (ezBookkeeping).
 |---|---|---|---|---|---|---|
 | API REST | ✅ JWT, OpenAPI | ✅ OAuth2 | ⚠️ API JavaScript | ⚠️ interne | ✅ OpenAPI | ✅ API HTTP, jetons |
 | Serveur MCP intégré pour les agents IA | ✅ lecture seule, OAuth pour Claude | ➖ serveurs communautaires | ➖ serveurs communautaires | ➖ | ✅ lecture et écriture, OAuth | ✅ lecture, ajout de transactions |
+
+</div>
 
 !!! note "Sources"
     D'après la documentation de chaque projet, en octobre 2026. Une erreur ou un oubli ?
