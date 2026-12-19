@@ -56,7 +56,7 @@ voit : chaque membre connecté lit toutes les données du foyer (voir
 |---|---|
 | **Utilisateur** | Transactions, Budget, Insights, Tendances, Tags ; **Agent IA** et **Mon profil** dans le menu utilisateur |
 | **Lecture seule** | Les mêmes onglets que l'utilisateur, en consultation : le portail ne lui propose aucune modification des données du foyer (ni saisie, import, sélection, pointage, catégorisation, date, commentaire, tags ou découpage d'une transaction ; ni budget, copie du mois précédent, tag, ou insight ajouté, déplacé ou masqué) et le détail d'une transaction s'affiche en texte. Le serveur les refuse de toute façon (message « Votre compte est en lecture seule »). Il gère son propre profil, sa double authentification, ses appareils, ses notifications, ses jetons d'accès et ses alertes d'insight. Un badge **Lecture seule** le rappelle à côté de son nom |
-| **Administrateur** | En plus : Règles, Comptes, et le menu **Administration** (Utilisateurs, Appareils, Catégories, Synchro, Push mobile, Agent IA, Logs, Paramètres, Sauvegarde, Purge, Lab) ; ajout et modification des insights ; activation du serveur MCP ; mise à jour de la base de données |
+| **Administrateur** | En plus : Règles, Comptes, et le menu **Administration** (Utilisateurs, Appareils, Catégories, Synchro, Push mobile, Agent IA, Logs, Sauvegarde, Purge, Lab, Paramètres) ; ajout et modification des insights ; activation du serveur MCP ; mise à jour de la base de données |
 
 Les pages d'administration (Règles, Catégories, Comptes, Utilisateurs) et les onglets
 Insights et Agent IA suivent la même présentation : un en-tête avec le titre et l'aide, et
@@ -399,10 +399,14 @@ Catégorisation automatique : une transaction qui remplit les conditions d'une r
 sa catégorie (voir les [règles de catégorisation](fonctionnalites.md#regles-de-categorisation)).
 
 - **Affichage** : deux vues, la dernière choisie est retenue par le navigateur.
-  **Par catégorie** (par défaut) range les règles comme l'onglet Catégories (dépenses,
-  revenus, hors budget, puis chaque catégorie suivie de ses sous-catégories) ; chaque règle
-  garde son numéro, sa place dans l'ordre d'application. **Par priorité** les liste dans cet
-  ordre. Une règle qui vise une catégorie parente est signalée (« Catégorie parente :
+  **Par catégorie** (par défaut) présente l'arbre des catégories, comme un explorateur de
+  fichiers (dépenses, revenus, hors budget, puis chaque catégorie suivie de ses
+  sous-catégories) : chaque catégorie se replie et affiche son nombre de règles (celles de
+  ses sous-catégories comprises), **Tout déplier** / **Tout replier** agissent sur toutes,
+  et le navigateur retient celles repliées (tout est déplié pendant un filtre). Les règles
+  y sont des pastilles qui gardent leur numéro, leur place dans l'ordre d'application ;
+  **+ Règle** sur une sous-catégorie ouvre l'éditeur avec cette catégorie choisie.
+  **Par priorité** les liste dans cet ordre. Une règle qui vise une catégorie parente est signalée (« Catégorie parente :
   choisissez une sous-catégorie ») : une règle donne une catégorie sans sous-catégorie.
 - **Liste des règles** (numérotées), filtrable par texte ou par catégorie :
   une règle simple s'affiche par son mot-clé (« LOYER → Logement », avec son montant s'il
@@ -415,16 +419,17 @@ sa catégorie (voir les [règles de catégorisation](fonctionnalites.md#regles-d
 - **Interrupteur** de chaque règle : la désactive (« Désactivée », barrée) ou la réactive,
   ce qui l'applique aussitôt à l'historique.
 - **+** : ajout d'une règle dans une modale, ouverte aussi depuis la suggestion de règle
-  d'une transaction (son libellé en mot-clé, sélectionné pour être raccourci) :
+  d'une transaction (son libellé en mot-clé, sélectionné pour être raccourci). Elle suit
+  deux étapes numérotées, ① les conditions puis ② la catégorie :
   - **Conditions** : une ligne par condition (champ libellé, montant ou sens ; comparaison ;
     valeur), **Ajouter une condition** (10 au plus), la corbeille d'une ligne la retire ;
   - avec plusieurs conditions, **La règle s'applique quand** toutes les conditions sont
-    remplies ou au moins une ;
+    remplies ou au moins une (les conditions sont alors reliées par « et » ou « ou ») ;
   - la **catégorie** : le sélecteur affiche l'icône, la couleur et le parent de chaque
     catégorie, regroupées par type (dépenses, revenus, hors budget), avec une recherche ;
   - l'**aperçu**, mis à jour dès que la saisie s'arrête : le nombre de transactions que les
     conditions reconnaissent, combien sont déjà dans la catégorie, et les 5 plus récentes ;
-  - **Règle active** et **Envoyer une notification** (voir plus bas).
+  - les interrupteurs **Règle active** et **Envoyer une notification** (voir plus bas).
 - **Resynchroniser** : applique toutes les règles à toutes les transactions de la base,
   déjà catégorisées comprises, et affiche le nombre de transactions recatégorisées. Créer ou
   modifier une règle l'applique aussi immédiatement à tout l'historique, sauf aux
@@ -626,6 +631,8 @@ sont modifiables — `log_level`, `log_retention_days`, `savings_category`, `pub
 listes, des interrupteurs et des champs vérifiés par le serveur ; les autres portent un
 cadenas. Les réglages modifiés sont surlignés ; la barre du bas les enregistre ou les
 annule. Le fichier précédent est gardé en `prod.ini.bak` (`GET`/`PUT /system/config`).
+Sous la clé d'un réglage, **Par défaut : x** donne la valeur qui s'applique quand le
+fichier ne le définit pas (voir [Configuration](configuration.md)).
 
 Le mot de passe SMTP (`smtp_password`) n'est jamais affiché : on en saisit un nouveau pour
 le remplacer. Dans la section **Emails (SMTP)**, **Envoyer un email de test** envoie un

@@ -46,8 +46,15 @@ upgrade of the package takes care of them (see
   household; the tab shows a preview of it on a made-up transaction. It is a signal, not a
   verdict; nothing about the instance is sent.
 - A new sub-category takes the color of its parent category.
-- **Rules by category**: the Rules tab sorts the rules by category, like the Categories
-  tab; the **By priority** view keeps the order of application and changes it.
+- **Rules by category**: the Rules tab shows the rules in the tree of the categories,
+  foldable like a file explorer (**Unfold all** / **Fold all**), with a **+ Rule** button
+  on each sub-category; the **By priority** view keeps the order of application and
+  changes it.
+- **Rule editor** redesigned: two numbered steps (the conditions, then the category),
+  conditions joined by "and" / "or", a highlighted preview and options as switches.
+- **Administration → Settings**: the default value of a setting missing from the
+  configuration file is shown. The tab moves to the end of the Administration menu, and
+  the **Lab** tab is easier to read.
 - **Search by amount**: an amount typed in the search (`42,50`, `-42.5`) finds the
   transactions of this amount; a whole amount (`42`) the ones from 42.00 to 42.99.
 - The **Administration** menu no longer has an **API** tab: the API documentation
@@ -76,6 +83,13 @@ upgrade of the package takes care of them (see
   received, in green, instead of 0.
 - **Local network over HTTP**: the login no longer loops when `public_url` is in HTTPS.
 - **AI agent (MCP)**: the refusal of the token in the URL points to OAuth.
+- **After an upgrade**, the browser no longer mixes the portal files of two versions
+  (broken display until the cache is cleared): they are revalidated at each load.
+- **Settings**: a setting missing from the configuration file (`log_level`,
+  `woob_transactions`, `woob_logging`, `woob_debug`, `woob_auto_update`) takes its default
+  value instead of stopping the load or the sync; `update_check` not set no longer shows
+  as off.
+- The search bar no longer shows a double outline when it has the focus.
 
 **Security**
 
@@ -121,6 +135,8 @@ upgrade of the package takes care of them (see
   login screen.
 - **API scripts and clients**: the `is_admin` field of the users is deprecated, `role`
   decides. `is_admin` is still returned (derived from the role) and accepted by `POST|PUT /user`.
+- **Installation without Docker**: add `add_header Cache-Control "no-cache";` to the
+  `/portal/` block of nginx (see [Configure the web server](installation.md#2-configurer-le-serveur-web)).
 - Seven migrations: `2026-11-25_transaction_account`, `2026-11-27_user_tokens_valid_after`,
   `2026-11-28_user_role`, `2026-11-29_category_rule`, `2026-12-18_user_drop_is_admin`,
   `2026-12-18_bank_account_balance` and `2026-12-18_balance_alert`.
