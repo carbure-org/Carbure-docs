@@ -1,6 +1,6 @@
 {#-
   Theme override of the sitemap of mkdocs-static-i18n: every page with its language links
-  (x-default = French), without the pages marked `noindex: true` and without the build date
+  (x-default = the French page), without the pages marked `noindex: true` and without the build date
   and change frequency, which would claim that every page changes every day.
 -#}
 <?xml version="1.0" encoding="UTF-8"?>
@@ -14,10 +14,20 @@
     {%- endif %}
     <url>
         <loc>{{ file.page.canonical_url | e }}</loc>
+    {#- The page of the other language is not built yet when this one is written: its
+        address comes from its file, as in the plugin's own template -#}
     {%- for i18n_locale, i18n_file in file.alternates.items() %}
-        <xhtml:link rel="alternate" hreflang="{{ i18n_locale }}" href="{{ i18n_file.page.canonical_url | e }}"/>
-        {%- if loop.first %}
-        <xhtml:link rel="alternate" hreflang="x-default" href="{{ i18n_file.page.canonical_url | e }}"/>
+        {%- if i18n_file.page and i18n_file.page.canonical_url %}
+            {%- set i18n_href = i18n_file.page.canonical_url %}
+        {%- elif i18n_file.url == "./" %}
+            {%- set i18n_href = config.site_url %}
+        {%- else %}
+            {%- set i18n_href = config.site_url ~ i18n_file.url %}
+        {%- endif %}
+        <xhtml:link rel="alternate" hreflang="{{ i18n_locale }}" href="{{ i18n_href | e }}"/>
+        {#- x-default is the French page, in the entries of the English pages too -#}
+        {%- if i18n_locale == "fr" %}
+        <xhtml:link rel="alternate" hreflang="x-default" href="{{ i18n_href | e }}"/>
         {%- endif %}
     {%- endfor %}
     </url>
