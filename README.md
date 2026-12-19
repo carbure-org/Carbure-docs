@@ -24,6 +24,7 @@ mkdocs serve        # http://127.0.0.1:8000/
 | `docs/` | pages (FR + EN), images, `.well-known/` (liens universels des apps iOS et Android) |
 | `mkdocs.yml` | configuration du site |
 | `overrides/` | surcharges du thème Material et hooks MkDocs |
+| `specs/` | spécifications internes des projets (non publiées) : [`specs/ios/`](specs/ios/) pour l'app iOS |
 | `.github/workflows/docs.yml` | construction (`--strict`) et déploiement sur GitHub Pages |
 
 L'historique vient du dépôt [carbure-org/Carbure](https://github.com/carbure-org/Carbure),
