@@ -37,9 +37,10 @@
   <link rel="icon" href="{{ config.theme.favicon | url }}">
 {% endblock %}
 
-{#- Home page: its own title, not "Carbure" alone; other pages: "<title> - Carbure" -#}
+{#- Home page: its own title, not "Carbure" alone; other pages: "<title> - Carbure". The
+    English home page (/en/) is not MkDocs' homepage: it is matched by its address -#}
 {% block htmltitle %}
-  {% if page and page.is_homepage and page.meta and page.meta.title %}
+  {% if page and (page.is_homepage or page.url == "en/") and page.meta and page.meta.title %}
     <title>{{ page.meta.title }}</title>
   {% else %}
     {{ super() }}
@@ -48,7 +49,8 @@
 
 {% block extrahead %}
   {% set share_title = page.meta.title if page and page.meta and page.meta.title else (page.title | striptags if page and page.title else config.site_name) %}
-  {% if page and not page.is_homepage %}
+  {% set is_home = page and (page.is_homepage or page.url == "en/") %}
+  {% if page and not is_home %}
     {% set share_title = share_title ~ " - " ~ config.site_name %}
   {% endif %}
   {% set share_description = page.meta.description if page and page.meta and page.meta.description else config.site_description %}
@@ -71,7 +73,7 @@
   <meta name="twitter:title" content="{{ share_title }}">
   <meta name="twitter:description" content="{{ share_description }}">
   <meta name="twitter:image" content="{{ share_image }}">
-  {% if page and page.is_homepage %}
+  {% if is_home %}
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -82,13 +84,14 @@
         "image": {{ share_image | tojson }},
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Linux, Docker, Synology DSM, YunoHost, Android, iOS",
-        "inLanguage": ["fr", "en"],
+        "inLanguage": {{ config.theme.language | tojson }},
         "isAccessibleForFree": true,
         "license": "https://opensource.org/licenses/MIT",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
         "author": { "@type": "Person", "name": "Ludovic Toinel", "url": "https://ludovic.toinel.com" },
         "codeRepository": {{ config.repo_url | tojson }},
-        "sameAs": [{{ config.repo_url | tojson }}]
+        "downloadUrl": [{{ config.extra.app_store_url | tojson }}, {{ config.extra.play_store_url | tojson }}, {{ ("https://hub.docker.com/r/" ~ config.extra.docker_image) | tojson }}],
+        "sameAs": [{{ config.repo_url | tojson }}, "https://www.youtube.com/@carbure-org", {{ config.extra.facebook_url | tojson }}, {{ config.extra.app_store_url | tojson }}, {{ config.extra.play_store_url | tojson }}]
       }
     </script>
   {% endif %}
