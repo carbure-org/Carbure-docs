@@ -49,8 +49,16 @@ Sauvegardez la base avant chaque mise à jour.
   un aperçu sur une transaction fictive. C'est un signal, pas un verdict ; rien sur
   l'instance n'est envoyé.
 - Une nouvelle sous-catégorie prend la couleur de sa catégorie parente.
-- **Règles par catégorie** : l'onglet Règles range les règles par catégorie, comme l'onglet
-  Catégories ; la vue **Par priorité** garde l'ordre d'application et le change.
+- **Règles par catégorie** : l'onglet Règles présente les règles dans l'arbre des
+  catégories, repliable comme un explorateur de fichiers (**Tout déplier** / **Tout
+  replier**), avec un bouton **+ Règle** sur chaque sous-catégorie ; la vue **Par priorité**
+  garde l'ordre d'application et le change.
+- **Éditeur de règle** repensé : deux étapes numérotées (les conditions, puis la
+  catégorie), des conditions reliées par « et » / « ou », un aperçu mis en avant et des
+  options en interrupteurs.
+- **Administration → Paramètres** : la valeur par défaut d'un réglage absent du fichier de
+  configuration est affichée. L'onglet passe en dernier dans le menu Administration, et
+  l'onglet **Labo** est plus lisible.
 - **Recherche par montant** : un montant tapé dans la recherche (`42,50`, `-42.5`) trouve
   les transactions de ce montant ; un montant entier (`42`) celles de 42,00 à 42,99.
 - Le menu **Administration** n'a plus d'onglet **API** : la documentation de l'API
@@ -81,6 +89,13 @@ Sauvegardez la base avant chaque mise à jour.
   le montant reçu, en vert, au lieu de 0.
 - **Réseau local en HTTP** : la connexion ne boucle plus quand `public_url` est en HTTPS.
 - **Agent IA (MCP)** : le refus du jeton dans l'URL renvoie vers OAuth.
+- **Après une mise à jour**, le navigateur ne mélange plus les fichiers du portail de deux
+  versions (affichage cassé jusqu'à vider le cache) : ils sont revalidés à chaque chargement.
+- **Paramètres** : un réglage absent du fichier de configuration (`log_level`,
+  `woob_transactions`, `woob_logging`, `woob_debug`, `woob_auto_update`) prend sa valeur
+  par défaut au lieu d'arrêter le chargement ou la synchronisation ; `update_check` non
+  défini n'apparaît plus désactivé.
+- La barre de recherche n'affiche plus un double contour quand elle a le focus.
 
 **Sécurité**
 
@@ -126,6 +141,8 @@ Sauvegardez la base avant chaque mise à jour.
   revient à son écran de connexion.
 - **Scripts et clients de l'API** : le champ `is_admin` des utilisateurs est obsolète, `role`
   fait foi. `is_admin` est encore renvoyé (déduit du rôle) et accepté par `POST|PUT /user`.
+- **Installation sans Docker** : ajoutez `add_header Cache-Control "no-cache";` au bloc
+  `/portal/` de nginx (voir [Configurer le serveur web](installation.md#2-configurer-le-serveur-web)).
 - Sept migrations : `2026-11-25_transaction_account`, `2026-11-27_user_tokens_valid_after`,
   `2026-11-28_user_role`, `2026-11-29_category_rule`, `2026-12-18_user_drop_is_admin`,
   `2026-12-18_bank_account_balance` et `2026-12-18_balance_alert`.

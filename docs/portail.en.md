@@ -56,7 +56,7 @@ signed-in member reads all the household data (see
 |---|---|
 | **User** | Transactions, Budget, Insights, Trends, Tags; **AI agent** and **My profile** in the user menu |
 | **Read-only** | The same tabs as the user, for consultation: the portal offers them no change to the household data (no entry, import, selection, checking, categorization, date, comment, tags or split of a transaction; no budget, copy of the previous month, tag, or insight added, moved or hidden) and the detail of a transaction is shown as text. The server refuses those changes anyway (message "Your account is read-only"). They manage their own profile, two-factor authentication, devices, notifications, access tokens and insight alerts. A **Read-only** badge next to their name is a reminder |
-| **Administrator** | In addition: Rules, Accounts, and the **Administration** menu (Users, Devices, Categories, Sync, Mobile push, AI agent, Logs, Settings, Backup, Purge, Lab); adding and editing insights; enabling the MCP server; database update |
+| **Administrator** | In addition: Rules, Accounts, and the **Administration** menu (Users, Devices, Categories, Sync, Mobile push, AI agent, Logs, Backup, Purge, Lab, Settings); adding and editing insights; enabling the MCP server; database update |
 
 The administration pages (Rules, Categories, Accounts, Users) and the
 Insights and AI agent tabs share the same layout: a header with the title and the help, and
@@ -391,9 +391,13 @@ Automatic categorization: a transaction that meets the conditions of a rule gets
 category (see the [categorization rules](fonctionnalites.md#regles-de-categorisation)).
 
 - **Display**: two views, the browser remembers the last one chosen. **By category**
-  (the default) sorts the rules like the Categories tab (expenses, incomes, off-budget, then
-  each category followed by its sub-categories); every rule keeps its number, its place in
-  the order of application. **By priority** lists them in that order. A rule that targets a
+  (the default) shows the tree of the categories, like a file explorer (expenses, incomes,
+  off-budget, then each category followed by its sub-categories): each category folds and
+  shows its number of rules (those of its sub-categories included), **Unfold all** / **Fold
+  all** act on all of them, and the browser remembers the folded ones (everything is
+  unfolded while filtering). The rules are chips there that keep their number, their place
+  in the order of application; **+ Rule** on a sub-category opens the editor with that
+  category chosen. **By priority** lists them in that order. A rule that targets a
   parent category is flagged ("Parent category: pick a sub-category"): a rule gives a
   category without sub-categories.
 - **List of the rules** (numbered), filterable by text or category: a
@@ -407,16 +411,17 @@ category (see the [categorization rules](fonctionnalites.md#regles-de-categorisa
 - **Switch** of each rule: disables it ("Disabled", struck through) or enables it again,
   which applies it at once to the history.
 - **+**: adds a rule in a modal, also opened from the rule suggestion of a transaction (its
-  label as the keyword, selected to be shortened):
+  label as the keyword, selected to be shortened). It follows two numbered steps, ① the
+  conditions then ② the category:
   - **Conditions**: one line per condition (field label, amount or direction; comparison;
     value), **Add a condition** (10 at most), the trash of a line removes it;
   - with several conditions, **The rule applies when** every condition is met or at least
-    one;
+    one (the conditions are then joined by "and" or "or");
   - the **category**: the picker shows the icon, the color and the parent of each category,
     grouped by type (expenses, income, off-budget), with a search;
   - the **preview**, updated as soon as the typing stops: the number of transactions the
     conditions match, how many are already in the category, and the 5 most recent ones;
-  - **Rule enabled** and **Send a notification** (see below).
+  - the **Rule enabled** and **Send a notification** switches (see below).
 - **Resynchronize**: applies every rule to every transaction of the database,
   including those already categorized, and shows the number of recategorized transactions. Creating or
   editing a rule also applies it immediately to the whole history, except to the
@@ -613,6 +618,8 @@ can be edited — `log_level`, `log_retention_days`, `savings_category`, `public
 lists, switches and fields checked by the server; the others carry a
 padlock. Changed settings are highlighted; the bottom bar saves or
 discards them. The previous file is kept as `prod.ini.bak` (`GET`/`PUT /system/config`).
+Under the key of a setting, **Default: x** gives the value that applies when the file does
+not set it (see [Configuration](configuration.md)).
 
 The SMTP password (`smtp_password`) is never shown: you type a new one to
 replace it. In the **Emails (SMTP)** section, **Send a test email** sends an
