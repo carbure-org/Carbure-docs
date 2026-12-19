@@ -1,0 +1,37 @@
+{#-
+  Theme override: Material's tabs, with an icon before the title of each tab. The icon is
+  found by the first page of the tab, without the /en/ prefix, so that it does not depend on
+  the language. Same icons as the sections of the left menu (docs/stylesheets/extra.css).
+-#}
+{% set tab_icons = {
+  "": "material/home-outline",
+  "fonctionnalites/": "material/compass-outline",
+  "installation/": "material/rocket-launch-outline",
+  "portail/": "material/book-open-page-variant-outline",
+  "architecture/": "material/wrench-outline",
+  "faq/": "material/lifebuoy",
+} %}
+<nav class="md-tabs" aria-label="{{ lang.t('tabs') }}" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      {% for nav_item in nav.items %}
+        {#- Jinja: a variable set inside a loop is kept only through a namespace -#}
+        {% set ns = namespace(first=nav_item) %}
+        {% for _ in range(3) %}
+          {% if ns.first.children %}{% set ns.first = ns.first.children | first %}{% endif %}
+        {% endfor %}
+        {% set first = ns.first %}
+        {% set key = first.url[3:] if first.url.startswith("en/") else first.url %}
+        {% set icon = tab_icons.get(key) %}
+        <li class="md-tabs__item{% if nav_item.active %} md-tabs__item--active{% endif %}">
+          <a href="{{ first.url | url }}" class="md-tabs__link">
+            {% if icon %}
+              <span class="md-tabs__icon" aria-hidden="true">{% include ".icons/" ~ icon ~ ".svg" %}</span>
+            {% endif %}
+            {{ nav_item.title }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</nav>
