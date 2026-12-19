@@ -32,6 +32,10 @@ relu à chaque requête), sauf le conteneur Docker pour `SYNC_INTERVAL`.
     précédent est gardé en `prod.ini.bak`. Le serveur web doit pouvoir écrire le fichier ;
     sinon la page est en lecture seule.
 
+    Sous chaque clé, la page indique la valeur appliquée quand le fichier ne la définit pas
+    (« Par défaut : 15 ») : un champ vide montre cette valeur en grisé, un interrupteur ou une
+    liste non définis sont affichés dans leur état par défaut.
+
     Les autres réglages — base de données, secrets, `woob_path` (commande exécutée par le
     serveur), `regex_label` (qui change les identifiants des transactions), chemins de
     fichiers — sont affichés mais ne se changent que sur le serveur.
@@ -43,7 +47,7 @@ ce fichier (voir [Réglages en base](#reglages-en-base)).
 
 | Clé | Valeurs | Description |
 |---|---|---|
-| `log_level` ✏️ | `debug`, `info`, `warning`, `error` | Niveau minimal des logs (`data/logs/carbure_AAAAMMJJ.log`). En `debug`, les erreurs PHP sont affichées et les réponses JSON indentées, et les données du foyer sont journalisées (voir [Sécurité](securite.md#donnees-sensibles)). |
+| `log_level` ✏️ | `debug`, `info`, `warning`, `error` | Niveau minimal des logs (`data/logs/carbure_AAAAMMJJ.log`) ; `info` par défaut, `warning` dans une nouvelle installation. En `debug`, les erreurs PHP sont affichées et les réponses JSON indentées, et les données du foyer sont journalisées (voir [Sécurité](securite.md#donnees-sensibles)). |
 | `log_retention_days` ✏️ | `0` à `3650` | Nombre de jours de conservation des fichiers de log ; les plus anciens sont supprimés à la fin de la synchronisation bancaire. `0` (ou absent) : conservés indéfiniment. `90` dans une nouvelle installation. |
 | `development` | `true` / `false` | Indicateur de mode développement, écrit à `false` par l'assistant (sans effet actuellement) |
 | `demo` | `true` / `false` | Instance de démonstration (écrit par l'image `ltoinel/carbure:demo`) : l'écran de connexion affiche le compte public de la démo. Absent par défaut ; jamais sur une instance avec de vraies données |
@@ -93,10 +97,10 @@ transaction importée.
 | Clé | Description |
 |---|---|
 | `woob_path` | Commande woob : binaire local (`/usr/bin/woob`), conteneur (`docker run -v …:/root/ ltoinel/woob:3.7 woob`) ou, dans l'image Docker, `env HOME=/data/woob woob` (variable `CARBURE_WOOB_PATH`) |
-| `woob_transactions` ✏️ | Nombre d'opérations demandées par appel (`--count`) |
+| `woob_transactions` ✏️ | Nombre d'opérations demandées par appel (`--count`) ; `100` par défaut |
 | `woob_logging` ✏️ | Niveau de log de woob, sur sa sortie d'erreur (jamais dans un fichier) : `debug` (`--debug`), `info` (`--verbose`), `warning` (par défaut), `error`/`critical` (`--quiet`) |
-| `woob_debug` ✏️ | `true` pour lancer woob en `--debug` (prioritaire sur `woob_logging`), journaliser sa sortie complète et l'afficher dans le journal de synchronisation du portail (administrateurs) |
-| `woob_auto_update` ✏️ | `true` pour laisser woob mettre à jour ses modules (`--auto-update`, une fois le dépôt de woob approuvé, voir [Sécurité](securite.md)) |
+| `woob_debug` ✏️ | `false` par défaut. `true` pour lancer woob en `--debug` (prioritaire sur `woob_logging`), journaliser sa sortie complète et l'afficher dans le journal de synchronisation du portail (administrateurs) |
+| `woob_auto_update` ✏️ | `true` (par défaut) pour laisser woob mettre à jour ses modules (`--auto-update`, une fois le dépôt de woob approuvé, voir [Sécurité](securite.md)) |
 | `woob_relabel` ✏️ | `false` par défaut. `true` : quand un module woob change le libellé de transactions déjà synchronisées (une correction du module), la synchronisation donne le nouveau libellé à la transaction enregistrée au lieu de l'enregistrer une seconde fois. Une transaction reçue au libellé inconnu remplace la seule transaction du même compte, de même date réelle et de même montant que la banque n'envoie plus ; catégorie, tags et pointage sont gardés. S'il y en a plusieurs (deux paiements du même montant le même jour), rien n'est deviné. Risque : deux vraies transactions distinctes du même montant le même jour, dont une seule est encore envoyée, seraient confondues |
 | `woob_2fa_wait` ✏️ | Synchronisation planifiée : secondes d'attente (0 à 300, 15 par défaut) avant de resynchroniser un compte dont la banque demande une validation dans son application |
 | `woob_2fa_retries` ✏️ | Synchronisation planifiée : nombre de nouvelles tentatives après cette demande (0 à 5, 1 par défaut ; 0 pour ne pas réessayer) |
@@ -149,9 +153,9 @@ aucun email n'est envoyé. Le client SMTP est intégré à Carbure (aucune dépe
 | Clé | Description |
 |---|---|
 | `smtp_host` ✏️ | Nom du serveur SMTP (vide = emails désactivés) |
-| `smtp_port` ✏️ | Port : `587` (STARTTLS), `465` (TLS) ou `25` |
-| `smtp_encryption` ✏️ | `none`, `starttls` (passage en TLS après la connexion) ou `tls` (TLS dès la connexion) ; le certificat du serveur est toujours vérifié |
-| `smtp_auth` ✏️ | `none`, `plain` ou `login` |
+| `smtp_port` ✏️ | Port : `587` (STARTTLS), `465` (TLS) ou `25` ; par défaut, celui du chiffrement choisi |
+| `smtp_encryption` ✏️ | `none` (par défaut), `starttls` (passage en TLS après la connexion) ou `tls` (TLS dès la connexion) ; le certificat du serveur est toujours vérifié |
+| `smtp_auth` ✏️ | `none` (par défaut), `plain` ou `login` |
 | `smtp_username` ✏️ | Identifiant du compte SMTP |
 | `smtp_password` ✏️ | Mot de passe du compte SMTP : secret, jamais affiché ni journalisé ; dans le portail, on saisit seulement un nouveau mot de passe pour le remplacer (sans `"`, `\`, `$` ni retour à la ligne) |
 | `smtp_from` ✏️ | Adresse d'expédition des emails |

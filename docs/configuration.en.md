@@ -31,6 +31,10 @@ Git and must never be published. After a manual change, nothing needs to be rest
     is kept as `prod.ini.bak`. The web server must be able to write the file; otherwise
     the page is read-only.
 
+    Under each key, the page gives the value that applies when the file does not set it
+    ("Default: 15"): an empty field shows this value greyed out, a switch or a list not set
+    is shown in its default state.
+
     The other settings — database, secrets, `woob_path` (command run by the server),
     `regex_label` (which changes transaction identifiers), file paths — are displayed but
     can only be changed on the server.
@@ -42,7 +46,7 @@ this file (see [Settings in the database](#reglages-en-base)).
 
 | Key | Values | Description |
 |---|---|---|
-| `log_level` ✏️ | `debug`, `info`, `warning`, `error` | Minimum log level (`data/logs/carbure_YYYYMMDD.log`). In `debug`, PHP errors are displayed and JSON responses are indented, and household data is logged (see [Security](securite.md#donnees-sensibles)). |
+| `log_level` ✏️ | `debug`, `info`, `warning`, `error` | Minimum log level (`data/logs/carbure_YYYYMMDD.log`); `info` by default, `warning` in a new installation. In `debug`, PHP errors are displayed and JSON responses are indented, and household data is logged (see [Security](securite.md#donnees-sensibles)). |
 | `log_retention_days` ✏️ | `0` to `3650` | Number of days log files are kept; older ones are deleted at the end of the bank sync. `0` (or missing): kept forever. `90` in a new installation. |
 | `development` | `true` / `false` | Development mode flag, written as `false` by the wizard (currently has no effect) |
 | `demo` | `true` / `false` | Demo instance (written by the `ltoinel/carbure:demo` image): the login screen shows the public demo account. Missing by default; never on an instance with real data |
@@ -92,10 +96,10 @@ transaction.
 | Key | Description |
 |---|---|
 | `woob_path` | woob command: local binary (`/usr/bin/woob`), container (`docker run -v …:/root/ ltoinel/woob:3.7 woob`) or, in the Docker image, `env HOME=/data/woob woob` (`CARBURE_WOOB_PATH` variable) |
-| `woob_transactions` ✏️ | Number of operations requested per call (`--count`) |
+| `woob_transactions` ✏️ | Number of operations requested per call (`--count`); `100` by default |
 | `woob_logging` ✏️ | woob log level, on its error output (never in a file): `debug` (`--debug`), `info` (`--verbose`), `warning` (default), `error`/`critical` (`--quiet`) |
-| `woob_debug` ✏️ | `true` to run woob with `--debug` (takes precedence over `woob_logging`), log its full output and show it in the portal sync log (administrators) |
-| `woob_auto_update` ✏️ | `true` to let woob update its modules (`--auto-update`, once the woob repository is trusted, see [Security](securite.md)) |
+| `woob_debug` ✏️ | `false` by default. `true` to run woob with `--debug` (takes precedence over `woob_logging`), log its full output and show it in the portal sync log (administrators) |
+| `woob_auto_update` ✏️ | `true` (default) to let woob update its modules (`--auto-update`, once the woob repository is trusted, see [Security](securite.md)) |
 | `woob_relabel` ✏️ | `false` by default. `true`: when a woob module changes the label of transactions already synchronized (a fix of the module), the synchronization gives the new label to the saved transaction instead of saving it a second time. A transaction received with an unknown label replaces the one transaction of the same account, real date and amount that the bank no longer sends; category, tags and checking are kept. If there are several (two payments of the same amount the same day), nothing is guessed. Risk: two real distinct transactions of the same amount the same day, only one of which is still sent, would be merged |
 | `woob_2fa_wait` ✏️ | Scheduled sync: seconds to wait (0 to 300, 15 by default) before re-syncing an account whose bank asks for approval in its app |
 | `woob_2fa_retries` ✏️ | Scheduled sync: number of retries after this request (0 to 5, 1 by default; 0 to not retry) |
@@ -148,9 +152,9 @@ is sent. The SMTP client is built into Carbure (no dependency).
 | Key | Description |
 |---|---|
 | `smtp_host` ✏️ | SMTP server name (empty = emails disabled) |
-| `smtp_port` ✏️ | Port: `587` (STARTTLS), `465` (TLS) or `25` |
-| `smtp_encryption` ✏️ | `none`, `starttls` (upgrade to TLS after connecting) or `tls` (TLS from the start of the connection); the server certificate is always verified |
-| `smtp_auth` ✏️ | `none`, `plain` or `login` |
+| `smtp_port` ✏️ | Port: `587` (STARTTLS), `465` (TLS) or `25`; by default, the one of the chosen encryption |
+| `smtp_encryption` ✏️ | `none` (default), `starttls` (upgrade to TLS after connecting) or `tls` (TLS from the start of the connection); the server certificate is always verified |
+| `smtp_auth` ✏️ | `none` (default), `plain` or `login` |
 | `smtp_username` ✏️ | SMTP account username |
 | `smtp_password` ✏️ | SMTP account password: a secret, never displayed or logged; in the portal, you only enter a new password to replace it (without `"`, `\`, `$` or line breaks) |
 | `smtp_from` ✏️ | Sender address of the emails |
