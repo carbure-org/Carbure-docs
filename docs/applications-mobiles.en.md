@@ -127,6 +127,12 @@ The list of the month's transactions: category icon and color, a check mark if t
 transaction is checked, label, date and amount (green for a credit, red for an expense
 over 100 €).
 
+On iPhone, as in the portal, a **Monthly** badge follows the date of the **recurring**
+transactions of the month (salary, rent, subscriptions, bills), found by the server about
+once a month around the same day (see
+[`GET /transaction/recurring`](api.md#get-transactionrecurring)). With a server older than
+October 2026, the transactions show without badge.
+
 ![Transactions of the month in the Android app](assets/mobile/android-transactions.png){ loading=lazy }
 { .mobile-screens }
 
