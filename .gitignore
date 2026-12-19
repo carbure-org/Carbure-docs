@@ -1,0 +1,7 @@
+# Build output of MkDocs
+site/
+# Bytecode of the MkDocs hooks (overrides/hooks/)
+__pycache__/
+.venv/
+# Downloads of the privacy plugin
+.cache/

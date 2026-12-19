@@ -10,7 +10,7 @@ repo_name: carbure-org/Carbure
 copyright: >-
   Copyright &copy; 2023-2026 <a href="https://ludovic.toinel.com">Ludovic Toinel</a>
   · Logiciel libre sous <a href="https://github.com/carbure-org/Carbure/blob/main/LICENSE">licence MIT</a>
-edit_uri: edit/main/docs/
+edit_uri: https://github.com/carbure-org/Carbure-docs/edit/main/docs/
 
 theme:
   name: material
