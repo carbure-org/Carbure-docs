@@ -47,19 +47,19 @@ Transactions, budgets, overviews and notifications of the month.*
 | Installation | In-browser wizard (database, schema, administrator), nginx + PHP-FPM Docker image with woob, automatic or one-click database updates |
 | Synchronization | Upcoming transactions and history via woob, for all accounts or a single one, real-time progress (SSE), date and result of each account's last synchronization, schedulable daily synchronization, strong authentication validated from the portal |
 | Statement import | Bank files (OFX/QFX, QIF, CSV, CAMT.053), preview of new transactions, already known ones and probable duplicates before importing, categorization by the rules |
-| Accounts | Connected banks (several logins for the same bank, readable name, deletion) and their followed accounts, picked among those woob finds and nameable; update of woob's bank modules from the portal |
-| Transactions | Monthly list, picker of the months with transactions, label search with total, similar transactions, checking (verified / unverified), manual categorization with a rule suggestion, source bank and account, permanent deletion |
+| Accounts | Connected banks (several logins for the same bank, readable name, deletion) and their followed accounts, picked among those woob finds and nameable, their balance at the last synchronization on the home page; editable and encrypted credentials; update of woob's bank modules from the portal |
+| Transactions | Monthly list, picker of the months with transactions, label or amount search with total, similar transactions, checking (verified / unverified), manual categorization with a rule suggestion, source bank and account, permanent deletion |
 | Recurring transactions | Automatic detection of monthly transactions (salary, rent, subscriptions, bills), “Monthly” badge, list of those expected this month |
 | Budgets | Monthly flow (Sankey diagram income → expenses, savings, what is left), monthly summary, budget per category with remaining amount or overrun, parent category equal to the sum of its subcategories or to its own amount, transactions of a category, copy of the previous month's budgets |
 | Trends | Debit, credit, off-budget, planned budget and savings (“Epargne” category) over 3, 6 or 12 months, comparison with another period |
-| Categorization | Hierarchical categories (icon, color), keyword rules applied at each synchronization or on demand, notification on a rule |
+| Categorization | Hierarchical categories (icon, color), keyword rules or rules with conditions (label, amount, direction), applied in the chosen order at each synchronization or on demand, arranged in the category tree, notification on a rule |
 | Insights | Monthly indicators defined by a guarded SQL query, yearly history |
 | Mobile apps | Native iPhone and Android apps: transactions of the month, checking and categorization, budgets (editable), overviews, trends over 24 months, synchronization, Face ID / fingerprint, two-factor authentication, theme synced with the profile |
-| Notifications | Push on the iPhone and Android apps (Carbure Push service: APNs, FCM) and email (SMTP), chosen by each user and for each type: result of a synchronization, new expense above its threshold, transaction of a watched rule, monthly budget reached |
+| Notifications | Push on the iPhone and Android apps (Carbure Push service: APNs, FCM) and email (SMTP), chosen by each user and for each type: result of a synchronization, new expense above its threshold, transaction of a watched rule, monthly budget reached, balance of an account below or above an amount |
 | AI agents | Read-only MCP server, enabled by an administrator; Claude (web, Desktop, mobile) connected through OAuth without a token, other agents with an access token with a validity period |
-| Users | User and administrator profiles, language (fr, en, es, it, de, pt), theme, alert thresholds, notification channels, devices, last sign-in, lockout after 5 failed sign-ins |
+| Users | User, read-only and administrator profiles, language (fr, en, es, it, de, pt), theme, alert thresholds, notification channels, devices, last sign-in, lockout after 5 failed sign-ins, sign-out from every device |
 | Display | Light or dark theme (follows the system, or picked in one click), increased contrast and system forced colors, WCAG AA accessibility, portal installable as an app |
-| Administration | Users, server settings (including email sending, with a test email), filterable logs, scheduled synchronization command, one-click database update |
+| Administration | Users, devices of the instance, server settings (including email sending, with a test email), filterable logs, scheduled synchronization command, one-click database update, experimental options (Lab: transactions flagged by [ScamPrint](https://github.com/carbure-org/Carbure-ScamPrint)) |
 
 ## Where to start? { #par-ou-commencer }
 

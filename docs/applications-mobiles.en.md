@@ -120,6 +120,10 @@ insights), showing each step; if it fails, **Retry** restarts the loading.
   those to review.
 - **Tab bar**: **Transactions** (with their count), **Budget** and **Insights**. Changing
   the month reloads all three.
+- **Tablet**: on an Android tablet, the content is centered on the screen.
+- **Read-only member**: they see the same screens, but the app offers them no change
+  (check-off, category, budget, synchronization), which the server would refuse anyway
+  (see [The household](fonctionnalites.md#le-foyer)).
 
 ### Transactions { #transactions }
 
@@ -209,7 +213,8 @@ Leaving the screen interrupts it.
 ![Budgets in dark theme in the Android app](assets/mobile/android-mode-sombre.png){ loading=lazy }
 { .mobile-screens }
 
-**About** shows the app version; **Logout** closes the session after confirmation.
+**Share Carbure**, in the menu, sends the app's link to your contacts through the phone's
+share sheet. **About** shows the app version; **Logout** closes the session after confirmation.
 
 ## Siri shortcuts (iPhone) { #raccourcis-siri }
 

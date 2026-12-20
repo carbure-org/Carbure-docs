@@ -22,8 +22,8 @@ three differences: it is **free with no restriction**, **without ads**, and your
 | Source code | ✅ open source, MIT license | ➖ | ➖ |
 | iPhone and Android apps | ✅ native, free | ✅ | ✅ |
 | Budgets per category, trends | ✅ | ✅ | ✅ |
-| Categorization rules | ✅ your keywords, suggested after a manual choice | ⚠️ automatic, customizable | ⚠️ automatic, customizable |
-| Household of several people | ✅ shared accounts, each with their own sign-in | ⚠️ | ⚠️ |
+| Categorization rules | ✅ your keywords or conditions (label, amount), suggested after a manual choice | ⚠️ automatic, customizable | ⚠️ automatic, customizable |
+| Household of several people | ✅ shared accounts, each with their own sign-in, read-only profile | ⚠️ | ⚠️ |
 | Custom indicators | ✅ SQL [insights](insights.md) | ➖ | ➖ |
 | AI agent (Claude, ChatGPT…) | ✅ built-in [MCP server](mcp.md) | ➖ | ➖ |
 | Installation | Self-hosted (Docker, Synology, YunoHost) | Nothing to install | Nothing to install |

@@ -16,7 +16,7 @@ them from the banner of the portal or with `php tools/migrate.php`. On YunoHost,
 upgrade of the package takes care of them (see
 [YunoHost](yunohost.md#mettre-a-jour-carbure)). Back up the database before every upgrade.
 
-## 1.14.0 — upcoming { #1140-a-paraitre }
+## 1.14.0 — December 19, 2026 { #1140-19-decembre-2026 }
 
 **Features**
 

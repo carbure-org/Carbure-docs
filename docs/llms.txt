@@ -1,6 +1,6 @@
 # Carbure
 
-> Carbure is a free, open source (MIT) and self-hosted household budget manager. It fetches the transactions of French banks automatically with woob, categorizes them with keyword rules, and shows budgets, the money flow of the month, trends and insights in a Vue 3 web portal, in iPhone and Android apps, and to AI agents through a read-only MCP server. It runs with Docker, on a Synology NAS or on YunoHost; the data stays on your own server.
+> Carbure is a free, open source (MIT) and self-hosted household budget manager. It fetches the transactions of French banks automatically with woob, shows their balances, categorizes them with rules (keywords or conditions on label, amount and direction), and shows budgets, the money flow of the month, trends and insights in a Vue 3 web portal, in iPhone and Android apps, and to AI agents through a read-only MCP server. It runs with Docker, on a Synology NAS or on YunoHost; the data stays on your own server.
 
 - Source code: https://github.com/carbure-org/Carbure
 - Online demo: https://demo.carbure.org/portal/
@@ -9,7 +9,7 @@
 
 ## Discover
 
-- [Features: expense tracking, budgets and trends](https://carbure.org/en/fonctionnalites/): Everything Carbure does: bank synchronization, rule-based categorization, budgets per category, money flow of the month, trends, notifications and AI agent.
+- [Features: expense tracking, budgets and trends](https://carbure.org/en/fonctionnalites/): Everything Carbure does: bank synchronization, account balances and balance alerts, rule-based categorization, budgets per category, money flow of the month, trends, notifications, household roles (incl. read-only) and AI agent.
 - [Automatic sync of French banks](https://carbure.org/en/banques/): The French banks that Carbure synchronizes every day with woob, without a third-party aggregator: Crédit Agricole, BNP Paribas, BoursoBank, LCL…
 - [Free alternative to Linxo and Bankin', no ads](https://carbure.org/en/alternative-linxo-bankin/): Carbure, the open source alternative to Linxo and Bankin': French banks, budgets, mobile apps. Free, no ads, your data stays at home.
 - [Comparison of self-hosted budget managers](https://carbure.org/en/comparatif/): Carbure compared with Firefly III, Actual Budget, Kresus, Sure and ezBookkeeping: bank connection, budgets, mobile apps and AI agent.

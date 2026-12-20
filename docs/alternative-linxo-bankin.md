@@ -22,8 +22,8 @@ restriction**, **sans publicité**, et vos données restent **sur votre propre s
 | Code source | ✅ open source, licence MIT | ➖ | ➖ |
 | Apps iPhone et Android | ✅ natives, gratuites | ✅ | ✅ |
 | Budgets par catégorie, tendances | ✅ | ✅ | ✅ |
-| Règles de catégorisation | ✅ vos mots-clés, proposées après un choix manuel | ⚠️ automatique, personnalisable | ⚠️ automatique, personnalisable |
-| Foyer à plusieurs | ✅ comptes partagés, chacun son identifiant | ⚠️ | ⚠️ |
+| Règles de catégorisation | ✅ vos mots-clés ou conditions (libellé, montant), proposées après un choix manuel | ⚠️ automatique, personnalisable | ⚠️ automatique, personnalisable |
+| Foyer à plusieurs | ✅ comptes partagés, chacun son identifiant, profil lecture seule | ⚠️ | ⚠️ |
 | Indicateurs sur mesure | ✅ [insights](insights.md) SQL | ➖ | ➖ |
 | Agent IA (Claude, ChatGPT…) | ✅ [serveur MCP](mcp.md) intégré | ➖ | ➖ |
 | Installation | À héberger soi-même (Docker, Synology, YunoHost) | Rien à installer | Rien à installer |

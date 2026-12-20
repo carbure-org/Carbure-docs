@@ -76,6 +76,13 @@ A question that isn't here? Ask it on the
     accounts as woob finds. Unfollowing an account keeps its transactions already
     imported.
 
+??? question "Can I see the balance of my accounts?"
+    Yes: the home page of the portal shows the **balance** of each synchronized account,
+    the one the bank gave at the last synchronization, with its date, and the total per
+    currency. Each person can also be notified, by push or email, when a balance goes below
+    or above an amount ("Low balance: Current account"). See
+    [Balance alerts](fonctionnalites.md#alertes-de-solde).
+
 ??? question "My bank asks for an approval on my phone, what do I do?"
     Start the synchronization from the portal: the approval request (strong
     authentication) is shown there, and the synchronization waits for you to approve in
@@ -125,8 +132,9 @@ A question that isn't here? Ask it on the
 ## Transactions, categories and budgets { #transactions-categories-et-budgets }
 
 ??? question "How are the transactions categorized?"
-    By **rules**: a keyword linked to a category ("CARREFOUR" → Supermarket). At each
-    synchronization, the rules classify the new transactions; creating or changing a rule
+    By **rules**: a keyword linked to a category ("CARREFOUR" → Supermarket), or several
+    conditions on the label, the amount and the direction ("label contains AMAZON, amount
+    > 50, debit" → Equipment), applied in the order you choose. At each synchronization, the rules classify the new transactions; creating or changing a rule
     also applies it to the whole history. A transaction can also be recategorized by hand.
     The installation offers a starter pack of about thirty categories and a hundred rules.
     See [Categorization rules](fonctionnalites.md#regles-de-categorisation).
@@ -182,8 +190,8 @@ A question that isn't here? Ask it on the
 
 ??? question "Which notifications can I receive?"
     The result of each synchronization, a **large expense** above your threshold, a
-    transaction matching a "Send a notification" rule (rent, refund…) and a **budget
-    reached**. In **My profile → Notifications**, each person chooses the channel of each
+    transaction matching a "Send a notification" rule (rent, refund…), a **budget
+    reached** and the **balance** of an account going below or above an amount. In **My profile → Notifications**, each person chooses the channel of each
     kind: push on the mobile app, email, both or none. See
     [Notifications](fonctionnalites.md#notifications).
 
@@ -324,9 +332,11 @@ A question that isn't here? Ask it on the
 
 ??? question "Can several people in the household use it?"
     Yes: each member has their own account (login, password, language, theme,
-    notifications, devices), with a **user** or **administrator** profile. The followed bank
-    accounts are shared by the household; only administrators manage banks, rules,
-    categories, insights and settings.
+    notifications, devices), with a **user**, **read-only** or **administrator** profile. The
+    followed bank accounts are shared by the household; a read-only member (a teenager, an
+    accountant) sees everything without changing anything, and only administrators manage
+    banks, rules, categories, insights and settings. See
+    [The household](fonctionnalites.md#le-foyer).
 
 ??? question "What does the mobile app do with my data?"
     It only connects to the server you give it, with no ads nor audience measurement. The

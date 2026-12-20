@@ -80,6 +80,13 @@ Une question qui n'est pas ici ? Posez-la sur le
     autant de comptes suivis que woob en trouve. Ne plus suivre un compte conserve ses
     transactions déjà importées.
 
+??? question "Puis-je voir le solde de mes comptes ?"
+    Oui : la page d'accueil du portail affiche le **solde** de chaque compte synchronisé,
+    celui que la banque a donné à la dernière synchronisation, avec sa date, et le total par
+    devise. Chacun peut aussi être prévenu, par push ou e-mail, quand un solde passe sous ou
+    au-dessus d'un montant (« Solde bas : Compte courant »). Voir
+    [Alertes de solde](fonctionnalites.md#alertes-de-solde).
+
 ??? question "Ma banque demande une validation sur mon téléphone, comment faire ?"
     Lancez la synchronisation depuis le portail : la demande de validation
     (authentification forte) s'y affiche, et la synchronisation attend que vous validiez
@@ -131,7 +138,9 @@ Une question qui n'est pas ici ? Posez-la sur le
 ## Transactions, catégories et budgets
 
 ??? question "Comment les transactions sont-elles catégorisées ?"
-    Par des **règles** : un mot-clé associé à une catégorie (« CARREFOUR » → Supermarché).
+    Par des **règles** : un mot-clé associé à une catégorie (« CARREFOUR » → Supermarché),
+    ou plusieurs conditions sur le libellé, le montant et le sens (« libellé contient AMAZON,
+    montant > 50, débit » → Équipement), appliquées dans l'ordre que vous choisissez.
     À chaque synchronisation, les règles classent les nouvelles transactions ; créer ou
     modifier une règle l'applique aussi à tout l'historique. Une transaction se
     recatégorise aussi à la main. L'installation propose un pack de départ d'une trentaine
@@ -193,7 +202,8 @@ Une question qui n'est pas ici ? Posez-la sur le
 ??? question "Quelles notifications puis-je recevoir ?"
     Le résultat de chaque synchronisation, une **dépense importante** au-dessus de votre
     seuil, une transaction qui correspond à une règle « Envoyer une notification » (loyer,
-    remboursement…) et un **budget atteint**. Chacun choisit, dans **Mon profil →
+    remboursement…), un **budget atteint** et le **solde** d'un compte qui passe sous ou
+    au-dessus d'un montant. Chacun choisit, dans **Mon profil →
     Notifications**, le canal de chaque type : push sur l'application mobile, e-mail, les
     deux ou aucun. Voir [Notifications](fonctionnalites.md#notifications).
 
@@ -339,9 +349,11 @@ Une question qui n'est pas ici ? Posez-la sur le
 
 ??? question "Plusieurs personnes du foyer peuvent-elles l'utiliser ?"
     Oui : chaque membre a son compte (identifiant, mot de passe, langue, thème,
-    notifications, appareils), avec un profil **utilisateur** ou **administrateur**. Les
-    comptes bancaires suivis sont partagés par le foyer ; seuls les administrateurs gèrent
-    les banques, les règles, les catégories, les insights et les paramètres.
+    notifications, appareils), avec un profil **utilisateur**, **lecture seule** ou
+    **administrateur**. Les comptes bancaires suivis sont partagés par le foyer ; un membre
+    en lecture seule (un adolescent, un comptable) consulte tout sans rien modifier, et
+    seuls les administrateurs gèrent les banques, les règles, les catégories, les insights
+    et les paramètres. Voir [Le foyer](fonctionnalites.md#le-foyer).
 
 ??? question "Que fait l'application mobile de mes données ?"
     Elle ne se connecte qu'au serveur que vous indiquez, sans publicité ni mesure

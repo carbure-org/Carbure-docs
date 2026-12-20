@@ -26,23 +26,25 @@ qui consultent les mêmes données.
   langue (français, anglais, espagnol, italien, allemand ou portugais), son thème d'affichage, ses seuils d'alerte, les canaux de ses
   notifications (push, email), ses appareils mobiles (iOS, Android), ses navigateurs web,
   ses navigateurs de confiance et ses jetons d'accès pour les agents IA.
-- **Deux profils** :
+- **Trois profils** : utilisateur, **lecture seule** (un membre qui consulte tout sans rien
+  modifier : un adolescent, un comptable) et administrateur. Le portail masque les
+  modifications à un membre en lecture seule, et l'API les refuse.
 
-| | Utilisateur | Administrateur |
-|---|---|---|
-| Consulter transactions, budgets, flux, insights, tendances | ✅ | ✅ |
-| Afficher ou masquer les insights | ✅ | ✅ |
-| Poser ses alertes sur les insights | ✅ | ✅ |
-| Poser ses alertes sur le solde des comptes | ✅ | ✅ |
-| Pointer et catégoriser les transactions | ✅ | ✅ |
-| Modifier les montants des budgets | ✅ | ✅ |
-| Gérer son profil, ses appareils, ses jetons d'accès | ✅ | ✅ |
-| Créer et modifier les règles de catégorisation | ➖ | ✅ |
-| Créer et modifier les catégories | ➖ | ✅ |
-| Suivre des comptes bancaires, configurer les banques, synchroniser depuis le portail, mettre à jour les modules woob | ➖ | ✅ |
-| Créer et modifier les insights (requêtes SQL) | ➖ | ✅ |
-| Activer le serveur MCP pour les agents IA | ➖ | ✅ |
-| Gérer les utilisateurs, les paramètres du serveur (dont les emails), consulter les logs, mettre à jour la base | ➖ | ✅ |
+| | Lecture seule | Utilisateur | Administrateur |
+|---|---|---|---|
+| Consulter transactions, budgets, flux, insights, tendances | ✅ | ✅ | ✅ |
+| Afficher ou masquer les insights | ➖ | ✅ | ✅ |
+| Poser ses alertes sur les insights | ✅ | ✅ | ✅ |
+| Poser ses alertes sur le solde des comptes | ✅ | ✅ | ✅ |
+| Pointer et catégoriser les transactions | ➖ | ✅ | ✅ |
+| Modifier les montants des budgets | ➖ | ✅ | ✅ |
+| Gérer son profil, ses appareils, ses jetons d'accès | ✅ | ✅ | ✅ |
+| Créer et modifier les règles de catégorisation | ➖ | ➖ | ✅ |
+| Créer et modifier les catégories | ➖ | ➖ | ✅ |
+| Suivre des comptes bancaires, configurer les banques, synchroniser depuis le portail, mettre à jour les modules woob | ➖ | ➖ | ✅ |
+| Créer et modifier les insights (requêtes SQL) | ➖ | ➖ | ✅ |
+| Activer le serveur MCP pour les agents IA | ➖ | ➖ | ✅ |
+| Gérer les utilisateurs, les paramètres du serveur (dont les emails), consulter les logs, mettre à jour la base | ➖ | ➖ | ✅ |
 
 Le dernier administrateur ne peut pas perdre son rôle.
 
@@ -136,7 +138,9 @@ transactions du dernier mois restées sans catégorie.
   repris par les notifications et le badge de l'app iPhone.
 - **Choix du mois** dans l'en-tête, limité aux mois qui ont des transactions.
 - **Recherche** sur tous les mois, depuis la barre en tête de page, à partir de deux
-  caractères, avec le total des transactions trouvées. La **recherche avancée** (bouton dans
+  caractères, avec le total des transactions trouvées. Un **montant** tapé (`42,50`,
+  `-42.5`) trouve les transactions de ce montant, au signe près s'il est donné ; un montant
+  entier (`42`) celles de 42,00 à 42,99. La **recherche avancée** (bouton dans
   le champ) y ajoute des
   critères : dépenses ou revenus, montant minimal et maximal (sans signe), période,
   catégories (avec leurs sous-catégories) et comptes. Chaque critère s'affiche juste sous la barre

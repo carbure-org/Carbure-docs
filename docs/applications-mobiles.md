@@ -125,6 +125,10 @@ aperçus) en affichant chaque étape ; en cas d'échec, **Réessayer** relance l
   compteur) pour ne garder que celles à vérifier.
 - **Barre d'onglets** : **Transactions** (avec leur nombre), **Budget** et **Aperçus**.
   Changer de mois recharge les trois.
+- **Tablette** : sur une tablette Android, le contenu est centré sur l'écran.
+- **Membre en lecture seule** : il consulte les mêmes écrans, mais l'app ne lui propose
+  aucune modification (pointage, catégorie, budget, synchronisation), que le serveur
+  refuserait de toute façon (voir [Le foyer](fonctionnalites.md#le-foyer)).
 
 ### Transactions
 
@@ -217,7 +221,8 @@ succès, avertissement, erreur). Quitter l'écran l'interrompt.
 ![Budgets en thème sombre dans l'app Android](assets/mobile/android-mode-sombre.png){ loading=lazy }
 { .mobile-screens }
 
-**À propos** donne la version de l'app ; **Déconnexion** ferme la session après
+**Partager Carbure**, dans le menu, envoie le lien de l'app à vos contacts par la feuille
+de partage du téléphone. **À propos** donne la version de l'app ; **Déconnexion** ferme la session après
 confirmation.
 
 ## Raccourcis Siri (iPhone) { #raccourcis-siri }
