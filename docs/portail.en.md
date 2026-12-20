@@ -317,8 +317,9 @@ Sample queries are in [Insight recipes](insights.md).
 ![Trends screen of the Carbure web portal](assets/screenshot-trends.webp)
 
 - Period of **3, 6, 12, 24, 36 or 60 months** ending with the current month, or
-  **Custom**: from a chosen month to a chosen month (the current month at the latest, 240
-  months at most). Beyond 12 months, the axis shows only some of the months, then the years.
+  **Custom**: from a chosen month to a chosen month, each with a list of the months (in the
+  language of the portal) and a list of the years, the length of the period shown before it
+  is applied (the current month at the latest, 240 months at most). Beyond 12 months, the axis shows only some of the months, then the years.
 - **Compare with**: no comparison, the previous period or the same period last
   year.
 - **Key figures**: total savings, average savings per month, savings rate,

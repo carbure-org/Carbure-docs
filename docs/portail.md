@@ -322,8 +322,9 @@ Des exemples de requêtes sont dans [Recettes d'insights](insights.md).
 ![Écran Tendances du portail web Carbure](assets/screenshot-trends.webp)
 
 - Période de **3, 6, 12, 24, 36 ou 60 mois** se terminant au mois courant, ou
-  **Personnalisée** : du mois choisi au mois choisi (mois courant au plus tard, 240 mois au
-  plus). Au-delà de 12 mois, l'axe n'affiche qu'une partie des mois, puis les années.
+  **Personnalisée** : du mois choisi au mois choisi, chacun par une liste des mois (dans la
+  langue du portail) et une liste des années, avec la durée de la période affichée avant de
+  l'appliquer (mois courant au plus tard, 240 mois au plus). Au-delà de 12 mois, l'axe n'affiche qu'une partie des mois, puis les années.
 - **Comparer à** : sans comparaison, la période précédente ou la même période l'an
   dernier.
 - **Chiffres clés** : épargne cumulée, épargne moyenne par mois, taux d'épargne,
