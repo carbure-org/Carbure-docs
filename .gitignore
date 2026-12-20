@@ -5,3 +5,5 @@ __pycache__/
 .venv/
 # Downloads of the privacy plugin
 .cache/
+# Machine-specific notes of the coding agents (see AGENTS.md)
+CLAUDE.local.md
