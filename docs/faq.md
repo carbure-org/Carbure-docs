@@ -28,8 +28,9 @@ Une question qui n'est pas ici ? Posez-la sur le
 ??? question "Quelle différence avec les autres applications de budget ?"
     Vos données restent **chez vous** : Carbure ne passe par aucun agrégateur bancaire
     commercial, et l'éditeur n'a accès ni à vos comptes ni à vos transactions. Le
-    [Comparatif](comparatif.md) le situe face aux applications bancaires, aux agrégateurs
-    et aux autres outils auto-hébergés (Firefly III, Actual Budget, Kresus).
+    [Comparatif](comparatif.md) le situe face aux autres outils auto-hébergés (Firefly III,
+    Actual Budget, Kresus), et une page dédiée face à
+    [Linxo et Bankin'](alternative-linxo-bankin.md).
 
 ??? question "Pour qui est fait Carbure ?"
     Pour **un foyer** : une installation, des comptes bancaires communs et les personnes
@@ -56,7 +57,8 @@ Une question qui n'est pas ici ? Posez-la sur le
     Les banques prises en charge par [woob](https://woob.tech/), le projet open source que
     Carbure utilise pour récupérer les opérations : surtout les **banques françaises**.
     Carbure se connecte directement au site de votre banque, sans agrégateur tiers. Une
-    banque absente ? Importez ses relevés (question suivante).
+    banque absente ? Importez ses relevés (question suivante). Voir la
+    [liste des banques](banques.md).
 
 ??? question "Ma banque n'est pas couverte, comment faire ?"
     Téléchargez le relevé sur le site de la banque (**OFX/QFX**, **QIF**, **CSV** ou
