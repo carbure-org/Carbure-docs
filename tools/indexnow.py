@@ -5,7 +5,8 @@ Run by the Docs workflow once the site is deployed. The key is the name of the f
 docs/<key>.txt, published at the root of the site, which proves that the site owns it.
 
 Usage:
-  tools/indexnow.py <base revision>   pages whose Markdown changed since that revision; every
+  tools/indexnow.py <base revision>   pages whose Markdown changed since that revision (the
+                                      last deployed commit); every
                                       page if the theme (overrides/) or mkdocs.yml changed
   tools/indexnow.py --all             every page
   add --dry-run to print the addresses without submitting them

@@ -72,14 +72,18 @@ jobs:
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   # Bing (and the AI assistants that search with it) learn about the changed pages at once,
-  # instead of at their next crawl. A push submits the pages changed since the previous
-  # commit of main (every page if the theme changed); a manual run submits every page
+  # instead of at their next crawl. A push submits the pages changed since the last commit
+  # deployed by a successful run (a push queued behind another one is never built alone):
+  # every page if the theme changed, or if no run succeeded yet; a manual run submits every page
   indexnow:
     name: Submit the changed pages to IndexNow
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     needs: deploy
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -88,5 +92,13 @@ jobs:
 
       - name: Submit to IndexNow
         env:
-          BEFORE: ${{ github.event_name == 'push' && github.event.before || '' }}
-        run: tools/indexnow.py "${BEFORE:---all}"
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          base=""
+          if [ "$EVENT" = push ]; then
+            base=$(gh api "repos/$REPOSITORY/actions/workflows/docs.yml/runs?branch=main&status=success&per_page=1" \
+              --jq '.workflow_runs[0].head_sha // empty')
+          fi
+          tools/indexnow.py "${base:---all}"
