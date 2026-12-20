@@ -114,17 +114,6 @@ set (otherwise the address the portal is opened with), with no username nor pass
 After login, the app loads the current month (categories, budgets, transactions,
 insights), showing each step; if it fails, **Retry** restarts the loading.
 
-The data then stays up to date without restarting the app (iPhone, version 1.15):
-
-- **Pulling down** a list (transactions, budgets, insights) reloads the month and the
-  categories.
-- **Back in the app**, only the data changed meanwhile (by another member of the
-  household, the portal or a synchronization) is reloaded. With a server older than 1.11,
-  the whole month is reloaded.
-- **While the app is used**, each answer of the server tells whether the data shown is
-  still up to date: the app reloads only the screens concerned, without asking the server
-  at regular intervals.
-
 ## Main screen { #ecran-principal }
 
 - **Header**: the menu (☰), the displayed **month** with its previous / next arrows, and
@@ -175,7 +164,20 @@ follows the same rule.
 
 A category opens its **details**: a **ring** showing the budget used, then its
 **sub-budgets** (if it has subcategories) or its **transactions** of the month. The ⚙
-button **changes the budget amount** for that month (whole amount).
+button **changes the budget** of that month, in whole amounts, as in the portal:
+
+- **Category with subcategories**: the **sum of the sub-categories** or a **set amount**.
+  A budget that is a sum is marked `Σ`.
+- **Category without subcategories**: an amount, or **no budget**.
+- **Note** (Carbure 1.13 or later): a reminder of what the budget covers, shown in the
+  details.
+
+Transactions put directly on a category that has subcategories are listed with its
+sub-budgets, as **"Food (no sub-category)"** (Carbure 1.13 or later).
+
+When the displayed month has no budget and the previous one has some, a button above the
+list **copies the budgets of the previous month**: fill in only, or overwrite. A read-only
+member sees neither this button nor the ⚙.
 
 ![Budgets of the month in the iPhone app](assets/mobile/ios-budgets.png){ loading=lazy }
 { .mobile-screens }
@@ -296,5 +298,4 @@ it, the password protected by biometrics are kept on the phone. Details:
   of a split transaction as transactions of their own (same label, each in its category,
   the total staying the bank's one) and the transactions entered by hand like the others;
   they do not show the tags yet.
-- Amounts in the **currency of the server** (its `currency` setting, the euro by default),
-  displayed without any conversion.
+- Amounts in **euros**, like the server.

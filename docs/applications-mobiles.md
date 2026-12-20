@@ -119,17 +119,6 @@ téléphone, est signalée.
 Après la connexion, l'app charge le mois en cours (catégories, budgets, transactions,
 aperçus) en affichant chaque étape ; en cas d'échec, **Réessayer** relance le chargement.
 
-Les données restent ensuite à jour sans relancer l'app (iPhone, version 1.15) :
-
-- **Tirer vers le bas** une liste (transactions, budgets, aperçus) recharge le mois et les
-  catégories.
-- **Au retour dans l'app**, seules les données modifiées entre-temps (par un autre membre
-  du foyer, le portail ou une synchronisation) sont rechargées. Avec un serveur antérieur
-  à la 1.11, tout le mois est rechargé.
-- **Pendant l'utilisation**, chaque réponse du serveur indique si les données affichées
-  sont toujours à jour : l'app ne recharge que les écrans concernés, sans interroger le
-  serveur à intervalles réguliers.
-
 ## Écran principal
 
 - **En-tête** : le menu (☰), le **mois** affiché avec ses flèches précédent / suivant, et
@@ -180,7 +169,21 @@ montant garde la couleur de la catégorie. L'anneau du détail suit la même rè
 
 Une catégorie ouvre son **détail** : un **anneau** du budget consommé, puis ses
 **sous-budgets** (si elle a des sous-catégories) ou ses **transactions** du mois. Le
-bouton ⚙ **modifie le montant du budget** de ce mois (montant entier).
+bouton ⚙ **modifie le budget** de ce mois, en montants entiers, comme dans le portail :
+
+- **Catégorie avec des sous-catégories** : la **somme des sous-catégories** ou un
+  **montant défini**. Un budget qui est une somme est marqué `Σ`.
+- **Catégorie sans sous-catégorie** : un montant, ou **pas de budget**.
+- **Note** (Carbure 1.13 ou plus récent) : un rappel de ce que couvre le budget, affiché
+  dans le détail.
+
+Les transactions mises directement sur une catégorie qui a des sous-catégories sont
+listées avec ses sous-budgets, sous le nom **« Alimentation (hors sous-catégories) »**
+(Carbure 1.13 ou plus récent).
+
+Quand le mois affiché n'a aucun budget et que le précédent en a, un bouton au-dessus de la
+liste **recopie les budgets du mois précédent** : compléter seulement, ou écraser. Un
+membre en lecture seule ne voit ni ce bouton ni le ⚙.
 
 ![Budgets du mois dans l'app iPhone](assets/mobile/ios-budgets.png){ loading=lazy }
 { .mobile-screens }
@@ -305,5 +308,4 @@ gardés sur le téléphone. Détails : [Politique de confidentialité](confident
   affichent les **parts** d'une transaction répartie comme des transactions à part entière
   (même libellé, chacune dans sa catégorie, le total restant celui de la banque) et les
   transactions saisies à la main comme les autres ; elles n'affichent pas encore les tags.
-- Montants dans la **devise du serveur** (son réglage `currency`, l'euro par défaut),
-  affichés sans conversion.
+- Montants en **euros**, comme le serveur.
