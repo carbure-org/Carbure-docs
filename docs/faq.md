@@ -235,7 +235,7 @@ Une question qui n'est pas ici ? Posez-la sur le
     collecte de données, sur l'[App Store](https://apps.apple.com/fr/app/carbure/id6824057363)
     et sur [Google Play](https://play.google.com/store/apps/details?id=org.carbure.app) :
     transactions, pointage, budgets, aperçus, tendances, synchronisation, connexion par
-    Face ID ou empreinte et notifications push. Il faut iOS 26 ou Android 8.0 au minimum.
+    Face ID ou empreinte et notifications push. Il faut iOS 26 ou Android 12 au minimum.
     Voir [Applications mobiles](applications-mobiles.md).
 
 ??? question "Les applications sont-elles disponibles hors de France ?"

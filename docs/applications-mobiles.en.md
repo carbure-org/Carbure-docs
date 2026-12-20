@@ -24,8 +24,8 @@ users, settings) and statement import remain in the [web portal](portail.md).
 
 | | iPhone | Android |
 |---|---|---|
-| Minimum system | iOS 26 | Android 8.0 |
-| Languages | French, English, German, Spanish, Italian, Portuguese (the phone's language) | French, English (the phone's language) |
+| Minimum system | iOS 26 | Android 12 |
+| Languages | French, English, German, Spanish, Italian, Portuguese (the phone's language) | French, English, German, Spanish, Italian, Portuguese (the phone's language) |
 | Passwordless login | Face ID / Touch ID | fingerprint or face (strong biometrics) |
 | Push notifications | Apple (APNs) | Google (Firebase Cloud Messaging) |
 | Siri shortcuts | yes ([see below](#raccourcis-siri)) | no |
@@ -120,6 +120,10 @@ insights), showing each step; if it fails, **Retry** restarts the loading.
   those to review.
 - **Tab bar**: **Transactions** (with their count), **Budget** and **Insights**. Changing
   the month reloads all three.
+- **Tablet**: on an Android tablet, the content is centered on the screen.
+- **Read-only member**: they see the same screens, but the app offers them no change
+  (check-off, category, budget, synchronization), which the server would refuse anyway
+  (see [The household](fonctionnalites.md#le-foyer)).
 
 ### Transactions { #transactions }
 
@@ -209,7 +213,8 @@ Leaving the screen interrupts it.
 ![Budgets in dark theme in the Android app](assets/mobile/android-mode-sombre.png){ loading=lazy }
 { .mobile-screens }
 
-**About** shows the app version; **Logout** closes the session after confirmation.
+**Share Carbure**, in the menu, sends the app's link to your contacts through the phone's
+share sheet. **About** shows the app version; **Logout** closes the session after confirmation.
 
 ## Siri shortcuts (iPhone) { #raccourcis-siri }
 
