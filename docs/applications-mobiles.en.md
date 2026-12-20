@@ -164,7 +164,20 @@ follows the same rule.
 
 A category opens its **details**: a **ring** showing the budget used, then its
 **sub-budgets** (if it has subcategories) or its **transactions** of the month. The ⚙
-button **changes the budget amount** for that month (whole amount in euros).
+button **changes the budget** of that month, in whole amounts, as in the portal:
+
+- **Category with subcategories**: the **sum of the sub-categories** or a **set amount**.
+  A budget that is a sum is marked `Σ`.
+- **Category without subcategories**: an amount, or **no budget**.
+- **Note** (Carbure 1.13 or later): a reminder of what the budget covers, shown in the
+  details.
+
+Transactions put directly on a category that has subcategories are listed with its
+sub-budgets, as **"Food (no sub-category)"** (Carbure 1.13 or later).
+
+When the displayed month has no budget and the previous one has some, a button above the
+list **copies the budgets of the previous month**: fill in only, or overwrite. A read-only
+member sees neither this button nor the ⚙.
 
 ![Budgets of the month in the iPhone app](assets/mobile/ios-budgets.png){ loading=lazy }
 { .mobile-screens }

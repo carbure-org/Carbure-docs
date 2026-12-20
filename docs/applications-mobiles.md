@@ -169,7 +169,21 @@ montant garde la couleur de la catégorie. L'anneau du détail suit la même rè
 
 Une catégorie ouvre son **détail** : un **anneau** du budget consommé, puis ses
 **sous-budgets** (si elle a des sous-catégories) ou ses **transactions** du mois. Le
-bouton ⚙ **modifie le montant du budget** de ce mois (montant entier en euros).
+bouton ⚙ **modifie le budget** de ce mois, en montants entiers, comme dans le portail :
+
+- **Catégorie avec des sous-catégories** : la **somme des sous-catégories** ou un
+  **montant défini**. Un budget qui est une somme est marqué `Σ`.
+- **Catégorie sans sous-catégorie** : un montant, ou **pas de budget**.
+- **Note** (Carbure 1.13 ou plus récent) : un rappel de ce que couvre le budget, affiché
+  dans le détail.
+
+Les transactions mises directement sur une catégorie qui a des sous-catégories sont
+listées avec ses sous-budgets, sous le nom **« Alimentation (hors sous-catégories) »**
+(Carbure 1.13 ou plus récent).
+
+Quand le mois affiché n'a aucun budget et que le précédent en a, un bouton au-dessus de la
+liste **recopie les budgets du mois précédent** : compléter seulement, ou écraser. Un
+membre en lecture seule ne voit ni ce bouton ni le ⚙.
 
 ![Budgets du mois dans l'app iPhone](assets/mobile/ios-budgets.png){ loading=lazy }
 { .mobile-screens }
