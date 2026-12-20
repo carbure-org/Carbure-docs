@@ -119,7 +119,7 @@ téléphone, est signalée.
 Après la connexion, l'app charge le mois en cours (catégories, budgets, transactions,
 aperçus) en affichant chaque étape ; en cas d'échec, **Réessayer** relance le chargement.
 
-Les données restent ensuite à jour sans relancer l'app (iPhone, version 1.15) :
+Les données restent ensuite à jour sans relancer l'app (version 1.15) :
 
 - **Tirer vers le bas** une liste (transactions, budgets, aperçus) recharge le mois et les
   catégories.

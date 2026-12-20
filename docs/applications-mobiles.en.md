@@ -114,7 +114,7 @@ set (otherwise the address the portal is opened with), with no username nor pass
 After login, the app loads the current month (categories, budgets, transactions,
 insights), showing each step; if it fails, **Retry** restarts the loading.
 
-The data then stays up to date without restarting the app (iPhone, version 1.15):
+The data then stays up to date without restarting the app (version 1.15):
 
 - **Pulling down** a list (transactions, budgets, insights) reloads the month and the
   categories.
