@@ -48,7 +48,7 @@ points to this documentation for the specifications.
 | `VERSION` | Carbure version (`dev` in the repository, written by the release build) |
 
 Detailed rules for contributors and coding agents: `AGENTS.md`.
-Open tasks: `TODO.md`.
+Open tasks: the [issues](https://github.com/carbure-org/Carbure/issues).
 
 ## Running locally { #demarrer-en-local }
 
@@ -404,7 +404,7 @@ portal banner (`POST /api/system/migrate`).
 4. As long as the migration may not be applied (an instance outside Docker not yet
    updated), the code that depends on it must remain tolerant (for example by
    catching the query error), or only be deployed after `php tools/migrate.php`; note this in
-   `TODO.md`.
+   the pull request description (it feeds the release notes).
 
 Once all known databases have gone through a set of migrations, those can be
 removed: `sql/carbure.sql` already contains them (this is what was done for version 1.0,
