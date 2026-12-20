@@ -48,7 +48,7 @@ qui renvoie à cette documentation pour les spécifications.
 | `VERSION` | Version de Carbure (`dev` dans le dépôt, écrite par le build de release) |
 
 Règles détaillées pour les contributeurs et agents de code : `AGENTS.md`.
-Tâches ouvertes : `TODO.md`.
+Tâches ouvertes : les [issues](https://github.com/carbure-org/Carbure/issues).
 
 ## Démarrer en local
 
@@ -404,7 +404,7 @@ bandeau du portail (`POST /api/system/migrate`).
 4. Tant que la migration peut ne pas être appliquée (instance hors Docker pas encore mise à
    jour), le code qui en dépend doit rester tolérant (par exemple en
    interceptant l'erreur de la requête), ou n'être déployé qu'après `php tools/migrate.php` ; le noter dans
-   `TODO.md`.
+   la description de la pull request (elle alimente les notes de version).
 
 Quand toutes les bases connues ont passé un ensemble de migrations, celles-ci peuvent être
 retirées : `sql/carbure.sql` les contient déjà (c'est ce qui a été fait pour la version 1.0,
