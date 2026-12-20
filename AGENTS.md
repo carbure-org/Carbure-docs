@@ -46,6 +46,11 @@ tools/check-docs-english.sh origin/main   # English version of each changed Fren
 
 ## Writing rules
 
+- **Tests**: the CI of every carbure-org repository runs only the lint and the unit tests
+  (and builds). End-to-end tests run only in
+  [Carbure-release](https://github.com/carbure-org/Carbure-release), on the complete
+  environment (`./run.sh`: every component together, before a release); a component keeps
+  its end-to-end tests in its repository, but no CI job of its own runs them.
 - Every page exists in French (`page.md`) **and** English (`page.en.md`); a change of a
   French page changes its English version in the same pull request (checked by CI).
   English headings keep the French anchors: `## Title { #titre }`, so that links work in
