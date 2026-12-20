@@ -214,7 +214,7 @@ A question that isn't here? Ask it on the
     [App Store](https://apps.apple.com/fr/app/carbure/id6824057363) and on
     [Google Play](https://play.google.com/store/apps/details?id=org.carbure.app):
     transactions, check-off, budgets, overviews, trends, synchronization, Face ID or
-    fingerprint login and push notifications. They need iOS 26 or Android 8.0 at least.
+    fingerprint login and push notifications. They need iOS 26 or Android 12 at least.
     See [Mobile apps](applications-mobiles.md).
 
 ??? question "Are the apps available outside France?"
