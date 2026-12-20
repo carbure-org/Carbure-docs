@@ -154,7 +154,13 @@ As in the portal, these actions are shared by the household (see
 ### Budget { #budget }
 
 The categories of the month, those with a budget first: amount spent and, if there is a
-budget, a progress bar with the percentage (orange from 80 %, red above 100 %).
+budget, a progress bar with the percentage. The amount carries its sign: `-€350` for an
+expense, `+€20` for an income or when the refunds of the month exceed the expenses.
+
+The color of the bar, the percentage and the amount says whether the budget holds:
+**green** within the budget, **orange** over by 5 % of the budget at most, **red** beyond.
+Without a budget, the amount keeps the color of the category. The ring of the details
+follows the same rule.
 
 A category opens its **details**: a **ring** showing the budget used, then its
 **sub-budgets** (if it has subcategories) or its **transactions** of the month. The ⚙

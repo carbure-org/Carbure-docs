@@ -159,8 +159,13 @@ Comme dans le portail, ces actions sont communes au foyer (voir
 ### Budget
 
 Les catégories du mois, celles qui ont un budget d'abord : montant dépensé et, s'il y a
-un budget, une barre de progression avec le pourcentage (orange à partir de 80 %, rouge
-au-delà de 100 %).
+un budget, une barre de progression avec le pourcentage. Le montant porte son signe :
+`-350 €` pour une dépense, `+20 €` pour un revenu ou quand les remboursements du mois
+dépassent les dépenses.
+
+La couleur de la barre, du pourcentage et du montant dit si le budget est tenu : **vert**
+dans le budget, **orange** jusqu'à 5 % de dépassement, **rouge** au-delà. Sans budget, le
+montant garde la couleur de la catégorie. L'anneau du détail suit la même règle.
 
 Une catégorie ouvre son **détail** : un **anneau** du budget consommé, puis ses
 **sous-budgets** (si elle a des sous-catégories) ou ses **transactions** du mois. Le
