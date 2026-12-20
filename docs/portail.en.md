@@ -343,7 +343,6 @@ Sample queries are in [Insight recipes](insights.md).
   average of the period, the planned budget
   (categories) and a tooltip on hover. Administrators add them (**Add a chart**, 12 at
   most), move and remove them; the list is shared by the household.
-- **Table** view of the data month by month.
 - **Data of each chart**: the table button at the top right of a chart (flows, savings,
   savings rate, comparison, by category, custom charts) opens its data as a table, for
   the period and the categories shown. **Export to CSV** (`;` separator and decimal comma

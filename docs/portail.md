@@ -350,7 +350,6 @@ Des exemples de requêtes sont dans [Recettes d'insights](insights.md).
   budget prévu (catégories) et une infobulle au survol. Les administrateurs les ajoutent
   (**Ajouter un graphique**, 12 au plus), les déplacent et les retirent ; la liste est
   partagée par le foyer.
-- Vue **tableau** des données mois par mois.
 - **Données de chaque graphique** : le bouton tableau en haut à droite d'un graphique
   (flux, épargne, taux d'épargne, comparaison, par catégorie, graphiques personnalisés)
   ouvre ses données en tableau, de la période et des catégories affichées. **Exporter en
