@@ -20,6 +20,11 @@ theme:
   # Icon of the application in the header and the browser tab
   logo: assets/logo.png
   favicon: assets/logo.png
+  # Inter: the sans serif of banking and fintech interfaces, made for screens;
+  # JetBrains Mono for code. Both served with the site (privacy plugin)
+  font:
+    text: Inter
+    code: JetBrains Mono
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
