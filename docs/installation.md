@@ -25,7 +25,7 @@ Avant d'installer, découvrez les [fonctionnalités](fonctionnalites.md) de Carb
 
 ## Essayer Carbure (démo)
 
-Le plus simple : la **démo en ligne** sur [demo.carbure.org](https://demo.carbure.org/),
+Le plus simple : la **démo en ligne** sur [demo.carbure.org](https://demo.carbure.org/portal/),
 avec le compte `demo` / `carbure` et des données fictives.
 
 Pour la lancer chez vous, en une commande, sans base de données à préparer ni installation :

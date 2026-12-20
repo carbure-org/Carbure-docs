@@ -53,7 +53,7 @@ Based on the public offers of Linxo and Bankin' in December 2026 (Linxo Premium 
 To be fair, Linxo and Bankin' keep some advantages:
 
 - **Nothing to install**: Carbure is self-hosted. With Docker or on a Synology NAS, allow a
-  quarter of an hour; the [online demo](https://demo.carbure.org/) lets you try it first.
+  quarter of an hour; the [online demo](https://demo.carbure.org/portal/) lets you try it first.
 - **A single currency** per installation, no **savings goals**, no bill schedule and no
   balance forecast.
 - **No transfers** from the app: Carbure follows your accounts, read-only.

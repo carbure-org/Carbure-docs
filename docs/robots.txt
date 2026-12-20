@@ -1,6 +1,8 @@
 # Every robot may index the whole site, search engines and AI assistants alike
 User-agent: *
 Allow: /
+# Cloudflare's own addresses, not pages of the site
+Disallow: /cdn-cgi/
 
 # AI crawlers and assistants, named so that the permission is explicit
 User-agent: GPTBot

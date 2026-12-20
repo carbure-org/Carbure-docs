@@ -1,6 +1,6 @@
 ---
 title: "Tutorial: install Carbure on a Synology NAS"
-description: "Install Carbure on a Synology NAS (DSM 7.2) with Container Manager and MariaDB 10, without the command line, then sync your bank accounts every day."
+description: "Install Carbure on a Synology NAS (DSM 7.2) with Container Manager and MariaDB 10, without the command line, and sync your banks every day."
 icon: material/nas
 ---
 

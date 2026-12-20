@@ -1,7 +1,7 @@
 {#-
   Theme override (mkdocs.yml: theme.custom_dir): absolute language links, pages kept out of
   search engines, page titles, Open Graph and Twitter card metadata for the links shared on
-  social networks, structured data of the home page.
+  social networks, structured data of every page.
 -#}
 {% extends "base.html" %}
 
@@ -56,7 +56,7 @@
   {% set share_description = page.meta.description if page and page.meta and page.meta.description else config.site_description %}
   {% set share_url = page.canonical_url if page and page.canonical_url else config.site_url %}
   {% set share_image = config.site_url ~ "assets/carbure-header.jpg" %}
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{{ 'article' if page and page.meta and page.meta.date_modified and not is_home else 'website' }}">
   <meta property="og:site_name" content="{{ config.site_name }}">
   {% set english = config.theme.language == "en" %}
   <meta property="og:locale" content="{{ 'en_US' if english else 'fr_FR' }}">
@@ -73,26 +73,86 @@
   <meta name="twitter:title" content="{{ share_title }}">
   <meta name="twitter:description" content="{{ share_description }}">
   <meta name="twitter:image" content="{{ share_image }}">
-  {% if is_home %}
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
+  {% if page and page.meta and page.meta.date_modified and not is_home %}
+    <meta property="article:published_time" content="{{ page.meta.date_published }}">
+    <meta property="article:modified_time" content="{{ page.meta.date_modified }}">
+  {% endif %}
+  {#- Structured data (schema.org), one graph per page: the organization behind Carbure on
+      every page; on the home page the application and its source code; on the other pages
+      an article with its dates (from git, overrides/hooks/seo.py); on the FAQ its
+      questions. No rating: Google wants one for the rich result of an application, but
+      only real reviews may give it -#}
+  {% if page and not (page.meta and page.meta.noindex) %}
+    {% set organization_id = config.site_url ~ "#organization" %}
+    {% set application_id = config.site_url ~ "#application" %}
+    {% set graph = [{
+      "@type": "Organization",
+      "@id": organization_id,
+      "name": config.site_name,
+      "url": config.site_url,
+      "logo": {"@type": "ImageObject", "url": config.site_url ~ "assets/logo.png"},
+      "founder": {"@type": "Person", "name": config.site_author, "url": "https://ludovic.toinel.com"},
+      "sameAs": [
+        "https://github.com/carbure-org",
+        "https://www.youtube.com/@carbure-org",
+        config.extra.facebook_url,
+        config.extra.discord_url,
+        "https://hub.docker.com/r/" ~ config.extra.docker_image
+      ]
+    }] %}
+    {% if is_home %}
+      {% set graph = graph + [{
         "@type": "SoftwareApplication",
-        "name": "Carbure",
-        "description": {{ share_description | tojson }},
-        "url": {{ config.site_url | tojson }},
-        "image": {{ share_image | tojson }},
+        "@id": application_id,
+        "name": config.site_name,
+        "description": share_description,
+        "url": config.site_url,
+        "image": share_image,
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Linux, Docker, Synology DSM, YunoHost, Android, iOS",
-        "inLanguage": {{ config.theme.language | tojson }},
+        "inLanguage": config.theme.language,
         "isAccessibleForFree": true,
         "license": "https://opensource.org/licenses/MIT",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-        "author": { "@type": "Person", "name": "Ludovic Toinel", "url": "https://ludovic.toinel.com" },
-        "codeRepository": {{ config.repo_url | tojson }},
-        "downloadUrl": [{{ config.extra.app_store_url | tojson }}, {{ config.extra.play_store_url | tojson }}, {{ ("https://hub.docker.com/r/" ~ config.extra.docker_image) | tojson }}],
-        "sameAs": [{{ config.repo_url | tojson }}, "https://www.youtube.com/@carbure-org", {{ config.extra.facebook_url | tojson }}, {{ config.extra.app_store_url | tojson }}, {{ config.extra.play_store_url | tojson }}]
-      }
-    </script>
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+        "author": {"@type": "Person", "name": config.site_author, "url": "https://ludovic.toinel.com"},
+        "publisher": {"@id": organization_id},
+        "downloadUrl": [config.extra.app_store_url, config.extra.play_store_url, "https://hub.docker.com/r/" ~ config.extra.docker_image],
+        "sameAs": [config.repo_url, config.extra.app_store_url, config.extra.play_store_url]
+      }, {
+        "@type": "SoftwareSourceCode",
+        "name": config.site_name,
+        "codeRepository": config.repo_url,
+        "programmingLanguage": ["PHP", "JavaScript", "Python"],
+        "license": "https://opensource.org/licenses/MIT",
+        "author": {"@type": "Person", "name": config.site_author, "url": "https://ludovic.toinel.com"},
+        "targetProduct": {"@id": application_id}
+      }] %}
+    {% elif page.meta and page.meta.date_modified %}
+      {% set graph = graph + [{
+        "@type": "Article",
+        "headline": page.meta.title or (page.title | striptags),
+        "description": share_description,
+        "url": share_url,
+        "mainEntityOfPage": share_url,
+        "image": share_image,
+        "inLanguage": config.theme.language,
+        "datePublished": page.meta.date_published,
+        "dateModified": page.meta.date_modified,
+        "author": {"@type": "Person", "name": config.site_author, "url": "https://ludovic.toinel.com"},
+        "publisher": {"@id": organization_id}
+      }] %}
+    {% endif %}
+    {% if page.meta and page.meta.faq %}
+      {% set questions = [] %}
+      {% for item in page.meta.faq %}
+        {% if questions.append({
+          "@type": "Question",
+          "name": item.question,
+          "acceptedAnswer": {"@type": "Answer", "text": item.answer}
+        }) %}{% endif %}
+      {% endfor %}
+      {% set graph = graph + [{"@type": "FAQPage", "url": share_url, "inLanguage": config.theme.language, "mainEntity": questions}] %}
+    {% endif %}
+    <script type="application/ld+json">{{ {"@context": "https://schema.org", "@graph": graph} | tojson }}</script>
   {% endif %}
 {% endblock %}

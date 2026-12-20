@@ -6,7 +6,28 @@ icon: material/code-braces
 
 # Development
 
-## Repository layout { #organisation-du-depot }
+## Project repositories { #depots-du-projet }
+
+Carbure's code is split across several repositories of the
+[`carbure-org`](https://github.com/carbure-org) GitHub organization, all under the MIT
+license except the push notification service.
+
+| Repository | Role | Technologies |
+|---|---|---|
+| [`Carbure`](https://github.com/carbure-org/Carbure) | The server: REST API, web portal, MCP server, bank sync with woob, statement import, Docker image published on Docker Hub (`ltoinel/carbure`) and releases. This is where bugs are reported and features proposed | PHP, Vue 3, MariaDB, Docker |
+| [`Carbure-docs`](https://github.com/carbure-org/Carbure-docs) | This site, [carbure.org](https://carbure.org): user documentation in French and English, and **reference specification** of the project (API, data model, apps), published on GitHub Pages | MkDocs |
+| [`Carbure-app-ios`](https://github.com/carbure-org/Carbure-app-ios) | The iPhone app, published on the [App Store](https://apps.apple.com/fr/app/carbure/id6824057363) (see [Mobile apps](applications-mobiles.md)) | Swift, SwiftUI |
+| [`Carbure-app-android`](https://github.com/carbure-org/Carbure-app-android) | The Android app, published on [Google Play](https://play.google.com/store/apps/details?id=org.carbure.app), with the same screens as the iPhone app | Kotlin, Jetpack Compose |
+| [`carbure_ynh`](https://github.com/carbure-org/carbure_ynh) | The [YunoHost](yunohost.md) package: installs, upgrades, backs up and restores Carbure on a YunoHost server | Shell (YunoHost format) |
+| [`Carbure-ScamPrint`](https://github.com/carbure-org/Carbure-ScamPrint) | Open reference list of suspicious bank transaction labels (unauthorized SEPA direct debits, hidden subscriptions, fake debit notices), read by Carbure to [flag a suspicious transaction](portail.md#lab-menu-administration); open to contributions, each entry citing a public source | YAML |
+| `Carbure-push` (private) | The **Carbure Push** service, which holds the Apple (APNs) and Firebase (FCM) credentials and relays notifications from instances to the apps; private because it keeps those secrets (see [Architecture](architecture.md)) | — |
+
+The apps and the YunoHost package follow the server API: an API change stays compatible
+with the versions already installed (see [Adding a route](#ajouter-une-route)). Each
+repository has its `AGENTS.md` (or `CLAUDE.md`) for contributors and coding agents, which
+points to this documentation for the specifications.
+
+## Carbure repository layout { #organisation-du-depot }
 
 | Path | Contents |
 |---|---|
@@ -25,7 +46,6 @@ icon: material/code-braces
 | `docker/` | `Dockerfile`, `docker-compose.yml` (with MariaDB), nginx and PHP-FPM configuration, `entrypoint.sh` |
 | `data/` (not versioned) | Instance data: `conf/` (`prod.ini`), `logs/`, `cache/`, `woob/` (banks and credentials) |
 | `VERSION` | Carbure version (`dev` in the repository, written by the release build) |
-| `docs/`, `mkdocs.yml` | This documentation |
 
 Detailed rules for contributors and coding agents: `AGENTS.md`.
 Open tasks: `TODO.md`.
@@ -328,7 +348,6 @@ git config core.hooksPath .githooks
 | CI | Pull request, push to `main` | PHP/JS/CSS lint, portal unit tests, unit and integration tests (MariaDB), coverage ≥ 90%, portal end-to-end tests (Playwright, report as an artifact on failure); Docker image: hadolint, build, Trivy scan, start with `docker compose`, installation through the wizard and smoke test |
 | Release | Push of a tag (`v1.2.0` or `1.2.0`), or manual run with the tag | CI, `amd64`/`arm64` Docker image published to Docker Hub (`ltoinel/carbure`) (version passed through `CARBURE_VERSION`), with SBOM and provenance, and a provenance attestation signed by GitHub; then creation of the release with the application archive (`src`, `portal`, `swagger`, `sql`, `tools/migrate.php`, `VERSION` written from the tag) and the generated notes |
 | Security | Pull request, push to `main`, every Monday, manual run | Secret scanning of the history (gitleaks), vulnerabilities in the repository's dependencies (Trivy); every Monday and on demand, vulnerabilities in the image published on Docker Hub (Trivy). Reports in the Security tab |
-| Docs | Push to `main`, pull request (documentation changed) | MkDocs build; on `main`, GitHub Pages deployment |
 | PR title | Pull request (opened, edited, pushed) | Title compliant with Conventional Commits (it becomes the `main` commit) |
 
 Actions are pinned by their commit hash (`uses: owner/action@<sha> # vX.Y.Z`),
@@ -441,6 +460,9 @@ With `?debug=true`, a missing key is reported once in the console.
    `portal/i18n/` are all checked) and `composer test` (`MessagesTest`, `StarterTest`).
 
 ## Documentation { #documentation }
+
+This documentation lives in the [`Carbure-docs`](https://github.com/carbure-org/Carbure-docs) repository;
+its Docs workflow builds it on every pull request and deploys it to GitHub Pages from `main`.
 
 ```bash
 pip install -r docs/requirements.txt

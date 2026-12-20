@@ -3,7 +3,7 @@
 > Carbure is a free, open source (MIT) and self-hosted household budget manager. It fetches the transactions of French banks automatically with woob, shows their balances, categorizes them with rules (keywords or conditions on label, amount and direction), and shows budgets, the money flow of the month, trends and insights in a Vue 3 web portal, in iPhone and Android apps, and to AI agents through a read-only MCP server. It runs with Docker, on a Synology NAS or on YunoHost; the data stays on your own server.
 
 - Source code: https://github.com/carbure-org/Carbure
-- Online demo: https://demo.carbure.org/
+- Online demo: https://demo.carbure.org/portal/
 - Docker image: https://hub.docker.com/r/ltoinel/carbure
 - The site is in French at the root, in English under /en/ (each page below has its French version at the same path without /en/).
 

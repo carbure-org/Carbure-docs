@@ -55,7 +55,7 @@ D'après les offres publiques de Linxo et Bankin' en décembre 2026 (Linxo Premi
 Soyons honnêtes, Linxo et Bankin' gardent des avantages :
 
 - **Rien à installer** : Carbure s'héberge soi-même. Avec Docker ou sur un NAS Synology,
-  comptez un quart d'heure ; la [démo en ligne](https://demo.carbure.org/) permet d'essayer
+  comptez un quart d'heure ; la [démo en ligne](https://demo.carbure.org/portal/) permet d'essayer
   avant.
 - **Une seule devise** par installation, pas d'**objectifs d'épargne**, pas d'échéancier
   de factures ni de prévision du solde.
