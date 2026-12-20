@@ -230,6 +230,38 @@ vert le reste des revenus.
 
 ## Menu
 
+### Mon profil
+
+En tête du menu, **votre nom** ouvre **Mon profil**, comme dans le
+[portail](portail.md#mon-profil) : vos nom et adresse, puis quatre rubriques.
+
+- **Profil** : prénom, nom, e-mail, langue (du portail, des notifications et des e-mails)
+  et mot de passe (laisser vide pour le conserver ; 8 caractères minimum). Changer l'e-mail
+  ou le mot de passe demande le **mot de passe actuel** ; l'identifiant n'est pas
+  modifiable. Un nouveau mot de passe ferme les autres sessions, mais pas celle de l'app,
+  et la [connexion biométrique](#face-id-et-empreinte) prend le nouveau mot de passe.
+  L'**apparence** (Système, Clair, Sombre) se règle aussi ici.
+- **Double authentification** : activée ou non, et le nombre de codes de secours restants.
+  **Configurer une application** affiche la clé à copier, ou à ouvrir directement dans
+  l'application d'authentification, puis demande son premier code ; les **codes de
+  secours** s'affichent alors une seule fois. Une fois activée : **Nouveaux codes de
+  secours** et **Désactiver**, avec un code de l'application (ou un code de secours pour
+  désactiver).
+- **Notifications** : pour chaque type (synchronisation, règle « Notifier », dépense
+  importante, budget dépassé, alerte d'un insight, arnaque, solde), le **push** et
+  l'**e-mail**, enregistrés à chaque changement. Les seuils s'y règlent aussi : le montant
+  d'une **dépense importante** (vide : désactivée), le pourcentage d'alerte de **tous les
+  budgets** et celui de **catégories** choisies (de 50 à 200 %). Un canal que le serveur
+  ne peut pas utiliser (pas de service push, pas de serveur SMTP, pas d'adresse e-mail) est
+  grisé, avec la raison.
+- **Mes appareils** : les **applications mobiles** (système, version de l'app, dernière
+  utilisation, et un avertissement quand l'app n'a pas envoyé de jeton de notification) et
+  les **navigateurs web** connectés au portail. Chacun se supprime après confirmation, sauf
+  le téléphone utilisé ; supprimer un navigateur ne ferme pas sa session.
+
+Sur un serveur plus ancien, les rubriques qu'il ne connaît pas encore (double
+authentification, notifications, navigateurs) n'apparaissent pas.
+
 ### Tendances
 
 Les **24 derniers mois** : revenus au-dessus de l'axe, dépenses en dessous et la courbe du
@@ -311,7 +343,7 @@ y compris quand elle est ouverte :
 
 Le contenu, les destinataires, la langue et le choix des canaux (push, email) sont décrits
 dans [Fonctionnalités](fonctionnalites.md#notifications) ; ils se règlent dans **Mon
-profil → Notifications** du portail. Sur iPhone, le **badge** de l'app indique le nombre
+profil → Notifications**, dans l'app comme dans le portail. Sur iPhone, le **badge** de l'app indique le nombre
 de transactions à vérifier.
 
 Les notifications passent par le relais **Carbure Push**, que l'administrateur active

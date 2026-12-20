@@ -220,6 +220,35 @@ the rest of the income in green.
 
 ## Menu { #menu }
 
+### My profile { #mon-profil }
+
+At the top of the menu, **your name** opens **My profile**, as in the
+[portal](portail.md#mon-profil): your name and address, then four sections.
+
+- **Profile**: first name, last name, email, language (of the portal, the notifications and
+  the emails) and password (leave blank to keep it; 8 characters minimum). Changing the
+  email or the password asks for the **current password**; the username cannot be
+  changed. A new password closes the other sessions, but not the app's, and the
+  [biometric login](#face-id-et-empreinte) takes the new password. The **appearance**
+  (System, Light, Dark) is also set here.
+- **Two-factor authentication**: on or off, and the number of recovery codes left. **Set up
+  an app** shows the key to copy, or to open directly in the authenticator app, then asks
+  for its first code; the **recovery codes** are then shown once. Once on: **New recovery
+  codes** and **Disable**, with a code of the app (or a recovery code to disable).
+- **Notifications**: for each kind (synchronization, "Notify" rule, large expense, budget
+  exceeded, insight alert, scam, balance), **push** and **email**, saved at each change.
+  The thresholds are set here too: the amount of a **large expense** (empty: disabled), the
+  alert percentage of **all the budgets** and the one of chosen **categories** (from 50 to
+  200 %). A channel the server cannot use (no push service, no SMTP server, no email
+  address) is greyed out, with the reason.
+- **My devices**: the **mobile apps** (system, app version, last use, and a warning when
+  the app sent no notification token) and the **web browsers** signed in to the portal.
+  Each is removed after a confirmation, except the phone in use; removing a browser does
+  not close its session.
+
+On an older server, the sections it does not know yet (two-factor authentication,
+notifications, browsers) do not show.
+
 ### Trends { #tendances }
 
 The **last 24 months**: income above the axis, expenses below and the balance curve (blue
@@ -297,7 +326,7 @@ version 13). It then receives the server's notifications, including when it is o
 
 The content, recipients, language and choice of channels (push, email) are described in
 [Features](fonctionnalites.md#notifications); they are set in **My profile →
-Notifications** in the portal. On iPhone, the app **badge** shows the number of
+Notifications**, in the app as in the portal. On iPhone, the app **badge** shows the number of
 transactions to review.
 
 Notifications go through the **Carbure Push** relay, which the administrator enables for
