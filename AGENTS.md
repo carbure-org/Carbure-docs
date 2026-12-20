@@ -73,7 +73,8 @@ tools/check-docs-english.sh origin/main   # English version of each changed Fren
 - Never push to `main` (it deploys the site): branch from `origin/main` as
   `<type>/<issue>-<short-topic>` (e.g. `docs/12-mobile-app-links`).
 - PRs are squash-merged and the **PR title becomes the commit of `main`**: it follows
-  [Conventional Commits](https://www.conventionalcommits.org/), `type(scope): description`
+  [Conventional Commits](https://www.conventionalcommits.org/), checked by CI:
+  `type(scope): description`
   — English, imperative, lowercase start, no final period (types `feat`, `fix`,
   `security`, `perf`, `refactor`, `docs`, `test`, `ci`, `chore`, `build`, `revert`;
   breaking change `type(scope)!: …`). Most changes here are `docs(<page>): …`.
