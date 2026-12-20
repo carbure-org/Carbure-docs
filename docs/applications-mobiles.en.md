@@ -51,6 +51,27 @@ A rating or a review on the stores helps the project a lot. For help, join the
 
 ## Login { #connexion }
 
+### First launch { #premier-lancement }
+
+From version 1.15.0, an app installed for the first time asks for the **address of your
+server** (`https://<server>/api/`), with a link to the [installation guide](installation.md)
+for those who do not have one yet. **Try the demo** opens the app without saving a server.
+
+**Test the connection** checks that the server answers, that it is Carbure, and that its
+version suits the app (1.5.0 at least). If all is well, the address is saved and the login
+screen shows. Otherwise the app says why: server unreachable, no Carbure server at this
+address, version too old, invalid certificate, etc.
+
+!!! warning "`http` address"
+    The app warns when the address starts with `http://`: passwords and banking data then
+    travel in clear text. Use HTTPS as soon as the server can be reached from outside your
+    local network.
+
+This step no longer appears once a server is saved. The same warning and the same test are in
+the server settings of the login screen (⚙) and in the [settings](#reglages) of the app.
+
+### Login screen { #ecran-de-connexion }
+
 The login screen asks for the **username** and **password** of the Carbure account.
 
 ![Login screen of the iPhone app, with the Try the demo button](assets/mobile/ios-connexion.png){ loading=lazy }
@@ -222,7 +243,8 @@ Leaving the screen interrupts it.
 ### Settings { #reglages }
 
 - **Server**: the server address; changing it logs you out and forgets the saved
-  password. **Reset to Default** restores the default address.
+  password. **Test the connection** checks the typed address without saving it.
+  **Reset to Default** restores the default address.
 - **Appearance**: **System**, **Light** or **Dark**, applied immediately and saved in the
   profile: the same theme is used in the portal and on the other devices.
 - **Security**: [biometric login](#face-id-et-empreinte).
