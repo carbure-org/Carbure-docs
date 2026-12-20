@@ -119,6 +119,17 @@ téléphone, est signalée.
 Après la connexion, l'app charge le mois en cours (catégories, budgets, transactions,
 aperçus) en affichant chaque étape ; en cas d'échec, **Réessayer** relance le chargement.
 
+Les données restent ensuite à jour sans relancer l'app (iPhone, version 1.15) :
+
+- **Tirer vers le bas** une liste (transactions, budgets, aperçus) recharge le mois et les
+  catégories.
+- **Au retour dans l'app**, seules les données modifiées entre-temps (par un autre membre
+  du foyer, le portail ou une synchronisation) sont rechargées. Avec un serveur antérieur
+  à la 1.11, tout le mois est rechargé.
+- **Pendant l'utilisation**, chaque réponse du serveur indique si les données affichées
+  sont toujours à jour : l'app ne recharge que les écrans concernés, sans interroger le
+  serveur à intervalles réguliers.
+
 ## Écran principal
 
 - **En-tête** : le menu (☰), le **mois** affiché avec ses flèches précédent / suivant, et

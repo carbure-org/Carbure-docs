@@ -114,6 +114,17 @@ set (otherwise the address the portal is opened with), with no username nor pass
 After login, the app loads the current month (categories, budgets, transactions,
 insights), showing each step; if it fails, **Retry** restarts the loading.
 
+The data then stays up to date without restarting the app (iPhone, version 1.15):
+
+- **Pulling down** a list (transactions, budgets, insights) reloads the month and the
+  categories.
+- **Back in the app**, only the data changed meanwhile (by another member of the
+  household, the portal or a synchronization) is reloaded. With a server older than 1.11,
+  the whole month is reloaded.
+- **While the app is used**, each answer of the server tells whether the data shown is
+  still up to date: the app reloads only the screens concerned, without asking the server
+  at regular intervals.
+
 ## Main screen { #ecran-principal }
 
 - **Header**: the menu (☰), the displayed **month** with its previous / next arrows, and
