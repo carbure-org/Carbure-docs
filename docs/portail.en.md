@@ -317,8 +317,9 @@ Sample queries are in [Insight recipes](insights.md).
 ![Trends screen of the Carbure web portal](assets/screenshot-trends.webp)
 
 - Period of **3, 6, 12, 24, 36 or 60 months** ending with the current month, or
-  **Custom**: from a chosen month to a chosen month (the current month at the latest, 240
-  months at most). Beyond 12 months, the axis shows only some of the months, then the years.
+  **Custom**: from a chosen month to a chosen month, each with a list of the months (in the
+  language of the portal) and a list of the years, the length of the period shown before it
+  is applied (the current month at the latest, 240 months at most). Beyond 12 months, the axis shows only some of the months, then the years.
 - **Compare with**: no comparison, the previous period or the same period last
   year.
 - **Key figures**: total savings, average savings per month, savings rate,
@@ -343,7 +344,12 @@ Sample queries are in [Insight recipes](insights.md).
   average of the period, the planned budget
   (categories) and a tooltip on hover. Administrators add them (**Add a chart**, 12 at
   most), move and remove them; the list is shared by the household.
-- **Table** view of the data month by month.
+- **Data of each chart**: the table button at the top right of a chart (flows, savings,
+  savings rate, comparison, by category, custom charts) opens its data as a table, for
+  the period and the categories shown. **Export to CSV** (`;` separator and decimal comma
+  in French, `,` and decimal point in English, UTF-8) or **Export to Excel** (`.xlsx`,
+  one sheet, amounts as numbers) downloads them. The file is made by the browser from the
+  data shown, with no API call.
 
 ## Tags { #tags }
 

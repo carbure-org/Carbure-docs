@@ -1,6 +1,6 @@
 ---
 title: "Support"
-description: "Get help with Carbure: the Discord server, the FAQ, reporting a bug or a vulnerability."
+description: "Get help with Carbure, the self-hosted budget manager: the Discord server, the FAQ, reporting a bug or a vulnerability, contacting us."
 icon: material/lifebuoy
 ---
 

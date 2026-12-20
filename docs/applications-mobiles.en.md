@@ -24,8 +24,8 @@ users, settings) and statement import remain in the [web portal](portail.md).
 
 | | iPhone | Android |
 |---|---|---|
-| Minimum system | iOS 26 | Android 8.0 |
-| Languages | French, English, German, Spanish, Italian, Portuguese (the phone's language) | French, English (the phone's language) |
+| Minimum system | iOS 26 | Android 12 |
+| Languages | French, English, German, Spanish, Italian, Portuguese (the phone's language) | French, English, German, Spanish, Italian, Portuguese (the phone's language) |
 | Passwordless login | Face ID / Touch ID | fingerprint or face (strong biometrics) |
 | Push notifications | Apple (APNs) | Google (Firebase Cloud Messaging) |
 | Siri shortcuts | yes ([see below](#raccourcis-siri)) | no |
@@ -40,7 +40,7 @@ users, settings) and statement import remain in the [web portal](portail.md).
   [Privacy](confidentialite.md)).
 - Available **in France** for now.
 - **Requirement**: a Carbure server [installed](installation.md) and reachable from the
-  phone, or the [online demo](https://demo.carbure.org/) to try it.
+  phone, or the [online demo](https://demo.carbure.org/portal/) to try it.
 - The web portal [can also be installed as an app](portail.md#installer-le-portail-comme-une-application)
   on your phone.
 
@@ -59,7 +59,7 @@ The login screen asks for the **username** and **password** of the Carbure accou
 - **Server address**: the ⚙ button at the top right shows the API address field
   (`https://<server>/api/`); it must use `http` or `https`, with no username or password
   in the URL. It is saved at login, along with the last username entered.
-- **Try the demo**: logs in to the [demo server](https://demo.carbure.org/) with a shared
+- **Try the demo**: logs in to the [demo server](https://demo.carbure.org/portal/) with a shared
   account, without touching the saved server or password. A **DEMO** badge appears under
   the month.
 - **Server version**: before each login, the app reads `GET /health`; if the server

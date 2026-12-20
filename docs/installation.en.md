@@ -25,7 +25,7 @@ Before installing, discover Carbure's [features](fonctionnalites.md) and its
 
 ## Trying Carbure (demo) { #essayer-carbure-demo }
 
-The simplest way: the **online demo** at [demo.carbure.org](https://demo.carbure.org/),
+The simplest way: the **online demo** at [demo.carbure.org](https://demo.carbure.org/portal/),
 with the `demo` / `carbure` account and fictitious data.
 
 To run it at home, with a single command, no database to prepare and no installation:

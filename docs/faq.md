@@ -19,7 +19,7 @@ Une question qui n'est pas ici ? Posez-la sur le
     NAS, un mini-PC, un serveur).
 
 ??? question "Puis-je l'essayer sans rien installer ?"
-    Oui, sur la **démo en ligne** [demo.carbure.org](https://demo.carbure.org/) avec le
+    Oui, sur la **démo en ligne** [demo.carbure.org](https://demo.carbure.org/portal/) avec le
     compte `demo` / `carbure` et des données fictives, ou chez vous en une commande :
     `docker run --rm -p 8080:80 ltoinel/carbure:demo` (voir
     [Installation](installation.md#essayer-carbure-demo)). L'image de démonstration efface
@@ -28,8 +28,9 @@ Une question qui n'est pas ici ? Posez-la sur le
 ??? question "Quelle différence avec les autres applications de budget ?"
     Vos données restent **chez vous** : Carbure ne passe par aucun agrégateur bancaire
     commercial, et l'éditeur n'a accès ni à vos comptes ni à vos transactions. Le
-    [Comparatif](comparatif.md) le situe face aux applications bancaires, aux agrégateurs
-    et aux autres outils auto-hébergés (Firefly III, Actual Budget, Kresus).
+    [Comparatif](comparatif.md) le situe face aux autres outils auto-hébergés (Firefly III,
+    Actual Budget, Kresus), et une page dédiée face à
+    [Linxo et Bankin'](alternative-linxo-bankin.md).
 
 ??? question "Pour qui est fait Carbure ?"
     Pour **un foyer** : une installation, des comptes bancaires communs et les personnes
@@ -56,7 +57,8 @@ Une question qui n'est pas ici ? Posez-la sur le
     Les banques prises en charge par [woob](https://woob.tech/), le projet open source que
     Carbure utilise pour récupérer les opérations : surtout les **banques françaises**.
     Carbure se connecte directement au site de votre banque, sans agrégateur tiers. Une
-    banque absente ? Importez ses relevés (question suivante).
+    banque absente ? Importez ses relevés (question suivante). Voir la
+    [liste des banques](banques.md).
 
 ??? question "Ma banque n'est pas couverte, comment faire ?"
     Téléchargez le relevé sur le site de la banque (**OFX/QFX**, **QIF**, **CSV** ou
@@ -223,7 +225,7 @@ Une question qui n'est pas ici ? Posez-la sur le
     collecte de données, sur l'[App Store](https://apps.apple.com/fr/app/carbure/id6824057363)
     et sur [Google Play](https://play.google.com/store/apps/details?id=org.carbure.app) :
     transactions, pointage, budgets, aperçus, tendances, synchronisation, connexion par
-    Face ID ou empreinte et notifications push. Il faut iOS 26 ou Android 8.0 au minimum.
+    Face ID ou empreinte et notifications push. Il faut iOS 26 ou Android 12 au minimum.
     Voir [Applications mobiles](applications-mobiles.md).
 
 ??? question "Les applications sont-elles disponibles hors de France ?"

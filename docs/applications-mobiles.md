@@ -25,8 +25,8 @@ catégories, insights, utilisateurs, paramètres) et l'import de relevés resten
 
 | | iPhone | Android |
 |---|---|---|
-| Système minimum | iOS 26 | Android 8.0 |
-| Langues | français, anglais, allemand, espagnol, italien, portugais (celle du téléphone) | français, anglais (celle du téléphone) |
+| Système minimum | iOS 26 | Android 12 |
+| Langues | français, anglais, allemand, espagnol, italien, portugais (celle du téléphone) | français, anglais, allemand, espagnol, italien, portugais (celle du téléphone) |
 | Connexion sans mot de passe | Face ID / Touch ID | empreinte ou visage (biométrie forte) |
 | Notifications push | Apple (APNs) | Google (Firebase Cloud Messaging) |
 | Raccourcis Siri | oui ([voir plus bas](#raccourcis-siri)) | non |
@@ -41,7 +41,7 @@ catégories, insights, utilisateurs, paramètres) et l'import de relevés resten
   [Confidentialité](confidentialite.md)).
 - Disponibles **en France** pour le moment.
 - **Prérequis** : un serveur Carbure [installé](installation.md) et accessible depuis le
-  téléphone, ou la [démo en ligne](https://demo.carbure.org/) pour essayer.
+  téléphone, ou la [démo en ligne](https://demo.carbure.org/portal/) pour essayer.
 - Le portail web [s'installe aussi comme une application](portail.md#installer-le-portail-comme-une-application)
   sur le téléphone.
 
@@ -61,7 +61,7 @@ L'écran de connexion demande l'**identifiant** et le **mot de passe** du compte
   l'API (`https://<serveur>/api/`) ; elle doit être en `http` ou `https`, sans identifiant
   ni mot de passe dans l'URL. Elle est enregistrée à la connexion, avec le dernier
   identifiant saisi.
-- **Essayer la démo** : connexion au [serveur de démonstration](https://demo.carbure.org/)
+- **Essayer la démo** : connexion au [serveur de démonstration](https://demo.carbure.org/portal/)
   avec un compte partagé, sans toucher au serveur ni au mot de passe enregistrés. Un
   badge **DÉMO** s'affiche sous le mois.
 - **Version du serveur** : avant chaque connexion, l'app lit `GET /health` ; si le serveur

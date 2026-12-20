@@ -1,8 +1,29 @@
-# Carbure-docs
+<p align="center">
+  <img src="https://raw.githubusercontent.com/carbure-org/Carbure/main/portal/icon.png" alt="Carbure" width="96">
+</p>
 
-Documentation de [Carbure](https://github.com/carbure-org/Carbure), le gestionnaire de budget
-du foyer libre et auto-hébergé, publiée sur **[carbure.org](https://carbure.org/)**
-(anglais sous [/en/](https://carbure.org/en/)).
+<h1 align="center">Carbure-docs</h1>
+
+<p align="center">
+  <strong>La documentation de Carbure.</strong><br>
+  Le site <a href="https://carbure.org/">carbure.org</a> du gestionnaire de budget du foyer libre et
+  auto-hébergé <a href="https://github.com/carbure-org/Carbure">Carbure</a>, en français et en
+  <a href="https://carbure.org/en/">anglais</a>.
+</p>
+
+<p align="center">
+  <strong>📖 Guide de chaque écran · 📐 Spécification de référence · 🌍 Français et anglais</strong>
+</p>
+
+<p align="center">
+  <a href="https://carbure.org/"><strong>▶ Lire la documentation</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/carbure-org/Carbure-docs/actions/workflows/docs.yml"><img src="https://github.com/carbure-org/Carbure-docs/actions/workflows/docs.yml/badge.svg" alt="Docs"></a>
+  <a href="https://carbure.org/"><img src="https://img.shields.io/badge/site-carbure.org-EF4860" alt="Site : carbure.org"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
+</p>
 
 Ce site est à la fois la **documentation des fonctionnalités** pour l'utilisateur et la
 **spécification de référence** du projet (serveur, portail, API, applications mobiles) :
@@ -34,6 +55,15 @@ L'historique vient du dépôt [carbure-org/Carbure](https://github.com/carbure-o
 où la documentation vivait jusqu'à la version 1.14.0 : les numéros `carbure-org/Carbure#…`
 des messages de commit renvoient aux pull requests de ce dépôt.
 
+## Contribuer
+
+Une page fausse, peu claire ou manquante ?
+[Ouvrez une issue](https://github.com/carbure-org/Carbure-docs/issues), ou proposez une pull
+request : lisez [AGENTS.md](AGENTS.md) (règles d'écriture, traduction anglaise, conventions).
+Questions et entraide sur le [Discord](https://discord.gg/QsxYw4Rx9D). Si Carbure vous est
+utile, une ⭐ sur le [dépôt principal](https://github.com/carbure-org/Carbure) aide d'autres
+personnes à le découvrir.
+
 ## Licence
 
-[MIT](LICENSE), comme Carbure.
+[MIT](LICENSE) © Ludovic Toinel, comme Carbure.

@@ -1,0 +1,44 @@
+# Carbure
+
+> Carbure is a free, open source (MIT) and self-hosted household budget manager. It fetches the transactions of French banks automatically with woob, categorizes them with keyword rules, and shows budgets, the money flow of the month, trends and insights in a Vue 3 web portal, in iPhone and Android apps, and to AI agents through a read-only MCP server. It runs with Docker, on a Synology NAS or on YunoHost; the data stays on your own server.
+
+- Source code: https://github.com/carbure-org/Carbure
+- Online demo: https://demo.carbure.org/portal/
+- Docker image: https://hub.docker.com/r/ltoinel/carbure
+- The site is in French at the root, in English under /en/ (each page below has its French version at the same path without /en/).
+
+## Discover
+
+- [Features: expense tracking, budgets and trends](https://carbure.org/en/fonctionnalites/): Everything Carbure does: bank synchronization, rule-based categorization, budgets per category, money flow of the month, trends, notifications and AI agent.
+- [Automatic sync of French banks](https://carbure.org/en/banques/): The French banks that Carbure synchronizes every day with woob, without a third-party aggregator: Crédit Agricole, BNP Paribas, BoursoBank, LCL…
+- [Free alternative to Linxo and Bankin', no ads](https://carbure.org/en/alternative-linxo-bankin/): Carbure, the open source alternative to Linxo and Bankin': French banks, budgets, mobile apps. Free, no ads, your data stays at home.
+- [Comparison of self-hosted budget managers](https://carbure.org/en/comparatif/): Carbure compared with Firefly III, Actual Budget, Kresus, Sure and ezBookkeeping: bank connection, budgets, mobile apps and AI agent.
+- [Frequently asked questions](https://carbure.org/en/faq/): Carbure FAQ: price, supported banks, synchronization, import, budgets, mobile apps, installation, security and backup.
+
+## Install
+
+- [Installing with Docker: self-hosted family budget](https://carbure.org/en/installation/): Install Carbure with Docker: nginx, PHP-FPM and woob image, MariaDB database, in-browser setup wizard and automatic database updates.
+- [Tutorial: install Carbure on a Synology NAS](https://carbure.org/en/synology/): Install Carbure on a Synology NAS (DSM 7.2) with Container Manager and MariaDB 10, without the command line, then sync your bank accounts every day.
+- [Tutorial: install Carbure on YunoHost](https://carbure.org/en/yunohost/): Install Carbure on YunoHost with the carbure_ynh package: a domain of its own, woob and the daily synchronization included, YunoHost backups.
+- [Server configuration (prod.ini file)](https://carbure.org/en/configuration/): Reference of the Carbure configuration: database, tokens, woob, scheduled synchronization, push notifications and logs.
+- [Changelog: the versions of Carbure](https://carbure.org/en/changelog/): Every version of Carbure, from 1.0.0 to today: features, fixes and what to do when upgrading.
+
+## Use
+
+- [Web portal: transactions, budgets and administration](https://carbure.org/en/portail/): The screens of the Carbure web portal: transactions of the month, search, statement import, budgets, money flow, trends, insights, accounts, rules and users.
+- [iPhone and Android mobile apps](https://carbure.org/en/applications-mobiles/): The Carbure apps for iPhone and Android: connecting to your server, Face ID, transactions, budgets, trends and push notifications.
+- [AI agents (MCP): your budget in Claude or ChatGPT](https://carbure.org/en/mcp/): Connect an AI agent (Claude, ChatGPT, Cursor, Copilot, Gemini) to the household budget through Carbure's MCP server, read-only, with OAuth or a token.
+- [Insights: SQL query recipes](https://carbure.org/en/insights/): A collection of use cases for Carbure insights: spending, comparisons, savings, budget and data quality, with the SQL query for each and how to read its result.
+
+## Technical
+
+- [Architecture: web portal, PHP REST API and woob](https://carbure.org/en/architecture/): How Carbure works: Vue 3 portal, PHP REST API without framework, MariaDB, woob synchronization, Carbure Push and MCP server.
+- [REST API reference](https://carbure.org/en/api/): Carbure REST API reference: JWT authentication, transactions, accounts, bank synchronization, budgets, categories, rules and administration.
+- [Security: authentication and bank data](https://carbure.org/en/securite/): How Carbure protects household data: passwords, JWT, sign-in lockout, bank credentials kept by woob and Docker image scanning.
+- [Data model: MariaDB tables and migrations](https://carbure.org/en/modele-donnees/): The schema of the Carbure database (MariaDB or MySQL): users, accounts, transactions, categories, rules, budgets, insights and migrations.
+- [Development: contributing to Carbure](https://carbure.org/en/developpement/): Contribute to Carbure: repository layout, Docker environment, PHPUnit and Playwright tests, PHPStan analysis, conventions and continuous integration.
+
+## Optional
+
+- [Support](https://carbure.org/en/assistance/): Get help with Carbure: the Discord server, the FAQ, reporting a bug or a vulnerability.
+- [Privacy policy of the Carbure apps](https://carbure.org/en/confidentialite/): Data processed by the mobile apps, the Carbure server and Carbure Push: what is collected, why, for how long, and your rights.

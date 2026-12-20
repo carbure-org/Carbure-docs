@@ -20,6 +20,11 @@ theme:
   # Icon of the application in the header and the browser tab
   logo: assets/logo.png
   favicon: assets/logo.png
+  # Inter: the sans serif of banking and fintech interfaces, made for screens;
+  # JetBrains Mono for code. Both served with the site (privacy plugin)
+  font:
+    text: Inter
+    code: JetBrains Mono
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -101,6 +106,8 @@ plugins:
             Fonctionnalités: Features
             Recettes d'insights: Insight recipes
             Comparatif: Comparison
+            Banques françaises: French banks
+            Alternative à Linxo et Bankin': Alternative to Linxo and Bankin'
             Confidentialité: Privacy
             Découvrir: Discover
             Installer: Install
@@ -122,7 +129,7 @@ plugins:
             Assistance: Support
           extra:
             generator: false
-            demo_url: https://demo.carbure.org/
+            demo_url: https://demo.carbure.org/portal/
             discord_url: https://discord.gg/QsxYw4Rx9D
             facebook_url: https://www.facebook.com/profile.php?id=61597107538831
             app_store_url: https://apps.apple.com/fr/app/carbure/id6824057363
@@ -150,7 +157,7 @@ extra:
   generator: false
   # Online demo, Discord server, Facebook page, mobile apps and Docker Hub image, linked from the header
   # (overrides/partials/source.html); the pull count comes from overrides/hooks/docker_pulls.py
-  demo_url: https://demo.carbure.org/
+  demo_url: https://demo.carbure.org/portal/
   discord_url: https://discord.gg/QsxYw4Rx9D
   facebook_url: https://www.facebook.com/profile.php?id=61597107538831
   app_store_url: https://apps.apple.com/fr/app/carbure/id6824057363
@@ -170,10 +177,12 @@ extra:
       link: https://www.facebook.com/profile.php?id=61597107538831
       name: "Carbure sur Facebook"
 
-# Docker Hub pull count of the header, read at build time; no source map of the theme published
+# Docker Hub pull count of the header, read at build time; no source map of the theme published;
+# dates of the pages from git, FAQ structured data, no Cloudflare email obfuscation
 hooks:
   - overrides/hooks/docker_pulls.py
   - overrides/hooks/source_maps.py
+  - overrides/hooks/seo.py
 
 extra_css:
   - stylesheets/extra.css
@@ -204,6 +213,8 @@ nav:
   - Découvrir:
       - Fonctionnalités: fonctionnalites.md
       - Comparatif: comparatif.md
+      - Banques françaises: banques.md
+      - Alternative à Linxo et Bankin': alternative-linxo-bankin.md
   - Installer:
       - Avec Docker: installation.md
       - Sur un NAS Synology: synology.md

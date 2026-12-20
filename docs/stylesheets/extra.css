@@ -395,7 +395,8 @@
 
 /* ===== Header: mobile apps and Docker Hub image (overrides/partials/source.html) ===== */
 
-/* Store and Facebook links: the icon alone in the same white pill as the demo link */
+/* Discord, store and Facebook links: the icon alone in the same white pill as the demo link */
+.carbure-discord,
 .carbure-store {
   padding: 0.25rem 0.5rem;
 }
@@ -477,4 +478,17 @@
     background-color: var(--md-default-bg-color);
     box-shadow: inset -1px 0 0 var(--md-typeset-table-color);
   }
+}
+
+/* ===== Typography ===== */
+
+/* Inter: a slightly tighter letter spacing in titles, as in banking interfaces */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  letter-spacing: -0.02em;
+}
+
+.md-typeset h1 {
+  font-weight: 700;
 }
