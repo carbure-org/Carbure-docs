@@ -10,6 +10,8 @@
 ## Discover
 
 - [Features: expense tracking, budgets and trends](https://carbure.org/en/fonctionnalites/): Everything Carbure does: bank synchronization, rule-based categorization, budgets per category, money flow of the month, trends, notifications and AI agent.
+- [Automatic sync of French banks](https://carbure.org/en/banques/): The French banks that Carbure synchronizes every day with woob, without a third-party aggregator: Crédit Agricole, BNP Paribas, BoursoBank, LCL…
+- [Free alternative to Linxo and Bankin', no ads](https://carbure.org/en/alternative-linxo-bankin/): Carbure, the open source alternative to Linxo and Bankin': French banks, budgets, mobile apps. Free, no ads, your data stays at home.
 - [Comparison of self-hosted budget managers](https://carbure.org/en/comparatif/): Carbure compared with Firefly III, Actual Budget, Kresus, Sure and ezBookkeeping: bank connection, budgets, mobile apps and AI agent.
 - [Frequently asked questions](https://carbure.org/en/faq/): Carbure FAQ: price, supported banks, synchronization, import, budgets, mobile apps, installation, security and backup.
 

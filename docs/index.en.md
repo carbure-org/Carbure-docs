@@ -68,6 +68,8 @@ Transactions, budgets, overviews and notifications of the month.*
 - Use the portal: [Web portal](portail.md)
 - Connect an AI agent: [AI agents (MCP)](mcp.md)
 - Compare with Firefly III, Actual Budget, Kresus, Sure and ezBookkeeping: [Comparison](comparatif.md)
+- See the banks synchronized automatically: [French banks](banques.md)
+- Move from Linxo or Bankin' to Carbure: [Alternative to Linxo and Bankin'](alternative-linxo-bankin.md)
 - Understand how it works: [Architecture](architecture.md)
 - Integrate a client: [API reference](api.md)
 - Contribute: [Development](developpement.md)

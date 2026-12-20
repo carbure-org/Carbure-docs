@@ -68,6 +68,8 @@ poche. Transactions, budgets, aperçus et notifications du mois.*
 - Utiliser le portail : [Portail web](portail.md)
 - Connecter un agent IA : [Agents IA (MCP)](mcp.md)
 - Comparer avec Firefly III, Actual Budget, Kresus, Sure et ezBookkeeping : [Comparatif](comparatif.md)
+- Voir les banques synchronisées automatiquement : [Banques françaises](banques.md)
+- Passer de Linxo ou Bankin' à Carbure : [Alternative à Linxo et Bankin'](alternative-linxo-bankin.md)
 - Comprendre le fonctionnement : [Architecture](architecture.md)
 - Intégrer un client : [Référence de l'API](api.md)
 - Contribuer : [Développement](developpement.md)

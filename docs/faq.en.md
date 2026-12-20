@@ -27,8 +27,9 @@ A question that isn't here? Ask it on the
 ??? question "How is it different from other budgeting apps?"
     Your data stays **at home**: Carbure goes through no commercial bank aggregator, and
     the publisher has access neither to your accounts nor to your transactions. The
-    [Comparison](comparatif.md) places it against banking apps, aggregators and other
-    self-hosted tools (Firefly III, Actual Budget, Kresus).
+    [Comparison](comparatif.md) places it against the other self-hosted tools (Firefly III,
+    Actual Budget, Kresus), and a page of its own against
+    [Linxo and Bankin'](alternative-linxo-bankin.md).
 
 ??? question "Who is Carbure for?"
     For **a household**: one installation, shared bank accounts and the people who follow
@@ -53,7 +54,7 @@ A question that isn't here? Ask it on the
     The banks supported by [woob](https://woob.tech/), the open source project Carbure
     uses to fetch the transactions: mostly **French banks**. Carbure connects directly to
     the website of your bank, with no third-party aggregator. Your bank is missing? Import
-    its statements (next question).
+    its statements (next question). See the [list of banks](banques.md).
 
 ??? question "My bank is not supported, what can I do?"
     Download the statement from the website of the bank (**OFX/QFX**, **QIF**, **CSV** or

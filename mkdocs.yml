@@ -101,6 +101,8 @@ plugins:
             Fonctionnalités: Features
             Recettes d'insights: Insight recipes
             Comparatif: Comparison
+            Banques françaises: French banks
+            Alternative à Linxo et Bankin': Alternative to Linxo and Bankin'
             Confidentialité: Privacy
             Découvrir: Discover
             Installer: Install
@@ -204,6 +206,8 @@ nav:
   - Découvrir:
       - Fonctionnalités: fonctionnalites.md
       - Comparatif: comparatif.md
+      - Banques françaises: banques.md
+      - Alternative à Linxo et Bankin': alternative-linxo-bankin.md
   - Installer:
       - Avec Docker: installation.md
       - Sur un NAS Synology: synology.md
