@@ -158,7 +158,7 @@ budget, a progress bar with the percentage (orange from 80 %, red above 100 %).
 
 A category opens its **details**: a **ring** showing the budget used, then its
 **sub-budgets** (if it has subcategories) or its **transactions** of the month. The ⚙
-button **changes the budget amount** for that month (whole amount in euros).
+button **changes the budget amount** for that month (whole amount).
 
 ![Budgets of the month in the iPhone app](assets/mobile/ios-budgets.png){ loading=lazy }
 { .mobile-screens }
@@ -279,4 +279,5 @@ it, the password protected by biometrics are kept on the phone. Details:
   of a split transaction as transactions of their own (same label, each in its category,
   the total staying the bank's one) and the transactions entered by hand like the others;
   they do not show the tags yet.
-- Amounts in **euros**, like the server.
+- Amounts in the **currency of the server** (its `currency` setting, the euro by default),
+  displayed without any conversion.
