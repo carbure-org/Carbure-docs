@@ -52,6 +52,29 @@ rendez-vous sur le [Discord](https://discord.gg/QsxYw4Rx9D) ; pour un bug, ouvre
 
 ## Connexion
 
+### Premier lancement
+
+À partir de la version 1.15.0, l'app installée pour la première fois demande l'**adresse de
+votre serveur** (`https://<serveur>/api/`), avec un lien vers le
+[guide d'installation](installation.md) pour ceux qui n'en ont pas encore. **Essayer la
+démo** ouvre l'app sans enregistrer de serveur.
+
+**Tester la connexion** vérifie que le serveur répond, qu'il s'agit bien de Carbure et que sa
+version convient à l'app (1.5.0 au minimum). Si tout va bien, l'adresse est enregistrée et
+l'écran de connexion s'affiche. Sinon, l'app dit pourquoi : serveur injoignable, pas de
+serveur Carbure à cette adresse, version trop ancienne, certificat non valide, etc.
+
+!!! warning "Adresse en `http`"
+    L'app prévient quand l'adresse commence par `http://` : les mots de passe et les données
+    bancaires circulent alors en clair. Utilisez HTTPS dès que le serveur est accessible hors
+    de votre réseau local.
+
+Cette étape n'apparaît plus une fois un serveur enregistré. Le même avertissement et le même
+test se trouvent dans les réglages du serveur de l'écran de connexion (⚙) et dans les
+[réglages](#reglages) de l'app.
+
+### Écran de connexion
+
 L'écran de connexion demande l'**identifiant** et le **mot de passe** du compte Carbure.
 
 ![Écran de connexion de l'app iPhone, avec le bouton Essayer la démo](assets/mobile/ios-connexion.png){ loading=lazy }
@@ -210,7 +233,8 @@ succès, avertissement, erreur). Quitter l'écran l'interrompt.
 ### Réglages
 
 - **Serveur** : l'adresse du serveur ; en changer déconnecte et oublie le mot de passe
-  enregistré. **Rétablir** remet l'adresse par défaut.
+  enregistré. **Tester la connexion** vérifie l'adresse saisie sans l'enregistrer.
+  **Rétablir** remet l'adresse par défaut.
 - **Apparence** : **Système**, **Clair** ou **Sombre**, appliqué tout de suite et
   enregistré dans le profil : le même thème est retrouvé dans le portail et sur les autres
   appareils.
