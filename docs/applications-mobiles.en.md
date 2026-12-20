@@ -9,7 +9,8 @@ icon: material/cellphone
 Carbure is available as a **native app** for **iPhone** (SwiftUI) and for **Android**
 (Jetpack Compose). Both offer the same screens and connect to **your** Carbure server,
 through the same [API](api.md) as the web portal: no data goes through a third-party
-service, except push notifications (see [below](#notifications-push)).
+service, except push notifications, which are off by default (see
+[below](#notifications-push)).
 
 [![Play the video “Carbure on iPhone and Android: your budget in your pocket” (YouTube)](assets/mobile-apps-youtube.jpg){ width="1280" height="720" loading=lazy }<span class="teaser__play" aria-hidden="true"></span>](https://www.youtube.com/watch?v=YqSUd7L9fPg){ .teaser data-youtube="YqSUd7L9fPg" title="Carbure on iPhone and Android: your budget in your pocket (YouTube)" }
 
