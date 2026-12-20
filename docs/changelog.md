@@ -17,7 +17,7 @@ appliquez-les depuis le bandeau du portail ou avec `php tools/migrate.php`. Sur 
 la mise à jour du paquet s'en charge (voir [YunoHost](yunohost.md#mettre-a-jour-carbure)).
 Sauvegardez la base avant chaque mise à jour.
 
-## 1.14.0 — à paraître
+## 1.14.0 — 19 décembre 2026
 
 **Nouveautés**
 
@@ -41,7 +41,7 @@ Sauvegardez la base avant chaque mise à jour.
 - **Administration → Appareils** : tous les appareils de l'instance, et leur suppression.
 - La case **Transaction vérifiée** est en haut de la fenêtre d'une transaction, à côté du montant.
 - Le bandeau d'une nouvelle version se remarque mieux et se ferme d'un clic.
-- **Administration → Labo** : des options expérimentales, désactivées par défaut. La
+- **Administration → Lab** : des options expérimentales, désactivées par défaut. La
   première signale les transactions dont le libellé figure dans
   [ScamPrint](https://github.com/carbure-org/Carbure-ScamPrint), un référentiel ouvert de libellés
   bancaires signalés comme frauduleux : un badge **Signalé** dans la liste, des conseils et
@@ -58,7 +58,7 @@ Sauvegardez la base avant chaque mise à jour.
   options en interrupteurs.
 - **Administration → Paramètres** : la valeur par défaut d'un réglage absent du fichier de
   configuration est affichée. L'onglet passe en dernier dans le menu Administration, et
-  l'onglet **Labo** est plus lisible.
+  l'onglet **Lab** est plus lisible.
 - **Recherche par montant** : un montant tapé dans la recherche (`42,50`, `-42.5`) trouve
   les transactions de ce montant ; un montant entier (`42`) celles de 42,00 à 42,99.
 - Le menu **Administration** n'a plus d'onglet **API** : la documentation de l'API

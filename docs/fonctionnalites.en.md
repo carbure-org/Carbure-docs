@@ -26,23 +26,25 @@ who view the same data.
   language (French, English, Spanish, Italian, German or Portuguese), display theme, alert thresholds, the channels of their
   notifications (push, email), their mobile devices (iOS, Android), their web
   browsers, their trusted browsers and their access tokens for AI agents.
-- **Two profiles**:
+- **Three profiles**: user, **read-only** (a member who sees everything without changing
+  anything: a teenager, an accountant) and administrator. The portal hides the changes
+  from a read-only member, and the API refuses them.
 
-| | User | Administrator |
-|---|---|---|
-| View transactions, budgets, flow, insights, trends | ✅ | ✅ |
-| Show or hide the insights | ✅ | ✅ |
-| Set one's alerts on the insights | ✅ | ✅ |
-| Set one's alerts on the balance of the accounts | ✅ | ✅ |
-| Check off and categorize transactions | ✅ | ✅ |
-| Change budget amounts | ✅ | ✅ |
-| Manage their profile, devices, access tokens | ✅ | ✅ |
-| Create and edit categorization rules | ➖ | ✅ |
-| Create and edit categories | ➖ | ✅ |
-| Follow bank accounts, configure banks, synchronize from the portal, update woob modules | ➖ | ✅ |
-| Create and edit insights (SQL queries) | ➖ | ✅ |
-| Enable the MCP server for AI agents | ➖ | ✅ |
-| Manage users and server settings (including emails), view logs, update the database | ➖ | ✅ |
+| | Read-only | User | Administrator |
+|---|---|---|---|
+| View transactions, budgets, flow, insights, trends | ✅ | ✅ | ✅ |
+| Show or hide the insights | ➖ | ✅ | ✅ |
+| Set one's alerts on the insights | ✅ | ✅ | ✅ |
+| Set one's alerts on the balance of the accounts | ✅ | ✅ | ✅ |
+| Check off and categorize transactions | ➖ | ✅ | ✅ |
+| Change budget amounts | ➖ | ✅ | ✅ |
+| Manage their profile, devices, access tokens | ✅ | ✅ | ✅ |
+| Create and edit categorization rules | ➖ | ➖ | ✅ |
+| Create and edit categories | ➖ | ➖ | ✅ |
+| Follow bank accounts, configure banks, synchronize from the portal, update woob modules | ➖ | ➖ | ✅ |
+| Create and edit insights (SQL queries) | ➖ | ➖ | ✅ |
+| Enable the MCP server for AI agents | ➖ | ➖ | ✅ |
+| Manage users and server settings (including emails), view logs, update the database | ➖ | ➖ | ✅ |
 
 The last administrator cannot lose their role.
 
@@ -136,7 +138,9 @@ transactions of the last month still without a category.
   is shown in the notifications and in the iPhone app badge.
 - **Month picker** in the header, limited to months that have transactions.
 - **Search** across all months, from the bar at the top of the page, from two characters,
-  with the total of the transactions found. The **advanced search** (button inside the
+  with the total of the transactions found. An **amount** typed (`42,50`, `-42.5`) finds
+  the transactions of that amount, with its sign if one is given; a whole amount (`42`)
+  those from 42.00 to 42.99. The **advanced search** (button inside the
   field) adds criteria:
   expenses or incomes, smallest and largest amount (without sign), period, categories (with
   their sub-categories) and accounts. Each criterion is shown right below the search bar and

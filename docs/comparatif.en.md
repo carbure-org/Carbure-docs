@@ -57,7 +57,7 @@ advanced analysis and the import of almost every file format (ezBookkeeping).
 |---|---|---|---|---|---|---|
 | Monthly budgets per category | ✅ | ✅ | ✅ envelopes | ✅ | ✅ | ➖ |
 | Subcategories added up in their parent | ✅ | ➖ flat categories, tags | ⚠️ category groups | ➖ | ✅ | ⚠️ two levels of categories |
-| Automatic categorization rules | ✅ keywords, suggested after a manual choice | ✅ rich rule engine | ✅ | ✅ | ✅ rule engine, AI categorization | ⚠️ matching at import, AI recognition |
+| Automatic categorization rules | ✅ keywords or conditions (label, amount, direction), ordered, suggested after a manual choice | ✅ rich rule engine | ✅ | ✅ | ✅ rule engine, AI categorization | ⚠️ matching at import, AI recognition |
 | Checking off transactions | ✅ | ✅ reconciliation | ✅ reconciliation | ➖ | ⚠️ balance reconciliation | ⚠️ reconciliation statements |
 | Charts and trends | ✅ trends, comparisons, monthly flow with its transactions | ✅ reports | ✅ custom reports | ✅ | ✅ cash flow, net worth | ✅ many charts, period comparisons |
 | Custom indicators | ✅ SQL insights | ➖ | ⚠️ custom reports | ➖ | ⚠️ automatic insights | ✅ insights explorer |
@@ -68,10 +68,10 @@ advanced analysis and the import of almost every file format (ezBookkeeping).
 
 | | **Carbure** | **Firefly III** | **Actual Budget** | **Kresus** | **Sure** | **ezBookkeeping** |
 |---|---|---|---|---|---|---|
-| Several users on the same data | ✅ administrator and users | ⚠️ separate users | ✅ | ➖ | ✅ household, roles | ⚠️ separate users |
+| Several users on the same data | ✅ administrator, users and read-only | ⚠️ separate users | ✅ | ➖ | ✅ household, roles | ⚠️ separate users |
 | iPhone | ✅ native app | ⚠️ third-party apps | ⚠️ web app (PWA) | ⚠️ web interface | ⚠️ companion app (login, balances) | ⚠️ web app (PWA) |
 | Android | ✅ native app | ⚠️ third-party apps | ⚠️ web app (PWA) | ⚠️ web interface | ⚠️ companion app (login, balances) | ⚠️ web app (PWA) |
-| Alerts | ✅ iPhone and Android push, email, your choice of: sync, large expense, rule, budget reached | ⚠️ email, Slack, Discord, Mattermost, webhooks | ➖ | ⚠️ email and Apprise notifications: amount, balance; periodic reports | ⚠️ email per rule | ➖ |
+| Alerts | ✅ iPhone and Android push, email, your choice of: sync, large expense, rule, budget reached, balance | ⚠️ email, Slack, Discord, Mattermost, webhooks | ➖ | ⚠️ email and Apprise notifications: amount, balance; periodic reports | ⚠️ email per rule | ➖ |
 
 ## Open and extensible { #ouvert-et-extensible }
 
