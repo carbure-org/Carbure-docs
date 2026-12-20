@@ -70,3 +70,23 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # Bing (and the AI assistants that search with it) learn about the changed pages at once,
+  # instead of at their next crawl. A push submits the pages changed since the previous
+  # commit of main (every page if the theme changed); a manual run submits every page
+  indexnow:
+    name: Submit the changed pages to IndexNow
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Submit to IndexNow
+        env:
+          BEFORE: ${{ github.event_name == 'push' && github.event.before || '' }}
+        run: tools/indexnow.py "${BEFORE:---all}"

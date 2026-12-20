@@ -72,6 +72,6 @@ suits French banks particularly well. See the [comparison](comparatif.md).
 
 ## Try it
 
-- The [online demo](https://demo.carbure.org/), with made-up data.
+- The [online demo](https://demo.carbure.org/portal/), with made-up data.
 - [Installing with Docker](installation.md), on a [Synology NAS](synology.md) or with
   [YunoHost](yunohost.md): the image includes woob.

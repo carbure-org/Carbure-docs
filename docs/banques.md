@@ -75,6 +75,6 @@ woob, ce qui convient particulièrement aux banques françaises. Voir le
 
 ## Essayer
 
-- La [démo en ligne](https://demo.carbure.org/), avec des données fictives.
+- La [démo en ligne](https://demo.carbure.org/portal/), avec des données fictives.
 - L'[installation avec Docker](installation.md), sur un [NAS Synology](synology.md) ou
   avec [YunoHost](yunohost.md) : l'image inclut woob.

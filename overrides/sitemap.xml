@@ -1,7 +1,7 @@
 {#-
   Theme override of the sitemap of mkdocs-static-i18n: every page with its language links
-  (x-default = the French page), without the pages marked `noindex: true` and without the build date
-  and change frequency, which would claim that every page changes every day.
+  (x-default = the French page), without the pages marked `noindex: true` and with the date of
+  its last commit, without the change frequency.
 -#}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -14,6 +14,10 @@
     {%- endif %}
     <url>
         <loc>{{ file.page.canonical_url | e }}</loc>
+    {#- Date of the last commit of the page (overrides/hooks/seo.py) -#}
+    {%- if file.page.meta and file.page.meta.date_modified %}
+        <lastmod>{{ file.page.meta.date_modified }}</lastmod>
+    {%- endif %}
     {#- The page of the other language is not built yet when this one is written: its
         address comes from its file, as in the plugin's own template -#}
     {%- for i18n_locale, i18n_file in file.alternates.items() %}

@@ -1,6 +1,6 @@
 ---
 title: "Assistance"
-description: "Obtenir de l'aide sur Carbure : le serveur Discord, la FAQ, signaler un bug ou une vulnérabilité."
+description: "Obtenir de l'aide sur Carbure, le gestionnaire de budget auto-hébergé : serveur Discord, FAQ, signaler un bug ou une vulnérabilité, nous écrire."
 icon: material/lifebuoy
 ---
 
