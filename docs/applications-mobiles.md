@@ -180,7 +180,7 @@ montant garde la couleur de la catégorie. L'anneau du détail suit la même rè
 
 Une catégorie ouvre son **détail** : un **anneau** du budget consommé, puis ses
 **sous-budgets** (si elle a des sous-catégories) ou ses **transactions** du mois. Le
-bouton ⚙ **modifie le montant du budget** de ce mois (montant entier en euros).
+bouton ⚙ **modifie le montant du budget** de ce mois (montant entier).
 
 ![Budgets du mois dans l'app iPhone](assets/mobile/ios-budgets.png){ loading=lazy }
 { .mobile-screens }
@@ -305,4 +305,5 @@ gardés sur le téléphone. Détails : [Politique de confidentialité](confident
   affichent les **parts** d'une transaction répartie comme des transactions à part entière
   (même libellé, chacune dans sa catégorie, le total restant celui de la banque) et les
   transactions saisies à la main comme les autres ; elles n'affichent pas encore les tags.
-- Montants en **euros**, comme le serveur.
+- Montants dans la **devise du serveur** (son réglage `currency`, l'euro par défaut),
+  affichés sans conversion.
