@@ -59,7 +59,7 @@ Transactions, budgets, overviews and notifications of the month.*
 | AI agents | Read-only MCP server, enabled by an administrator; Claude (web, Desktop, mobile) connected through OAuth without a token, other agents with an access token with a validity period |
 | Users | User, read-only and administrator profiles, language (fr, en, es, it, de, pt), theme, alert thresholds, notification channels, devices, last sign-in, lockout after 5 failed sign-ins, sign-out from every device |
 | Display | Light or dark theme (follows the system, or picked in one click), increased contrast and system forced colors, WCAG AA accessibility, portal installable as an app |
-| Administration | Users, devices of the instance, server settings (including email sending, with a test email), filterable logs, scheduled synchronization command, one-click database update, experimental options (Lab: transactions flagged by [ScamPrint](https://github.com/carbure-org/Carbure-ScamPrint)) |
+| Administration | Users, devices of the instance, server settings (including email sending, with a test email), filterable logs, scheduled synchronization command, one-click database update, experimental options (Lab: transactions flagged by [ScamPrint](https://github.com/carbure-org/Carbure-scamprint)) |
 
 ## Where to start? { #par-ou-commencer }
 

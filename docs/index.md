@@ -59,7 +59,7 @@ poche. Transactions, budgets, aperçus et notifications du mois.*
 | Agents IA | Serveur MCP en lecture seule, activable par un administrateur ; Claude (web, Desktop, mobile) connecté par OAuth sans jeton, les autres agents avec un jeton d'accès à durée de validité |
 | Utilisateurs | Profils utilisateur, lecture seule et administrateur, langue (fr, en, es, it, de, pt), thème, seuils d'alerte, canaux des notifications, appareils, dernière connexion, blocage après 5 échecs de connexion, déconnexion de tous les appareils |
 | Affichage | Thème clair ou sombre (suit le système, ou choisi d'un clic), contraste augmenté et couleurs forcées du système, accessibilité WCAG AA, portail installable comme une application |
-| Administration | Utilisateurs, appareils de l'instance, paramètres du serveur (dont l'envoi des emails, avec un email de test), logs filtrables, commande de synchronisation planifiée, mise à jour de la base en un clic, options expérimentales (Lab : transactions signalées par [ScamPrint](https://github.com/carbure-org/Carbure-ScamPrint)) |
+| Administration | Utilisateurs, appareils de l'instance, paramètres du serveur (dont l'envoi des emails, avec un email de test), logs filtrables, commande de synchronisation planifiée, mise à jour de la base en un clic, options expérimentales (Lab : transactions signalées par [ScamPrint](https://github.com/carbure-org/Carbure-scamprint)) |
 
 ## Par où commencer ?
 
