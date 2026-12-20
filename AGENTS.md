@@ -73,6 +73,23 @@ tools/check-docs-english.sh origin/main   # English version of each changed Fren
 - Site texts are written for the users: French first, plain words, no internal ids;
   commits, comments of `mkdocs.yml` and hooks in English.
 
+## README
+
+Shared by every carbure-org repository:
+
+- `README.md` in English, `README.fr.md` its French version, changed together; a language
+  switch at the top of both.
+- Header, in this order: icon, title, language switch, tagline, highlights line, call to
+  action (demo or store buttons), badges, then the YouTube video of the project if it has
+  one (server: the teaser; mobile apps: the mobile video).
+- Badges, flat style, in this order: CI (one or more workflows) · version · platform ·
+  stack · docs · license.
+- Chapters, in this order: Features, the presentation chapters of the project, Getting
+  started, its technical chapters, Development, Support, Contributing, License (in French:
+  Fonctionnalités, Démarrer, Développement, Assistance, Contribuer, Licence).
+- The Carbure README presents the server; each mobile app is presented in its own
+  repository; the organization profile (`carbure-org/.github`) presents the whole project.
+
 ## Issues, branches, PRs and commits
 
 - Every change starts from an issue (here, or the one of the code repository it documents);
