@@ -21,12 +21,14 @@ a pull request linked to the one of the code. Public repository: nothing private
 | `docs/assets/`, `docs/stylesheets/`, `docs/javascripts/` | Images, CSS and scripts of the site (all served locally) |
 | `docs/.well-known/` | `apple-app-site-association` (iOS Universal Links) and `assetlinks.json` (Android App Links): hidden directory, published by `include-hidden-files` |
 | `docs/llms.txt`, `docs/robots.txt` | Files for the AI agents and the crawlers |
+| `docs/<32 hex>.txt` | IndexNow key of carbure.org (public by design: it proves that the site owns it) |
 | `docs/changelog.md`, `docs/changelog.en.md` | Changelog of the Carbure releases |
 | `docs/requirements.txt` | Pinned ranges of MkDocs and its plugins (Dependabot pip) |
 | `mkdocs.yml` | Configuration, navigation (`nav_translations` for the English titles) |
 | `overrides/` | Overrides of the Material theme (`main.html`, `partials/`, `sitemap.xml`) and MkDocs hooks (`hooks/`) |
 | `tools/check-docs-english.sh` | CI check: every French page has its English version, changed with it |
-| `.github/workflows/docs.yml` | Build `--strict` on each pull request, deploy to GitHub Pages from `main` |
+| `tools/indexnow.py` | Submits the pages changed by a deployment to IndexNow (Bing) |
+| `.github/workflows/docs.yml` | Build `--strict` on each pull request, deploy to GitHub Pages from `main`, then IndexNow |
 
 ## Commands
 
@@ -63,6 +65,11 @@ tools/check-docs-english.sh origin/main   # English version of each changed Fren
 - Every Carbure release adds its version to `changelog.md` and `changelog.en.md` (newest
   first: features, fixes, security, what to do when upgrading, with the migrations), in a
   pull request of its own.
+- **Search engines**: every indexable page has a `title` and a `description` (110 to 160
+  characters) in its front matter and one `# ` heading. The structured data (schema.org),
+  the dates (last git commit of the page) and the sitemap are generated
+  (`overrides/main.html`, `overrides/hooks/seo.py`): nothing to write by hand, except
+  `llms.txt` for a new page.
 - Site texts are written for the users: French first, plain words, no internal ids;
   commits, comments of `mkdocs.yml` and hooks in English.
 

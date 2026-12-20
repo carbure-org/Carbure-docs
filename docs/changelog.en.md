@@ -1,6 +1,6 @@
 ---
 title: "Changelog: the versions of Carbure"
-description: "Every version of Carbure, from 1.0.0 to today: features, fixes and what to do when upgrading."
+description: "Every version of Carbure, the self-hosted budget manager, from 1.0.0 to today: new features, fixes, security and what to do when upgrading."
 icon: material/history
 ---
 

@@ -3,6 +3,11 @@
   with the ways back into the documentation.
 -#}
 {% extends "main.html" %}
+{#- Reached at /404.html too: kept out of search engines -#}
+{% block site_meta %}
+  {{ super() }}
+  <meta name="robots" content="noindex">
+{% endblock %}
 {% block htmltitle %}
   <title>Page introuvable / Page not found - {{ config.site_name }}</title>
 {% endblock %}

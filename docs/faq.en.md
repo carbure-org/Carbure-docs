@@ -18,7 +18,7 @@ A question that isn't here? Ask it on the
     the machine that runs it (a NAS, a mini-PC, a server).
 
 ??? question "Can I try it without installing anything?"
-    Yes, on the **online demo** [demo.carbure.org](https://demo.carbure.org/) with the
+    Yes, on the **online demo** [demo.carbure.org](https://demo.carbure.org/portal/) with the
     `demo` / `carbure` account and fictitious data, or at home in one command:
     `docker run --rm -p 8080:80 ltoinel/carbure:demo` (see
     [Installation](installation.md#essayer-carbure-demo)). The demo image wipes its data at
