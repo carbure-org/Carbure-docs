@@ -479,3 +479,16 @@
     box-shadow: inset -1px 0 0 var(--md-typeset-table-color);
   }
 }
+
+/* ===== Typography ===== */
+
+/* Inter: a slightly tighter letter spacing in titles, as in banking interfaces */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  letter-spacing: -0.02em;
+}
+
+.md-typeset h1 {
+  font-weight: 700;
+}
