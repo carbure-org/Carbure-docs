@@ -25,7 +25,8 @@ relu à chaque requête), sauf le conteneur Docker pour `SYNC_INTERVAL`.
     Les clés marquées ✏️ dans les tableaux ci-dessous s'y modifient directement : `log_level`,
     `log_retention_days`, `savings_category`, `public_url`, `currency`, `next_month_day`, `update_check`, `woob_transactions`,
     `woob_logging`, `woob_debug`, `woob_auto_update`, `woob_relabel`, `woob_2fa_wait`, `woob_2fa_retries`,
-    `push_api_key` et les réglages
+    `push_api_key`, la connexion unique (`oidc_issuer`, `oidc_client_id`,
+    `oidc_client_secret`, `oidc_skip_mfa`) et les réglages
     SMTP (`smtp_host`, `smtp_port`, `smtp_encryption`, `smtp_auth`, `smtp_username`,
     `smtp_password`, `smtp_from`, `smtp_from_name`). Chaque valeur est
     vérifiée (liste de valeurs, nombre borné, format) avant l'écriture, et le fichier
@@ -55,7 +56,7 @@ ce fichier (voir [Réglages en base](#reglages-en-base)).
 | `update_check` ✏️ | `true` / `false` | Bandeau des administrateurs quand une nouvelle version de Carbure est publiée : le serveur demande la dernière version à l'API publique de GitHub (`api.github.com`) au plus une fois par jour, sans rien envoyer sur l'instance (une requête anonyme, comme un téléchargement), et garde la réponse en base. `true` par défaut (ou si la clé est absente) ; `false` : jamais demandé. Jamais pour une version de développement |
 | `next_month_day` ✏️ | `0` à `31` | Jour du mois à partir duquel un **virement reçu** (le salaire) compte pour le mois suivant : daté de ce jour ou après, il est rattaché au 1er du mois suivant, le mois qu'il finance ; sa date réelle reste visible dans le détail de la transaction. `25` par défaut (ou si la valeur n'est pas un nombre) ; `0` : jamais déplacé. S'applique aux transactions importées ou synchronisées ensuite, pas à celles déjà enregistrées. Voir [Mois de rattachement](fonctionnalites.md#deroulement-dune-synchronisation) |
 | `savings_category` ✏️ | nom | Catégorie dont les transactions (avec ses sous-catégories) constituent l'épargne de l'onglet Tendances ; `Epargne` par défaut, casse et accents ignorés |
-| `public_url` ✏️ | URL | Facultatif : adresse publique de Carbure (`https://carbure.exemple.fr`), annoncée aux agents IA qui se connectent par OAuth et aux applications mobiles par le QR code de **Mes appareils**. Par défaut, déduite de la requête : à renseigner si le proxy HTTPS n'envoie pas `X-Forwarded-Proto` |
+| `public_url` ✏️ | URL | Facultatif : adresse publique de Carbure (`https://carbure.exemple.fr`), annoncée aux agents IA qui se connectent par OAuth et aux applications mobiles par le QR code de **Mes appareils**. Par défaut, déduite de la requête : à renseigner si le proxy HTTPS n'envoie pas `X-Forwarded-Proto`. La changer (ou changer de domaine) invalide toutes les passkeys déjà enregistrées (voir [Sécurité](securite.md#connexion-par-cle-dacces-passkey-webauthn)) |
 
 ## `[database]`
 
@@ -91,6 +92,81 @@ transaction importée.
 | `password_salt` | Sel des anciens mots de passe SHA-256, utilisé seulement pour les migrer vers bcrypt à la connexion |
 | `mfa_required` | `true` : double authentification (code d'une application TOTP) imposée à la connexion de tous les utilisateurs, sauf depuis un appareil mobile (iOS, Android) déjà enregistré ou un navigateur de confiance (6 mois) ; `false` par défaut. Modifiable dans **Administration › Paramètres** ; le repasser à `false` dans le fichier est le recours d'un administrateur qui a perdu son téléphone et ses codes de secours. Voir [Sécurité](securite.md#double-authentification-totp). |
 | `sync_token` | Secret permettant au planificateur d'appeler `/api/bank/sync` sans JWT, dans l'en-tête `X-Sync-Token` (`?token=` dans l'URL : obsolète). Vide = seul un utilisateur connecté peut lancer la synchro. |
+| `oidc_issuer` ✏️ | Émetteur (URL) du fournisseur OpenID Connect (Authelia, Keycloak, tout fournisseur avec `/.well-known/openid-configuration`) ; en `https://` ; vide = connexion unique désactivée |
+| `oidc_client_id` ✏️ | Identifiant du client déclaré auprès du fournisseur |
+| `oidc_client_secret` ✏️ | Secret du client (authentification `client_secret_basic` au point de jeton) |
+| `oidc_skip_mfa` ✏️ | `true` : la double authentification de Carbure n'est pas demandée après une connexion unique ; `false` par défaut. À n'activer que si le fournisseur impose lui-même une double authentification : sinon, un mot de passe du fournisseur suffit pour entrer dans Carbure |
+
+### Connexion unique (OIDC) { #connexion-unique-oidc }
+
+La connexion unique s'active en renseignant les trois réglages `oidc_issuer`,
+`oidc_client_id` et `oidc_client_secret` (`Carbure\Resources\Oidc::enabled()`) : tant que
+l'un des trois est vide, le bouton **Connexion unique (SSO)** n'apparaît pas et les 3
+routes de connexion unique répondent `404`. Le protocole (flux autorisation + PKCE S256, authentification du client
+par `client_secret_basic`) est implémenté sans dépendance par `Carbure\Lib\Oidc` ; voir
+[Sécurité](securite.md#connexion-unique-oidc) pour le détail du flux et
+[Référence de l'API](api.md#utilisateurs) pour ses routes.
+
+**URI de redirection** : le fournisseur doit connaître
+`<adresse publique>/api/user/login/oidc/callback` (`public_url`, ou l'adresse déduite de
+la requête) : déclarez le client avec cette URI avant d'activer le réglage (voir les
+exemples ci-dessous).
+
+**Correspondance de compte** : chaque utilisateur lie lui-même son identité du
+fournisseur depuis **Mon profil › Double authentification** (bloc **Connexion unique
+(SSO)**), après avoir saisi son mot de passe (et le code de son application quand sa
+double authentification est activée). Carbure retient l'identité stable donnée par le
+fournisseur (émetteur `iss` et identifiant `sub` de l'`id_token`), jamais le nom
+d'utilisateur ni l'email : la connexion unique ne connecte que l'utilisateur qui l'a
+liée, ne crée aucun compte, et refuse une identité liée à personne.
+
+**Double authentification** : après une connexion unique, Carbure demande son propre
+second facteur comme après un mot de passe, sauf si `oidc_skip_mfa` vaut `true`.
+
+!!! warning "Émetteur (`issuer`)"
+    `oidc_issuer` doit être **l'émetteur exact** du document de découverte
+    (`{oidc_issuer}/.well-known/openid-configuration`, champ `issuer`) : une différence
+    (`/` final, port, chemin) fait échouer la découverte. L'émetteur doit être en **`https://`** (`http://`
+    n'est accepté que sur l'adresse de bouclage `localhost`, `127.0.0.1` ou `[::1]`,
+    pour les tests), comme les points d'autorisation et de jeton annoncés par la
+    découverte : sinon la connexion unique répond `502` et la connexion est impossible. Si le fournisseur présente un certificat d'une autorité interne, le
+    conteneur Carbure doit lui faire confiance (image personnalisée qui l'ajoute à son
+    magasin, ou volume monté sur `/etc/ssl/certs`) : sans cela, la découverte et
+    l'échange de code échouent et la connexion est impossible.
+
+**Exemple Authelia** (`configuration.yml`, section `identity_providers.oidc.clients`) :
+
+```yaml
+identity_providers:
+  oidc:
+    clients:
+      - client_id: carbure
+        client_name: Carbure
+        # hachage du secret (authelia crypto hash generate pbkdf2) : jamais le secret en
+        # clair dans ce fichier ; c'est le secret en clair qui va dans oidc_client_secret
+        client_secret: '$pbkdf2-sha512$...'
+        redirect_uris:
+          - https://carbure.exemple.fr/api/user/login/oidc/callback
+        scopes:
+          - openid
+          - profile
+          - email
+        token_endpoint_auth_method: client_secret_basic
+        authorization_policy: one_factor
+        pkce_challenge_method: S256
+```
+
+**Keycloak** : dans le realm choisi,
+
+1. **Clients → Create client** : type `OpenID Connect`, Client ID `carbure`.
+2. **Capability config** : `Client authentication` activé (client confidentiel),
+   `Standard flow` activé, `Direct access grants` désactivé.
+3. **Login settings** : `Valid redirect URIs` =
+   `https://carbure.exemple.fr/api/user/login/oidc/callback`.
+4. Onglet **Credentials** : copier le `Client secret` dans `oidc_client_secret`.
+5. Onglet **Advanced** : `Proof Key for Code Exchange Code Challenge Method` = `S256`.
+6. `oidc_issuer` = `https://<keycloak>/realms/<realm>`.
+
 
 ## `[woob]`
 

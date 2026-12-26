@@ -24,7 +24,8 @@ Git and must never be published. After a manual change, nothing needs to be rest
     The keys marked ✏️ in the tables below can be changed there directly: `log_level`,
     `log_retention_days`, `savings_category`, `public_url`, `currency`, `next_month_day`, `update_check`, `woob_transactions`,
     `woob_logging`, `woob_debug`, `woob_auto_update`, `woob_relabel`, `woob_2fa_wait`, `woob_2fa_retries`,
-    `push_api_key` and the
+    `push_api_key`, single sign-on (`oidc_issuer`, `oidc_client_id`,
+    `oidc_client_secret`, `oidc_skip_mfa`) and the
     SMTP settings (`smtp_host`, `smtp_port`, `smtp_encryption`, `smtp_auth`, `smtp_username`,
     `smtp_password`, `smtp_from`, `smtp_from_name`). Each value is
     checked (list of values, bounded number, format) before writing, and the previous file
@@ -54,7 +55,7 @@ this file (see [Settings in the database](#reglages-en-base)).
 | `update_check` ✏️ | `true` / `false` | Banner of the administrators when a new release of Carbure is published: the server asks the public API of GitHub (`api.github.com`) for the latest release at most once a day, sending nothing about the instance (an anonymous request, like a download), and keeps the answer in the database. `true` by default (or when the key is missing); `false`: never asked. Never for a development version |
 | `next_month_day` ✏️ | `0` to `31` | Day of the month from which a **received transfer** (the salary) counts for the next month: dated on this day or later, it is attached to the 1st of the next month, the month it pays for; its actual date remains visible in the transaction details. `25` by default (or when the value is not a number); `0`: never moved. Applies to the transactions imported or synchronized afterwards, not to those already saved. See [Month of attribution](fonctionnalites.md#deroulement-dune-synchronisation) |
 | `savings_category` ✏️ | name | Category whose transactions (including its subcategories) make up the savings in the Trends tab; `Epargne` by default, case and accents ignored |
-| `public_url` ✏️ | URL | Optional: public address of Carbure (`https://carbure.exemple.fr`), advertised to AI agents that connect through OAuth and to the mobile apps by the QR code of **My devices**. By default, inferred from the request: set it if the HTTPS proxy does not send `X-Forwarded-Proto` |
+| `public_url` ✏️ | URL | Optional: public address of Carbure (`https://carbure.exemple.fr`), advertised to AI agents that connect through OAuth and to the mobile apps by the QR code of **My devices**. By default, inferred from the request: set it if the HTTPS proxy does not send `X-Forwarded-Proto`. Changing it (or the domain) invalidates every passkey already registered (see [Security](securite.en.md#connexion-par-cle-dacces-passkey-webauthn)) |
 
 ## `[database]` { #database }
 
@@ -90,6 +91,82 @@ transaction.
 | `password_salt` | Salt of the old SHA-256 passwords, used only to migrate them to bcrypt at login |
 | `mfa_required` | `true`: two-factor authentication (code from a TOTP app) required at login for all users, except from an already registered mobile device (iOS, Android) or a trusted browser (6 months); `false` by default. Can be changed in **Administration › Settings**; setting it back to `false` in the file is the fallback for an administrator who lost their phone and recovery codes. See [Security](securite.md#double-authentification-totp). |
 | `sync_token` | Secret that lets the scheduler call `/api/bank/sync` without a JWT, in the `X-Sync-Token` header (`?token=` in the URL: deprecated). Empty = only a logged-in user can start the sync. |
+| `oidc_issuer` ✏️ | Issuer (URL) of the OpenID Connect provider (Authelia, Keycloak, any provider with `/.well-known/openid-configuration`), with `https://`; empty = single sign-on disabled |
+| `oidc_client_id` ✏️ | Client id registered with the provider |
+| `oidc_client_secret` ✏️ | Client secret (`client_secret_basic` authentication at the token endpoint) |
+| `oidc_skip_mfa` ✏️ | `true`: Carbure's two-factor authentication is not asked after a single sign-on; `false` by default. Only enable it if the provider enforces its own two-factor authentication: otherwise, a password of the provider is enough to get into Carbure |
+
+### Single sign-on (OIDC) { #connexion-unique-oidc }
+
+Single sign-on is enabled by setting the three settings `oidc_issuer`,
+`oidc_client_id` and `oidc_client_secret` (`Carbure\Resources\Oidc::enabled()`): as long
+as any of the three is empty, the **Single sign-on (SSO)** button is not shown and the 3
+single sign-on routes answer `404`. The protocol (authorization flow + PKCE S256, client authentication with
+`client_secret_basic`) is implemented with no dependency by `Carbure\Lib\Oidc`; see
+[Security](securite.en.md#connexion-unique-oidc) for the flow in detail and
+[API reference](api.en.md#utilisateurs) for its routes.
+
+**Redirect URI**: the provider must know
+`<public address>/api/user/login/oidc/callback` (`public_url`, or the address inferred
+from the request): declare the client with this URI before enabling the setting (see the
+examples below).
+
+**Account mapping**: each user links their identity at the provider themselves from
+**My profile › Two-factor authentication** (**Single sign-on (SSO)** block), after typing
+their password (and the code of their authenticator app when their two-factor
+authentication is enabled). Carbure keeps the stable identity given by the provider
+(issuer `iss` and identifier `sub` of the `id_token`), never the username or the email:
+single sign-on only signs in the user who linked it, never creates an account, and
+refuses an identity linked to nobody.
+
+**Two-factor authentication**: after a single sign-on, Carbure asks for its own second
+factor as after a password, unless `oidc_skip_mfa` is `true`.
+
+!!! warning "Issuer"
+    `oidc_issuer` must be the **exact issuer** of the discovery document
+    (`{oidc_issuer}/.well-known/openid-configuration`, `issuer` field): a difference
+    (trailing `/`, port, path) makes discovery fail. The issuer must use **`https://`** (`http://` is
+    only accepted on the loopback address `localhost`, `127.0.0.1` or `[::1]`, for
+    tests), as must the authorization and token endpoints announced by discovery:
+    otherwise single sign-on answers `502` and login is impossible. If the
+    provider presents a certificate from an internal authority, the Carbure container
+    must trust it (a custom image adding it to its store, or a volume mounted on
+    `/etc/ssl/certs`): without this, discovery and the code exchange fail and login is
+    impossible.
+
+**Authelia example** (`configuration.yml`, `identity_providers.oidc.clients` section):
+
+```yaml
+identity_providers:
+  oidc:
+    clients:
+      - client_id: carbure
+        client_name: Carbure
+        # hash of the secret (authelia crypto hash generate pbkdf2): never the clear-text
+        # secret in this file; the clear-text secret goes into oidc_client_secret
+        client_secret: '$pbkdf2-sha512$...'
+        redirect_uris:
+          - https://carbure.example.com/api/user/login/oidc/callback
+        scopes:
+          - openid
+          - profile
+          - email
+        token_endpoint_auth_method: client_secret_basic
+        authorization_policy: one_factor
+        pkce_challenge_method: S256
+```
+
+**Keycloak**: in the chosen realm,
+
+1. **Clients → Create client**: type `OpenID Connect`, Client ID `carbure`.
+2. **Capability config**: `Client authentication` on (confidential client),
+   `Standard flow` on, `Direct access grants` off.
+3. **Login settings**: `Valid redirect URIs` =
+   `https://carbure.example.com/api/user/login/oidc/callback`.
+4. **Credentials** tab: copy the `Client secret` into `oidc_client_secret`.
+5. **Advanced** tab: `Proof Key for Code Exchange Code Challenge Method` = `S256`.
+6. `oidc_issuer` = `https://<keycloak>/realms/<realm>`.
+
 
 ## `[woob]` { #woob }
 
