@@ -440,6 +440,8 @@ Avec `?debug=true`, une clé manquante est signalée une fois dans la console.
   texte vide ; chaque clé utilisée par le portail existe et aucune clé n'est inutilisée.
   `tests/portal/i18n.test.mjs` le vérifie (les clés construites par le code,
   `t('syncStep_' + étape)`, sont reconnues par leur préfixe).
+- L'objet `serverMessages` contient les textes des notifications et des emails, écrits par le
+  serveur (`src/lib/Messages.php`) ; le même test vérifie que le code PHP les utilise tous.
 - Les fichiers gardent l'indentation de 4 espaces et une fin de ligne finale (vérifié
   par le même test).
 
@@ -454,8 +456,8 @@ Avec `?debug=true`, une clé manquante est signalée une fois dans la console.
    la langue, avec `lang`) aux listes de langue de `portal/index.html` (profil et
    assistant d'installation).
 3. Côté serveur, l'ajouter à `Messages::LANGUAGES` (accepté par `PUT /user` et
-   l'installation) avec ses textes, ses séparateurs de montant et son format de date dans
-   `src/lib/Messages.php`, et ses noms de catégories et d'insights dans `sql/starter.json`.
+   l'installation) avec ses séparateurs de montant et son format de date dans
+   `src/lib/Messages.php` (ses textes sont l'objet `serverMessages` du fichier JSON), et ses noms de catégories et d'insights dans `sql/starter.json`.
 4. Lancer les tests : `node --test 'tests/portal/*.test.mjs'` (les fichiers de
    `portal/i18n/` sont tous vérifiés) et `composer test` (`MessagesTest`, `StarterTest`).
 

@@ -255,8 +255,8 @@ Two sub-tabs: **Flow** (shown by default) and **Budgets**.
   budgeted expenses.
 - **Cards by category** with the icon and color of the category, the amount
   spent out of the budget, the remaining or overspent amount; the card background fills from
-  left to right as the budget is used (green up to 105% of the budget, red
-  beyond). The budget of a parent category preceded by "Σ" is the sum of its
+  left to right as the budget is used (green up to 100% of the budget, orange
+  up to 105%, red beyond). The budget of a parent category preceded by "Σ" is the sum of its
   sub-categories.
 - Separate sections: **budgeted expenses**, **income**, **not budgeted and
   off-budget**. An expense category without a budget (amount at 0) shows there what it
@@ -329,7 +329,8 @@ Sample queries are in [Insight recipes](insights.md).
   budget and savings of both periods.
 - **Income, spending and planned budget**: monthly credit / debit / off-budget
   bars and a line for the planned budget, with a detailed tooltip on hover.
-- **Monthly savings**: amounts moved to the **Epargne** (savings) category and its
+- **Monthly savings**: amounts moved to the **Epargne** (savings) category (or its name in the
+  starter data of the installation: *Savings*, *Ahorro*, *Risparmio*, *Sparen*, *Poupança*) and its
   sub-categories, minus withdrawals (blue bars, red for a month of net withdrawal).
   The category name is set with `savings_category` (case and accents ignored). The
   savings rate is `savings / income`.
@@ -600,7 +601,8 @@ deleted.
 
 Every device of the instance: the mobile apps (model, versions, notifications possible or
 not) and the web browsers of every member, the last used first, filterable by member. The
-bin removes a device after a confirmation (a lost phone, the browser of a former member).
+bin removes a device after a confirmation (a lost phone, the browser of a former member);
+its token is erased from the push service too.
 Its session is not closed by that: **Close the sessions** of the member in
 [Users](#utilisateurs-menu-administration) signs it out.
 
@@ -662,7 +664,7 @@ this tab; see [Configuration](configuration.md#push).
 ## Backup (Administration menu) { #sauvegarde-menu-administration }
 
 - **Export the data**: you tick the data to back up (categories, categorization
-  rules, budgets, insights, insight alerts, transactions, deleted transactions, tags and tags of
+  rules, budgets, insights, insight alerts, balance alerts, transactions, deleted transactions, tags and tags of
   the transactions), each with its
   number of rows, then **Export** downloads `carbure-backup-YYYY-MM-DD.zip`. The ZIP
   contains one JSON file per kind of data and a `manifest.json` (format version,
@@ -683,7 +685,7 @@ this tab; see [Configuration](configuration.md#push).
   (transactions, rules, budgets not imported) cannot disappear: you then import that
   data together with the categories. Identifiers (including the UUID of transactions) are
   kept; the owner of a transaction is found by their
-  login, otherwise it is the administrator doing the import. The insight alerts of an
+  login, otherwise it is the administrator doing the import. The alerts (insights and balances) of an
   unknown user are not imported.
 
 ## Purge (Administration menu) { #purge-menu-administration }
@@ -702,6 +704,13 @@ is **permanent**, make a backup first (**Back up first** button). The
 purge is only accepted **from the local network**: behind a reverse proxy, a
 public address in `X-Forwarded-For`, `X-Real-IP` or `Forwarded` refuses it, and the tab
 says so.
+
+!!! warning "Reverse proxy"
+    The proxy **must forward the address of the client** (`X-Forwarded-For`, see
+    [Login rate limit](securite.md#limitation-des-connexions)). Without this header, Carbure only sees
+    the local address of the proxy: a request from the Internet looks local, and the purge is
+    only protected by the administrator account. To check it, open the **Purge** tab
+    from outside (phone on 4G/5G): it must say that the purge is not possible.
 
 ## Lab (Administration menu) { #lab-menu-administration }
 

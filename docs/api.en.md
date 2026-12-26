@@ -50,7 +50,8 @@ icon: material/api
 ### Stable code of an error { #code-stable-dune-erreur }
 
 The errors a user meets (validation and conflicts of the rules, categories, insights,
-users, login and two-factor authentication, bank connection, settings, alert
+users, login and two-factor authentication, bank connection, import of a file or of a backup, purge,
+settings, SMTP and push servers, pending migrations (`migration_pending`), alert
 thresholds…) add a **stable code** `error_code`, and `params` when the message carries
 values. The `error` message stays in English, unchanged (logs, mobile apps, API clients,
 MCP server); `code` stays the HTTP status.
@@ -1015,7 +1016,7 @@ Returns one item per month (oldest to newest, empty months included):
 | `credit` | Income of the month, off-budget categories excluded |
 | `offBudget` | Balance of the `HORS-BUDGET` categories (e.g. transfers to savings) |
 | `planned` | Sum of the budgets of the top-level categories (amount set, or sum of the subcategories) |
-| `savings` | Net amount put into the savings category (`savings_category`, `Epargne` by default) and its subcategories, positive when saving |
+| `savings` | Net amount put into the savings category (`savings_category`, `Epargne` by default, or its name in the language of the starter data) and its subcategories, positive when saving |
 
 ```bash
 curl "https://exemple.fr/api/budget/trends?months=6&offset=12" -H "Authorization: Bearer $TOKEN"
@@ -1402,7 +1403,7 @@ Address of the API given to the mobile apps by the QR code of **My devices**:
 ### `DELETE /device` { #delete-device }
 
 `id`: deletes a device of the logged-in user (it will no longer receive
-notifications). 404 if the device does not exist or belongs to another user.
+notifications; its token is erased from the push service). 404 if the device does not exist or belongs to another user.
 
 ### `GET /device/all`, `DELETE /device/all?id=&kind=` (administrators)
 
@@ -1483,11 +1484,13 @@ They all answer `403` (`access_denied`) when the MCP server is disabled.
 The portal builds the ZIP of an export and reads the ZIP of an import: the API only exchanges
 JSON. Datasets (in dependency order): `categories`, `rules`, `category_rules`,
 `rule_conditions`, `budgets`,
-`insights`, `insight_alerts`, `transactions`, `deleted_transactions`, `tags`,
+`insights`, `insight_alerts`, `balance_alerts`, `transactions`, `deleted_transactions`, `tags`,
 `transaction_tags`. The owner of a transaction (`user`), the author of a deletion and the
-user of an insight alert (`user_id`) are written as their username. `insight_alerts`
+user of an insight or balance alert (`user_id`) are written as their username. `insight_alerts`
 (`user_id`, `insight_id`, `direction`, `threshold`, `notified_month`) is only offered once
 the migration `2026-11-03_insight_alert` is applied; before, it is ignored by the import.
+`balance_alerts` (`user_id`, `account_number`, `bank_name`, `direction`, `threshold`,
+`triggered`) holds the balance alerts; those of a user unknown to the instance are not imported.
 `category_rules` (`id`, `position`, `category`, `notify`, `match_mode`, `enabled`,
 `created_at`, `updated_at`) and `rule_conditions` (`id`, `rule`, `field`, `operator`,
 `value`, checked as when saved) are the rules with conditions (migration
@@ -1675,7 +1678,9 @@ The state of the push notification service, checked with the relay on each call:
 
 Registers the instance with the push notification service (`https://api.carbure.org`): solves its proof of work, obtains an API key and writes it to
 `push_api_key`. With a key already configured, **renews** it (devices keep
-receiving notifications). The key is not returned here (`GET /system/push` gives it):
+receiving notifications). A key that the service no longer accepts (lost or revoked) is
+replaced by a new registration: the devices bound to the old one stay refused until the
+operator of the service releases them (or 60 days without a notification). The key is not returned here (`GET /system/push` gives it):
 `{"registered": true, "renewed": false, "key_id": "…", "limits": {…}}`. `502` if the service
 is unreachable or refuses, `429` beyond its registration limits; the configuration
 file must be writable (checked before the call).

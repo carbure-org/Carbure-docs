@@ -392,8 +392,9 @@ A budget is an **amount per category and per month**.
   sum** ("Σ" before the amount); or give the parent category **its own amount**,
   which replaces the sum. Setting its amount back to zero returns to the sum.
 - **Card colors**: the background fills up as the budget is spent; it stays
-  **green up to 105%** of the budget and turns **red beyond that**. Each card shows the
-  amount left or the overspend.
+  **green up to 100%** of the budget, turns **orange up to 105%** (small overspend) and
+  **red beyond that**. Each card shows the amount left or the overspend; the amount spent
+  carries its sign (`-350.00 €`, or `+20.00 €` when the refunds exceed the expenses).
 - **Month summary**: total spent, total budgeted and amount left (or overspend) on budgeted
   expenses, with a gauge.
 - **Three sections**: budgeted expenses; income; off-budget and the
@@ -535,7 +536,8 @@ dates follow this language (`-1 234,56 €` and `15/10/2026` in French and Portu
 `-1,234.56 €` and `Oct 15, 2026` in English, `-1.234,56 €` and `15/10/2026` in Spanish and
 Italian, `-1.234,56 €` and `15.10.2026` in German);
 the error of a failed synchronization is shown as the bank (woob) returns it.
-The server's texts are gathered in `src/lib/Messages.php`.
+The server's texts are in the translation files of the portal
+(`portal/i18n/<language>.json`, object `serverMessages`).
 
 Each user chooses, in **My profile → Notifications**, the channels for each type
 of notification (result of a synchronization, "Notify" rule, large expense,

@@ -260,8 +260,8 @@ Deux sous-onglets : **Flux** (affiché par défaut) et **Budgets**.
   dépenses budgétées.
 - **Cartes par catégorie** avec l'icône et la couleur de la catégorie, le montant
   dépensé sur le budget, le reste ou le dépassement ; le fond de la carte se remplit de
-  gauche à droite à mesure que le budget est consommé (vert jusqu'à 105 % du budget, rouge
-  au-delà). Le budget d'une catégorie parente précédé de « Σ » est la somme de ses
+  gauche à droite à mesure que le budget est consommé (vert jusqu'à 100 % du budget, orange
+  jusqu'à 105 %, rouge au-delà). Le budget d'une catégorie parente précédé de « Σ » est la somme de ses
   sous-catégories.
 - Sections séparées : **dépenses budgétées**, **revenus**, **sans budget et hors
   budget**. Une catégorie de dépense sans budget (montant à 0) y montre ce qu'elle a
@@ -334,7 +334,8 @@ Des exemples de requêtes sont dans [Recettes d'insights](insights.md).
   planifié et épargne des deux périodes.
 - **Revenus, dépenses et budget planifié** : barres mensuelles crédit / débit / hors
   budget et ligne du budget planifié, avec infobulle détaillée au survol.
-- **Épargne mensuelle** : montants versés sur la catégorie **Epargne** et ses
+- **Épargne mensuelle** : montants versés sur la catégorie **Epargne** (ou son nom dans les
+  données de départ de l'installation : *Savings*, *Ahorro*, *Risparmio*, *Sparen*, *Poupança*) et ses
   sous-catégories, moins les retraits (barres bleues, rouges pour un mois de retrait net).
   Le nom de la catégorie se règle avec `savings_category` (casse et accents ignorés). Le
   taux d'épargne est `épargne / revenus`.
@@ -613,7 +614,8 @@ supprimé.
 Tous les appareils de l'instance : les applications mobiles (modèle, versions,
 notifications possibles ou non) et les navigateurs web de chaque membre, le dernier utilisé
 en premier, filtrables par membre. La corbeille supprime un appareil après confirmation (un
-téléphone perdu, le navigateur d'un ancien membre). Sa session n'est pas fermée pour autant :
+téléphone perdu, le navigateur d'un ancien membre) ; son jeton est aussi effacé du service de
+notifications push. Sa session n'est pas fermée pour autant :
 **Fermer les sessions** du membre dans [Utilisateurs](#utilisateurs-menu-administration)
 le déconnecte.
 
@@ -675,7 +677,7 @@ cet onglet ; voir [Configuration](configuration.md#push).
 ## Sauvegarde (menu Administration)
 
 - **Exporter les données** : on coche les données à sauvegarder (catégories, règles de
-  catégorisation, budgets, insights, alertes des insights, transactions, transactions supprimées, tags et
+  catégorisation, budgets, insights, alertes des insights, alertes de solde, transactions, transactions supprimées, tags et
   tags des transactions), chacune avec son
   nombre de lignes, puis **Exporter** télécharge `carbure-backup-AAAA-MM-JJ.zip`. Le ZIP
   contient un fichier JSON par type de données et un `manifest.json` (version du format,
@@ -696,7 +698,7 @@ cet onglet ; voir [Configuration](configuration.md#push).
   (transactions, règles, budgets non importés) ne peut pas disparaître : on importe alors ces
   données avec les catégories. Les identifiants (dont l'UUID des transactions) sont
   conservés ; le propriétaire d'une transaction est retrouvé par son identifiant de
-  connexion, à défaut c'est l'administrateur qui importe. Les alertes des insights d'un
+  connexion, à défaut c'est l'administrateur qui importe. Les alertes (insights et soldes) d'un
   utilisateur inconnu ne sont pas importées.
 
 ## Purge (menu Administration)
@@ -715,6 +717,13 @@ est **définitive**, faites d'abord une sauvegarde (bouton **Sauvegarder d'abord
 purge n'est acceptée que **depuis le réseau local** : derrière un reverse proxy, une
 adresse publique dans `X-Forwarded-For`, `X-Real-IP` ou `Forwarded` la refuse, et l'onglet
 le signale.
+
+!!! warning "Reverse proxy"
+    Le proxy **doit transmettre l'adresse du client** (`X-Forwarded-For`, voir
+    [Limitation des connexions](securite.md#limitation-des-connexions)). Sans cet en-tête, Carbure ne voit que
+    l'adresse locale du proxy : une demande venue d'Internet paraît locale, et la purge n'est
+    plus protégée que par le compte administrateur. Pour vérifier, ouvrez l'onglet **Purge**
+    depuis l'extérieur (téléphone en 4G/5G) : il doit indiquer que la purge n'est pas possible.
 
 ## Lab (menu Administration)
 
