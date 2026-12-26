@@ -48,6 +48,22 @@ d'authentification, ou un code de secours. À la première connexion, il affiche
 navigateur ; **Retour** revient au mot de passe. Un code faux est compté comme un échec
 de connexion.
 
+Si l'instance propose une **passkey** (clé d'accès native, WebAuthn), un bouton
+**Utiliser une passkey** apparaît sous le mot de passe (absent si le
+navigateur ne gère pas WebAuthn, ou en dehors d'un contexte sécurisé HTTPS/localhost) :
+aucun identifiant à taper, la vérification (empreinte, visage ou code de l'appareil) tient
+aussi lieu de double authentification.
+
+Si l'instance propose la **connexion unique (SSO)** par OpenID Connect, un lien
+**Connexion unique (SSO)** apparaît aussi sous le mot de passe : il envoie le navigateur
+au fournisseur, qui revient ensuite sur le portail : la double authentification de
+Carbure est alors demandée comme après un mot de passe (sauf si l'administrateur l'a
+désactivée pour la connexion unique, réglage `oidc_skip_mfa`), ou un message d'erreur
+s'affiche (connexion refusée par le fournisseur ; aucun compte Carbure n'est lié à cette
+identité : se connecter avec son mot de passe, puis la lier dans **Mon profil › Double
+authentification** ; compte verrouillé ; échec de la connexion unique), selon la cause renvoyée par l'API (voir
+[Sécurité](securite.md#connexion-unique-oidc)).
+
 Trois profils existent. Ils fixent ce qu'une personne peut **modifier**, pas ce qu'elle
 voit : chaque membre connecté lit toutes les données du foyer (voir
 [Un foyer, des données partagées](securite.md#un-foyer-des-donnees-partagees)).
@@ -752,8 +768,9 @@ l'option.
 
 ## Mon profil
 
-Quatre sous-onglets, comme l'administration : **Profil**, **Double authentification**,
-**Notifications** et **Mes appareils** (ouvert sur **Profil** depuis le menu utilisateur).
+Cinq sous-onglets, comme l'administration : **Profil**, **Double authentification**,
+**Passkeys**, **Notifications** et **Mes appareils** (ouvert sur **Profil** depuis le
+menu utilisateur).
 
 - **Profil** : modification de l'e-mail, du prénom, du nom et du mot de passe (laisser
   vide pour le conserver ; 8 caractères minimum). Changer l'e-mail ou le mot de passe demande le **mot de passe actuel**. L'identifiant n'est pas modifiable. **Langue** (Français,
@@ -796,6 +813,23 @@ Quatre sous-onglets, comme l'administration : **Profil**, **Double authentificat
   fois. Une fois activée, un code de l'application permet d'obtenir de **nouveaux codes de
   secours**, et un code de l'application ou de secours de la **désactiver** (après
   confirmation). Les navigateurs de confiance sont dans **Mes appareils**.
+  Quand la connexion unique est configurée, le bloc **Connexion unique (SSO)** indique si
+  le compte est **Lié** (et depuis quand) ou **Non lié**. **Lier mon compte** demande
+  **Votre mot de passe** (et le code de l'application quand la double authentification
+  est activée), puis envoie au fournisseur ; au retour, un message confirme le lien, ou
+  signale que cette identité est déjà liée à un autre compte Carbure. Un email et une
+  notification push préviennent du lien. **Retirer le lien** (après confirmation) : la
+  connexion unique ne connecte plus à Carbure (`POST /user/login/oidc/link`,
+  `GET`/`DELETE /user/oidc`).
+- **Passkeys** (sous-onglet dédié, absent tant que la migration n'est pas appliquée ou
+  que le navigateur ne gère pas WebAuthn) : liste des passkeys enregistrées (nom, date
+  d'ajout, dernière utilisation, badge **Synchronisée** si l'authentificateur la
+  sauvegarde). **Ajouter une passkey** (nom pré-rempli avec le navigateur et le
+  système) demande **Votre mot de passe** (et le code de l'application quand la double
+  authentification est activée), puis déclenche l'invite native de l'appareil (empreinte, visage ou code) ; la
+  corbeille supprime une passkey (après confirmation), elle ne permettra plus de se
+  connecter (`GET`/`POST`/`DELETE /user/passkey`). Un email et une notification push
+  préviennent de l'ajout d'une passkey.
 - **Mes appareils** :
   - **Connecter l'application mobile** : QR code
     `https://carbure.org/app/?server=<adresse de l'API>` à scanner avec l'appareil photo du

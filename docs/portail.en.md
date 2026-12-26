@@ -48,6 +48,22 @@ app, or a recovery code. At the first login, it shows the
 browser; **Back** returns to the password. A wrong code counts as a failed
 login.
 
+If the instance offers a **passkey** (native passkey login, WebAuthn), a
+**Use a passkey** button appears below the password (absent if the browser
+does not support WebAuthn, or outside a secure context HTTPS/localhost): nothing to
+type, the device's verification (fingerprint, face or PIN) also stands for the second
+factor.
+
+If the instance offers **single sign-on (SSO)** through OpenID Connect, a **Single
+sign-on (SSO)** link also appears below the password: it sends the browser to the
+provider, which then returns to the portal: Carbure's two-factor authentication is then
+asked as after a password (unless the administrator turned it off for single sign-on,
+`oidc_skip_mfa` setting), or an error message is shown (login refused by the provider;
+no Carbure account is linked to this identity: log in with the password, then link it in
+**My profile › Two-factor authentication**; account locked; single sign-on failed),
+depending on the cause returned by the API (see
+[Security](securite.en.md#connexion-unique-oidc)).
+
 There are three profiles. They set what a person can **change**, not what they see: every
 signed-in member reads all the household data (see
 [One household, shared data](securite.md#un-foyer-des-donnees-partagees)).
@@ -737,8 +753,9 @@ enabled.
 
 ## My profile { #mon-profil }
 
-Four sub-tabs, like the administration: **Profile**, **Two-factor authentication**,
-**Notifications** and **My devices** (opened on **Profile** from the user menu).
+Five sub-tabs, like the administration: **Profile**, **Two-factor authentication**,
+**Passkeys**, **Notifications** and **My devices** (opened on **Profile** from the
+user menu).
 
 - **Profile**: change of the email, first name, last name and password (leave
   empty to keep it; 8 characters at least). Changing the email or the password asks for the **current password**. The login cannot be changed. **Language** (Français,
@@ -781,6 +798,21 @@ Four sub-tabs, like the administration: **Profile**, **Two-factor authentication
   once. Once enabled, a code from the app gives **New recovery
   codes**, and a code from the app or a recovery code can **Disable** it (after
   confirmation). Trusted browsers are in **My devices**.
+  When single sign-on is configured, the **Single sign-on (SSO)** block shows whether the
+  account is **Linked** (and since when) or **Not linked**. **Link my account** asks for
+  **Your password** (and the code of the app when two-factor authentication is enabled),
+  then sends to the provider; on return, a message confirms the link, or reports that
+  this identity is already linked to another Carbure account. An email and a push
+  notification warn about the link. **Unlink** (after confirmation): single sign-on no
+  longer logs into Carbure (`POST /user/login/oidc/link`, `GET`/`DELETE /user/oidc`).
+- **Passkeys** (dedicated sub-tab, absent as long as the migration is not applied or
+  the browser does not support WebAuthn): list of the registered passkeys (name, date
+  added, last used, **Synced** badge when the authenticator backs it up). **Add a
+  passkey** (name prefilled with the browser and system) asks for **Your password** (and
+  the code of the app when two-factor authentication is enabled), then triggers the device's native
+  prompt (fingerprint, face or PIN); the bin deletes a passkey (after confirmation), it
+  will no longer allow logging in (`GET`/`POST`/`DELETE /user/passkey`). An email and a
+  push notification warn about a passkey added.
 - **My devices**:
   - **Connect the mobile app**: QR code
     `https://carbure.org/app/?server=<API URL>` to scan with the camera of the phone,

@@ -133,10 +133,97 @@ l'activer pour lui seul depuis **Mon profil**.
   les jetons OAuth (l'autorisation d'un agent passe par la connexion au portail, donc par
   le second facteur), et le `sync_token` du planificateur.
 
+### Connexion par clé d'accès (passkey, WebAuthn)
+
+En plus du mot de passe (et de la double authentification), le portail propose de se
+connecter avec une **clé d'accès** (passkey) : une identification biométrique ou un code
+de l'appareil (Face ID, Touch ID, Windows Hello, clé de sécurité USB) vérifiée par le
+navigateur, sans dépendance (implémentation WebAuthn en PHP : `Carbure\Lib\WebAuthn`,
+`Cbor`, `CoseKey`). La **vérification de l'utilisateur étant exigée**, une connexion par
+passkey tient lieu de second facteur : la double authentification n'est jamais redemandée.
+
+- **Identifiant résident** (discoverable credential) : le navigateur propose les clés déjà
+  enregistrées sans que l'utilisateur tape son identifiant.
+- **Attestation `none`** (non vérifiée : Carbure ne restreint pas les modèles de clé
+  acceptés) ; algorithmes **ES256** et **RS256** (`openssl_verify`).
+- **Défis signés**, jamais stockés en base (`Carbure\Lib\SignedToken`, 5 minutes, deux
+  usages distincts : `passkey-register` et `passkey-login`, un jeton de l'un n'est jamais
+  accepté pour l'autre) : à usage unique, l'empreinte SHA-256 du défi est insérée dans
+  `passkey_used_challenge` **une fois l'assertion ou l'attestation acceptée** (jamais
+  avant) — une requête anonyme qui échoue n'écrit donc rien en base, et rejouer le même
+  défi répond `403`.
+- **Origine et identifiant RP (`rpId`)** comparés strictement à `public_url` (ou à l'hôte
+  de la requête sans elle) : changer le domaine de l'instance invalide toutes les
+  passkeys déjà enregistrées (voir [Configuration](configuration.md)).
+- **Compteur de signature** : une clé déjà utilisée avec un compteur positif qui
+  n'augmente pas est refusée (clonage) ; les clés synchronisées (iCloud, Google) restent
+  à 0 et ne sont jamais bloquées par cette règle.
+- **Clés et données bornées** : une clé RSA doit avoir un module d'au moins 2048 bits,
+  l'identifiant d'une clé 1023 octets au plus ; le décodage CBOR refuse une longueur ou un
+  nombre d'éléments plus grand que les données reçues et un entier d'au moins 2^63.
+- L'ajout d'une passkey (**Mon profil → Passkeys**) redemande le mot de passe, et le code
+  de l'application quand la double authentification est activée (une session volée ne
+  suffit pas) ; l'utilisateur en est prévenu par email et notification push, quelles que
+  soient ses préférences ; sa suppression répond `404` pour la passkey d'un autre utilisateur.
+  Une **réinitialisation de la double authentification** par un administrateur
+  (`POST /user/mfa/reset`) supprime aussi les passkeys de l'utilisateur.
+- Tant que la migration `2026-12-26_user_passkey` n'est pas appliquée, les routes de
+  passkey répondent `409` et `login_methods` ne propose pas `passkey`.
+
+### Connexion unique (OIDC) { #connexion-unique-oidc }
+
+En plus du mot de passe, de la double authentification et de la passkey, le portail
+propose de se connecter via un fournisseur **OpenID Connect** (Authelia, Keycloak, tout
+fournisseur avec un document de découverte), quand les 3 réglages de la section `[auth]`
+sont renseignés (voir [Configuration](configuration.md#connexion-unique-oidc)) :
+flux d'autorisation **avec PKCE (S256)** et secret du client envoyé au point de jeton
+(`client_secret_basic`), implémenté sans dépendance (`Carbure\Lib\Oidc`,
+`Carbure\Resources\Oidc`).
+
+- **État et ticket**, deux jetons signés (`Carbure\Lib\SignedToken`), portés par des
+  cookies : l'**état** de la requête d'autorisation (état, nonce,
+  vérificateur PKCE), `SameSite=Lax` (le retour du fournisseur est une navigation
+  intersite), valable **10 minutes** ; puis, une fois le fournisseur revenu, un
+  **ticket** `SameSite=Strict`, valable **60 secondes**, que le portail échange contre la
+  session par un simple `POST` (jamais de secret dans l'URL vers laquelle le navigateur a
+  été redirigé). Le ticket ne sert qu'une fois : son identifiant est noté dans
+  `signed_token_used` jusqu'à son expiration.
+- **Claims vérifiés** de l'`id_token` : `iss` égal à l'émetteur configuré, `aud` contient
+  l'identifiant du client (chaîne ou tableau ; avec plusieurs audiences, `azp` doit être
+  l'identifiant du client), `exp` dans le futur, `nonce` égal à celui de la requête
+  d'autorisation.
+- **Signature non vérifiée** : l'`id_token` est reçu directement du point de jeton du
+  fournisseur par TLS (OIDC Core §3.1.3.7 l'autorise) ; curl vérifie toujours le
+  certificat du serveur (jamais désactivé).
+- **Émetteur en HTTPS** : `oidc_issuer`, et les points d'autorisation et de jeton annoncés
+  par la découverte, doivent être en `https://` (`http://` seulement sur l'adresse de
+  bouclage, pour les tests) ; sinon la connexion unique échoue (`502`).
+- **Correspondance par identité** : un utilisateur lie lui-même son identité du
+  fournisseur (`iss`, `sub` de l'`id_token`, table `user_oidc`, une par émetteur) depuis
+  **Mon profil › Double authentification**, après avoir confirmé son mot de passe et, si
+  elle est activée, sa double authentification ; il en est prévenu par email et
+  notification push, quelles que soient ses préférences. Jamais par le nom d'utilisateur
+  ni l'email, que le fournisseur pourrait laisser modifier. Une identité déjà liée à un
+  autre utilisateur est refusée (`already_linked`) ; aucun compte n'est créé par la
+  connexion unique, une identité liée à personne ou un compte bloqué est refusé.
+- **Double authentification de Carbure** : demandée après la connexion unique comme après
+  un mot de passe, sauf si un administrateur active `oidc_skip_mfa` (à réserver à un
+  fournisseur qui impose son propre second facteur).
+- **Déconnexion locale uniquement** : `POST /user/logout` ferme la session Carbure sans
+  déconnexion côté fournisseur (pas de *RP-initiated logout*) ; aucun réglage ne masque le
+  formulaire de mot de passe.
+- Chaque échec redirige vers le portail avec `?oidc=error&reason=<denied|unknown_user|
+  locked|failed>` (liste fermée) ; la cause réelle (refus du fournisseur, identité sans
+  utilisateur, compte bloqué, échec technique) est journalisée, jamais le code,
+  les jetons ni le secret du client ; l'`error_description` du fournisseur est journalisée
+  nettoyée (sans caractères de contrôle, 200 caractères au plus).
+
 ### Limitation des connexions
 
 L'image Docker limite dans nginx les routes de connexion (`POST /api/user/login`,
-`/api/user/login/mfa`, `/api/oauth/token`) à **30 requêtes par minute par adresse du
+`/api/user/login/mfa`, `/api/user/login/passkey`, `/api/user/login/passkey/options`,
+`/api/user/login/oidc`, `/api/user/login/oidc/callback`, `/api/user/login/oidc/link`,
+`/api/oauth/token`) à **30 requêtes par minute par adresse du
 client**, avec une rafale de 10 (un mot de passe puis le code du second facteur, une
 faute de frappe…) : au-delà, nginx répond `429` (`{"error": …, "code": 429}`,
 `Retry-After: 60`) sans appeler PHP, et le portail affiche « Trop de tentatives de
@@ -347,6 +434,12 @@ Seules ces routes ne demandent pas de JWT (un test unitaire le vérifie) :
 - `POST /user/login`, et `POST /user/login/mfa`, la seconde étape de la connexion, qui
   exige le défi de 5 minutes donné par la première (mot de passe vérifié) et le code de
   l'application ;
+- `POST /user/login/passkey/options` et `POST /user/login/passkey` (connexion par clé
+  d'accès, voir [ci-dessus](#connexion-par-cle-dacces-passkey-webauthn)) ;
+- `GET /user/login/oidc`, `GET /user/login/oidc/callback` et `POST /user/login/oidc`
+  (connexion unique OIDC, 404 tant qu'elle n'est pas configurée ; le lien, l'état et le
+  retrait du lien demandent un JWT, voir
+  [ci-dessus](#connexion-unique-oidc)) ;
 - `GET /bank/sync`, qui exige **soit** un JWT, **soit** le `sync_token` de la
   configuration (en-tête `X-Sync-Token` ; `?token=` est encore accepté mais obsolète, voir
   [API](api.md#bank-sync)). Sans `sync_token`
@@ -362,9 +455,9 @@ Seules ces routes ne demandent pas de JWT (un test unitaire le vérifie) :
 - Les logs masquent les champs `password` et `token` des requêtes, les secrets OAuth
   (`code`, `code_verifier`, `refresh_token`, `access_token`, `client_secret`), et le
   paramètre `token=` des URL (synchronisation, MCP), ainsi que le défi, le secret, l'URI
-  `otpauth` et les codes de secours de la double authentification (requêtes et réponses
-  journalisées en niveau `debug`). Le corps des réponses du serveur MCP et d'OAuth n'est
-  pas journalisé.
+  `otpauth` et les codes de secours de la double authentification, et la `credential` et
+  le `challenge_token` d'une passkey (requêtes et réponses journalisées en niveau `debug`).
+  Le corps des réponses du serveur MCP et d'OAuth n'est pas journalisé.
 - Le log d'accès de nginx (image Docker, `docker logs`) remplace aussi par `***` les
   paramètres `token=`, `access_token=` et `code=` des URL (format `carbure` de
   `docker/nginx.conf`) : le jeton d'une tâche planifiée pas encore migrée vers l'en-tête

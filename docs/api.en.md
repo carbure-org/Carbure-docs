@@ -251,6 +251,96 @@ Revokes a trusted browser of the logged-in user (`404` otherwise).
 user who lost their phone; they will set up a new authenticator app at their
 next login if two-factor authentication is enforced.
 
+### `POST /user/login/passkey/options` — public { #post-userloginpasskeyoptions-publique }
+
+Options of a passkey sign-in: no username typed (discoverable credential). Returns
+`challenge_token` (5 minutes) and `publicKey`
+(`challenge`, `rpId`, `timeout`, `userVerification: "required"`, `allowCredentials: []`).
+`409` as long as the `2026-12-26_user_passkey` migration is not applied.
+
+### `POST /user/login/passkey` — public { #post-userloginpasskey-publique }
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `challenge_token` | string | yes | Token returned by `POST /user/login/passkey/options` |
+| `credential` | object `{id, rawId, type, response: {clientDataJSON, authenticatorData, signature, userHandle}}` | yes | Assertion returned by `navigator.credentials.get()` (binary fields base64url) |
+
+Response: the session in the `HttpOnly` cookie `carbure_session`, as `POST /user/login`
+with `cookie: true` (`exp`, `sub`, `iat`, `cookie: true`, `username`), never asking for two-factor authentication (user verification by the key already stands
+for it). `401` if the key is unknown or the assertion is invalid, `403` if the challenge
+has expired or was already used (replay), `423` if the account is locked, `409` as long
+as the migration is not applied.
+
+### `GET /user/passkey`, `POST /user/passkey/options`, `POST /user/passkey`, `DELETE /user/passkey` { #get-userpasskey-post-userpasskeyoptions-post-userpasskey-delete-userpasskey }
+
+Passkeys of the logged-in user (My profile → Passkeys); adding one asks for the password
+again, and for the code of the authenticator app when their two-factor authentication is
+enabled:
+
+- `GET /user/passkey`: list (`id`, `name`, `created_at`, `last_used_at`, `backed_up`);
+- `POST /user/passkey/options` (`password`, `code`): checks the password (`400`
+  `password_required`, `403` `current_password_invalid`) and the code (`400`
+  `mfa_code_required` or `mfa_code_invalid`), then returns the registration options (`challenge_token`, `rp`, `user`,
+  `pubKeyCredParams` [-7 ES256, -257 RS256], `authenticatorSelection`
+  {`residentKey: "required"`, `userVerification: "required"`}, `attestation: "none"`,
+  `excludeCredentials`);
+- `POST /user/passkey` (`challenge_token`, `credential` {`id`, `rawId`, `type`,
+  `response: {clientDataJSON, attestationObject}`}, `name`): registers the key (RSA key
+  of at least 2048 bits, credential id of at most 1023 bytes), warns the user by email
+  and push notification, whatever their preferences, and returns the created passkey; `401` if the attestation is invalid, `403` if the challenge has
+  expired, was already used or is not the logged-in user's, `409` if the key is already
+  registered;
+- `DELETE /user/passkey` (`id`): `404` if it belongs to another user.
+
+`409` for these four routes as long as the migration is not applied.
+
+### `GET /user/login/oidc`, `GET /user/login/oidc/callback`, `POST /user/login/oidc` — public { #get-userloginoidc-get-userloginoidccallback-post-userloginoidc-publiques }
+
+Single sign-on through OpenID Connect (see
+[Configuration](configuration.en.md#connexion-unique-oidc) and
+[Security](securite.en.md#connexion-unique-oidc)). It only signs in the user who linked
+their identity at the provider (see below):
+
+- `GET /user/login/oidc`: redirects the browser to the provider (authorization code
+  flow, PKCE S256), sets the state cookie (`carbure_oidc_state`, `SameSite=Lax`,
+  10 minutes). `404` (`oidc_disabled`) if single sign-on is not configured.
+- `GET /user/login/oidc/callback`: return from the provider (`code`, `state`, or
+  `error`/`error_description` on refusal; the extra parameters of some providers, such as
+  `iss` or `session_state`, are ignored). Checks the state, exchanges the code, validates
+  the `id_token` (signature not verified: received directly from the provider over TLS)
+  and looks for the user linked to the identity (`iss`, `sub`). Always a `302` to
+  `<public address>/portal/`: `?oidc=ok` (success, ticket cookie set —
+  `carbure_oidc_ticket`, `SameSite=Strict`, 60 seconds) or
+  `?oidc=error&reason=<denied|unknown_user|locked|failed>` (refused by the provider,
+  identity linked to no user, account locked, other failure; the real cause is logged,
+  never returned to the browser). For a link (see `POST /user/login/oidc/link`):
+  `?oidc=linked` or `?oidc=link_error&reason=<denied|already_linked|failed>`
+  (`already_linked`: identity already linked to another user).
+- `POST /user/login/oidc`: second step called by the portal after `?oidc=ok` — reads the
+  ticket cookie and removes it; the ticket works only once. Unless the `oidc_skip_mfa`
+  setting is `true`, Carbure's two-factor authentication is asked as after a password
+  (same challenge as `POST /user/login`, then `POST /user/login/mfa`); otherwise, or
+  without a second factor, returns the session in the `HttpOnly` cookie
+  `carbure_session`, as `POST /user/login` with `cookie: true`. `401`
+  (`oidc_ticket_invalid`) if the ticket is missing, expired or already used, `423` if the
+  account is locked.
+
+### `POST /user/login/oidc/link`, `GET /user/oidc`, `DELETE /user/oidc` { #post-userloginoidclink-get-useroidc-delete-useroidc }
+
+Identity of the provider linked to the logged-in user (My profile › Two-factor
+authentication):
+
+- `POST /user/login/oidc/link` (`password`, `code`): checks the password (`400`
+  `password_required`, `403` `current_password_invalid`) and, when the user's two-factor
+  authentication is enabled, the code of the authenticator app (`400`
+  `mfa_code_required` or `mfa_code_invalid`); returns `{url}`, the address of the
+  provider to send the browser to, and sets the state cookie. On return, the identity
+  (`iss`, `sub`) replaces the one already linked for this issuer, and the user is warned
+  by email and push notification, whatever their preferences. `404` (`oidc_disabled`) if
+  single sign-on is not configured.
+- `GET /user/oidc`: `{enabled, linked, linked_at}`.
+- `DELETE /user/oidc`: removes the link, returns `{linked: false}`.
+
 ### `POST /user/unlock` — administrator { #post-userunlock-administrateur }
 
 `id`: unlocks an account locked after too many failed logins (`404` if the user
@@ -1565,6 +1655,10 @@ once the new version is published on the App Store.
 On a demo instance (`demo` setting, `ltoinel/carbure:demo` image), the response
 also contains `"demo":true`: the portal then shows the public account (`demo` / `carbure`)
 on the login screen. The field is absent on a regular instance.
+`login_methods` lists the ways to sign in besides the password that the portal must
+offer: `oidc` (single sign-on configured, see
+[Configuration](configuration.en.md#connexion-unique-oidc)), `passkey`
+(`2026-12-26_user_passkey` migration applied). Empty array by default.
 
 ### `GET /system/logs` — administrator { #get-systemlogs-administrateur }
 
