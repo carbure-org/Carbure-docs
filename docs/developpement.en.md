@@ -440,6 +440,8 @@ With `?debug=true`, a missing key is reported once in the console.
   empty text; every key used by the portal exists and no key is unused.
   `tests/portal/i18n.test.mjs` checks this (keys built by the code,
   `t('syncStep_' + étape)`, are recognized by their prefix).
+- The object `serverMessages` holds the texts of the notifications and emails, written by the
+  server (`src/lib/Messages.php`); the same test checks that the PHP code uses them all.
 - Files keep 4-space indentation and a final newline (checked
   by the same test).
 
@@ -454,8 +456,8 @@ With `?debug=true`, a missing key is reported once in the console.
    the language itself, with `lang`) to the language lists in `portal/index.html` (profile and
    setup wizard).
 3. On the server side, add it to `Messages::LANGUAGES` (accepted by `PUT /user` and
-   the installation) with its texts, its amount separators and its date format in
-   `src/lib/Messages.php`, and its category and insight names in `sql/starter.json`.
+   the installation) with its amount separators and its date format in
+   `src/lib/Messages.php` (its texts are the object `serverMessages` of the JSON file), and its category and insight names in `sql/starter.json`.
 4. Run the tests: `node --test 'tests/portal/*.test.mjs'` (the files in
    `portal/i18n/` are all checked) and `composer test` (`MessagesTest`, `StarterTest`).
 

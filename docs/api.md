@@ -52,7 +52,8 @@ icon: material/api
 
 Les erreurs qu'un utilisateur rencontre (validation et conflits des règles, catégories,
 insights, utilisateurs, connexion et double authentification, connexion d'une banque,
-paramètres, seuils d'alerte…) ajoutent un **code stable** `error_code`, et `params` quand
+import d'un fichier ou d'une sauvegarde, purge, paramètres, serveurs SMTP et push,
+migrations en attente (`migration_pending`), seuils d'alerte…) ajoutent un **code stable** `error_code`, et `params` quand
 le message porte des valeurs. Le message `error` reste en anglais, inchangé (journaux, apps
 mobiles, clients de l'API, serveur MCP) ; `code` reste le statut HTTP.
 
@@ -1023,7 +1024,7 @@ Renvoie un élément par mois (du plus ancien au plus récent, mois vides inclus
 | `credit` | Revenus du mois, catégories hors budget exclues |
 | `offBudget` | Solde des catégories `HORS-BUDGET` (ex. virements vers l'épargne) |
 | `planned` | Somme des budgets des catégories de premier niveau (montant défini, ou somme des sous-catégories) |
-| `savings` | Montant net versé sur la catégorie d'épargne (`savings_category`, `Epargne` par défaut) et ses sous-catégories, positif quand on épargne |
+| `savings` | Montant net versé sur la catégorie d'épargne (`savings_category`, `Epargne` par défaut, ou son nom dans la langue des données de départ) et ses sous-catégories, positif quand on épargne |
 
 ```bash
 curl "https://exemple.fr/api/budget/trends?months=6&offset=12" -H "Authorization: Bearer $TOKEN"
@@ -1414,7 +1415,7 @@ Adresse de l'API donnée aux applications mobiles par le QR code de **Mes appare
 ### `DELETE /device`
 
 `id` : supprime un appareil de l'utilisateur connecté (il ne recevra plus de
-notifications). 404 si l'appareil n'existe pas ou appartient à un autre utilisateur.
+notifications ; son jeton est effacé du service push). 404 si l'appareil n'existe pas ou appartient à un autre utilisateur.
 
 ### `GET /device/all`, `DELETE /device/all?id=&kind=` (administrateurs)
 
@@ -1495,12 +1496,14 @@ Toutes répondent `403` (`access_denied`) quand le serveur MCP est désactivé.
 Le portail fabrique le ZIP d'un export et lit celui d'un import : l'API n'échange que du
 JSON. Données (dans l'ordre de leurs dépendances) : `categories`, `rules`, `category_rules`,
 `rule_conditions`, `budgets`,
-`insights`, `insight_alerts`, `transactions`, `deleted_transactions`, `tags`,
+`insights`, `insight_alerts`, `balance_alerts`, `transactions`, `deleted_transactions`, `tags`,
 `transaction_tags`. Le propriétaire d'une transaction (`user`), l'auteur d'une suppression
-et l'utilisateur d'une alerte d'insight (`user_id`) sont écrits par leur identifiant de
+et l'utilisateur d'une alerte d'insight ou de solde (`user_id`) sont écrits par leur identifiant de
 connexion. `insight_alerts` (`user_id`, `insight_id`, `direction`, `threshold`,
 `notified_month`) n'est proposé qu'une fois la migration `2026-11-03_insight_alert`
-appliquée ; avant, il est ignoré à l'import. `category_rules` (`id`, `position`,
+appliquée ; avant, il est ignoré à l'import. `balance_alerts` (`user_id`, `account_number`,
+`bank_name`, `direction`, `threshold`, `triggered`) contient les alertes de solde ; celles d'un
+utilisateur inconnu de l'instance ne sont pas importées. `category_rules` (`id`, `position`,
 `category`, `notify`, `match_mode`, `enabled`, `created_at`, `updated_at`) et
 `rule_conditions` (`id`, `rule`, `field`, `operator`, `value`, vérifiées comme à
 l'enregistrement) sont les règles à conditions (migration `2026-11-29_category_rule`) ;
@@ -1689,7 +1692,9 @@ L'état du service de notifications push, vérifié auprès du relais à chaque 
 
 Inscrit l'instance sur le service de notifications push (`https://api.carbure.org`) : résout sa preuve de travail, obtient une clé d'API et l'écrit dans
 `push_api_key`. Avec une clé déjà configurée, la **renouvelle** (les appareils continuent
-de recevoir les notifications). La clé n'est pas renvoyée ici (`GET /system/push` la donne) :
+de recevoir les notifications). Une clé que le service n'accepte plus (perdue ou révoquée) est
+remplacée par une nouvelle inscription : les appareils liés à l'ancienne restent refusés tant que
+l'opérateur du service ne les a pas libérés (ou 60 jours sans envoi). La clé n'est pas renvoyée ici (`GET /system/push` la donne) :
 `{"registered": true, "renewed": false, "key_id": "…", "limits": {…}}`. `502` si le service
 est injoignable ou refuse, `429` au-delà de ses limites d'inscription ; le fichier de
 configuration doit être modifiable (vérifié avant l'appel).

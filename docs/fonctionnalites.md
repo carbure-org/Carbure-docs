@@ -397,8 +397,9 @@ Un budget est un **montant par catégorie et par mois**.
   somme** (« Σ » devant le montant) ; ou fixez à la catégorie parente **son propre montant**,
   qui remplace la somme. Remettre son montant à zéro revient à la somme.
 - **Couleur des cartes** : le fond se remplit à mesure que le budget est consommé ; il reste
-  **vert jusqu'à 105 %** du budget et passe au **rouge au-delà**. Chaque carte indique le
-  reste ou le dépassement.
+  **vert jusqu'à 100 %** du budget, passe à l'**orange jusqu'à 105 %** (léger dépassement)
+  et au **rouge au-delà**. Chaque carte indique le reste ou le dépassement ; le montant dépensé
+  porte son signe (`-350,00 €`, ou `+20,00 €` quand les remboursements dépassent les dépenses).
 - **Synthèse du mois** : total dépensé, total budgété et reste (ou dépassement) des dépenses
   budgétées, avec une jauge.
 - **Trois sections** : les dépenses budgétées ; les revenus ; le hors budget et les
@@ -543,7 +544,8 @@ dates suivent cette langue (`-1 234,56 €` et `15/10/2026` en français et en p
 `-1,234.56 €` et `Oct 15, 2026` en anglais, `-1.234,56 €` et `15/10/2026` en espagnol et
 en italien, `-1.234,56 €` et `15.10.2026` en allemand) ;
 l'erreur d'une synchronisation en échec est reprise telle que la banque (woob) la renvoie.
-Les textes du serveur sont regroupés dans `src/lib/Messages.php`.
+Les textes du serveur sont dans les fichiers de traduction du portail
+(`portal/i18n/<langue>.json`, objet `serverMessages`).
 
 Chaque utilisateur choisit, dans **Mon profil → Notifications**, les canaux de chaque type
 de notification (résultat d'une synchronisation, règle « Notifier », dépense importante,
