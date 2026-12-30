@@ -251,7 +251,9 @@ public example of their exports.
 Carbure **automatically detects** the transactions that come back every month: salary, rent,
 subscriptions, bills, reimbursements…
 
-- **"Monthly" badge** on these transactions in the list of the month.
+- **"Monthly" badge** on these transactions in the list of the month, and in the results of
+  a search on every transaction of a recurring series of the chosen month, whatever their
+  month.
 - A **bar** at the top of the list, like the selection one, sums them up. Folded by
   default, it shows only their number; its chevron unfolds it (choice remembered by the
   browser): how many were received and expected, and the **recurring transactions total**
@@ -281,7 +283,10 @@ subscriptions, bills, reimbursements…
 **Detection rules**, over the last 6 months:
 
 - transactions are grouped by **direction** (debit or credit) and by **label without its
-  digits** (references, dates, invoice numbers);
+  digits** (references, dates, invoice numbers) nor the references (words of letters and
+  digits of 8 characters at least, 3 of them digits, like the SEPA mandate a bank adds to a
+  direct debit: a direct debit keeps its series when its label changes this way; a payee
+  followed by a number, like `EDF-123456`, stays in the key);
 - a series is recurring if it appears in **at least 3 months**, **about once a
   month** (1.5 times at most), **around the same day** (3 times out of 4 within 5 days), and if it
   is **still active** (seen this month or the previous one);

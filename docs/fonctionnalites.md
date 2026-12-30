@@ -253,7 +253,9 @@ public de leurs exports.
 Carbure **repère tout seul** les opérations qui reviennent chaque mois : salaire, loyer,
 abonnements, factures, remboursements…
 
-- **Badge « Mensuelle »** sur ces transactions dans la liste du mois.
+- **Badge « Mensuelle »** sur ces transactions dans la liste du mois, et dans les résultats
+  d'une recherche sur toutes les transactions d'une série récurrente du mois choisi, quel
+  que soit leur mois.
 - Une **barre** en haut de la liste, comme celle de la sélection, les résume. Repliée par
   défaut, elle n'affiche que leur nombre ; son chevron la déplie (choix retenu par le
   navigateur) : combien sont reçues et attendues, et le **total des transactions
@@ -285,7 +287,10 @@ abonnements, factures, remboursements…
 **Règles de détection**, sur les 6 derniers mois :
 
 - les transactions sont regroupées par **sens** (débit ou crédit) et par **libellé sans ses
-  chiffres** (références, dates, numéros de facture) ;
+  chiffres** (références, dates, numéros de facture) ni les références (mots de lettres et
+  de chiffres de 8 caractères au moins, dont 3 chiffres, comme le mandat SEPA qu'une banque
+  ajoute à un prélèvement : un prélèvement garde sa série quand le libellé change ainsi ; un
+  bénéficiaire suivi d'un numéro, comme `EDF-123456`, reste dans la clé) ;
 - une série est récurrente si elle apparaît dans **3 mois au moins**, **environ une fois par
   mois** (1,5 fois au plus), **vers le même jour** (3 fois sur 4 à 5 jours près), et si elle
   est **encore active** (vue ce mois-ci ou le mois précédent) ;
