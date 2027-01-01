@@ -16,6 +16,62 @@ them from the banner of the portal or with `php tools/migrate.php`. On YunoHost,
 upgrade of the package takes care of them (see
 [YunoHost](yunohost.md#mettre-a-jour-carbure)). Back up the database before every upgrade.
 
+## 1.15.0 — January 2027
+
+**Features**
+
+- **Recurring transactions**: the **Recurring** tab suggests the series detected, to confirm
+  or to ignore, and lets you add some by hand (rent, yearly insurance, planned payment…) with
+  their frequency: monthly, quarterly, half-yearly, yearly or only once. Each series shows its
+  next due date, or the one missed.
+- **Code asked by the bank**: when a bank validates the connection with a code (SMS, email,
+  code generator), the portal asks for it during the synchronization and when the bank is added.
+- **Rules**: two new conditions, the **account** and the **day of the month**; the order is
+  changed by dragging the rules with the mouse or a finger.
+- **Trends**: a **table** button on each chart shows its data and exports it to CSV or Excel;
+  the custom range is chosen by month and year.
+- **Budget**: an overrun of 5% at most is orange, red beyond; the amount spent is shown with
+  its sign.
+- **ScamPrint** (Lab): an expense to a new creditor that looks like a known scam (typical
+  amount, transfer of a few cents then a direct debit…) is marked **To check** or
+  **Suspicious**, with the signs found. It is computed on the server.
+- **Backup**: the balance alerts are exported and imported.
+- **AI agent (MCP)**: `get_trends` gives the series of a category or of an insight, the
+  comparison of the categories and the custom charts, over 240 months at most.
+- The technical errors (file import, backup, email sending, notifications) are shown in the
+  language of the portal.
+- The balance cards of the home page are more compact.
+
+**Fixes**
+
+- **Savings**: the trends and the flows no longer stay at 0 on an instance installed in a
+  language other than French.
+- **Push notifications**: a deleted device can be linked to another instance; a lost service
+  key is renewed from the portal.
+- **Boursorama**: a loan instalment is no longer saved at each synchronization on a new
+  instance (see *When upgrading* for the others).
+- The detail of a transaction of an unknown type shows a name, not a technical key.
+
+**Security**
+
+- When an administrator resets the two-factor authentication of a user, their devices are
+  forgotten and their sessions closed: a lost phone no longer skips the code.
+- The portal no longer evaluates code in the browser: its security policy (CSP) does not need
+  `'unsafe-eval'` any more. Its files are also compressed by the Docker image.
+- The Docker image moves to PHP 8.6.
+
+**When upgrading**
+
+- Two database migrations: `2027-01-01_recurring_series` and
+  `2027-01-01_rule_condition_fields`. Everything else works before them; the recurring series
+  and the new conditions of the rules wait for them.
+- **Duplicate Boursorama loans**: if the same instalment (`ECH PRET:…`) comes back at each
+  synchronization, add the rule described in [Configuration](configuration.md) to your
+  configuration file.
+- **Existing web server**: you can remove `'unsafe-eval'` from the CSP of the portal.
+- **Mobile apps**: they do not ask for the code of a bank yet. Synchronize these banks from
+  the portal.
+
 ## 1.14.0 — December 19, 2026 { #1140-19-decembre-2026 }
 
 **Features**

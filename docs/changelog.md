@@ -17,6 +17,62 @@ appliquez-les depuis le bandeau du portail ou avec `php tools/migrate.php`. Sur 
 la mise à jour du paquet s'en charge (voir [YunoHost](yunohost.md#mettre-a-jour-carbure)).
 Sauvegardez la base avant chaque mise à jour.
 
+## 1.15.0 — janvier 2027
+
+**Nouveautés**
+
+- **Transactions récurrentes** : l'onglet **Récurrents** propose les séries détectées, à
+  confirmer ou à ignorer, et permet d'en ajouter à la main (loyer, assurance annuelle,
+  paiement prévu…) avec leur fréquence : mensuelle, trimestrielle, semestrielle, annuelle ou
+  une seule fois. Chaque série affiche sa prochaine échéance, ou celle qui manque.
+- **Code demandé par la banque** : quand une banque valide la connexion par un code (SMS,
+  e-mail, boîtier), le portail le demande pendant la synchronisation et à l'ajout de la banque.
+- **Règles** : deux nouvelles conditions, le **compte** et le **jour du mois** ; l'ordre se
+  change en glissant les règles à la souris ou au doigt.
+- **Tendances** : un bouton **tableau** sur chaque graphique montre ses données et les exporte
+  en CSV ou en Excel ; la période personnalisée se choisit par mois et par année.
+- **Budget** : un dépassement de 5 % au plus est en orange, au-delà en rouge ; le montant
+  dépensé est affiché avec son signe.
+- **ScamPrint** (Lab) : une dépense chez un nouveau créancier qui ressemble à une arnaque connue
+  (montant typique, virement de quelques centimes puis prélèvement…) est marquée **À
+  vérifier** ou **Suspect**, avec les signes relevés. Le calcul se fait sur le serveur.
+- **Sauvegarde** : les alertes de solde sont exportées et importées.
+- **Agent IA (MCP)** : `get_trends` donne les séries d'une catégorie ou d'un insight, la
+  comparaison des catégories et les graphiques personnalisés, sur 240 mois au plus.
+- Les erreurs techniques (import d'un fichier, sauvegarde, envoi d'e-mail, notifications) sont
+  affichées dans la langue du portail.
+- Les cartes des soldes de la page d'accueil sont plus compactes.
+
+**Corrections**
+
+- **Épargne** : les tendances et les flux ne restent plus à 0 sur une instance installée dans
+  une autre langue que le français.
+- **Notifications push** : un appareil supprimé peut être associé à une autre instance ; une clé
+  de service perdue se renouvelle depuis le portail.
+- **Boursorama** : une échéance de prêt n'est plus enregistrée à chaque synchronisation sur
+  une nouvelle instance (voir *À la mise à jour* pour les autres).
+- Le détail d'une transaction de type inconnu affiche un nom et non une clé technique.
+
+**Sécurité**
+
+- Quand un administrateur réinitialise la double authentification d'un utilisateur, ses
+  appareils sont oubliés et ses sessions fermées : un téléphone perdu ne dispense plus du code.
+- Le portail n'évalue plus de code dans le navigateur : sa politique de sécurité (CSP) n'a plus
+  besoin de `'unsafe-eval'`. Ses fichiers sont aussi compressés par l'image Docker.
+- L'image Docker passe à PHP 8.6.
+
+**À la mise à jour**
+
+- Deux migrations de la base : `2027-01-01_recurring_series` et
+  `2027-01-01_rule_condition_fields`. Le reste fonctionne avant elles ; les séries récurrentes
+  et les nouvelles conditions des règles les attendent.
+- **Prêts Boursorama en double** : si une même échéance (`ECH PRET:…`) revient à chaque
+  synchronisation, ajoutez la règle décrite dans [Configuration](configuration.md) à votre
+  fichier de configuration.
+- **Serveur web existant** : vous pouvez retirer `'unsafe-eval'` de la CSP du portail.
+- **Applications mobiles** : elles ne demandent pas encore le code d'une banque. Synchronisez
+  ces banques depuis le portail.
+
 ## 1.14.0 — 19 décembre 2026
 
 **Nouveautés**

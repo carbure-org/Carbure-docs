@@ -239,7 +239,7 @@ their role.
 
 | Header | API (PHP, any installation) | Portal (nginx) |
 |---|---|---|
-| `Content-Security-Policy` | `default-src 'none'; frame-ancestors 'none'` | server resources only; `'unsafe-eval'` (Vue compiles templates in the browser) and inline styles |
+| `Content-Security-Policy` | `default-src 'none'; frame-ancestors 'none'` | server resources only, without code evaluation (the templates are compiled beforehand); inline styles allowed |
 | `X-Content-Type-Options` | `nosniff` | `nosniff` |
 | `X-Frame-Options` | `DENY` | `DENY` |
 | `Referrer-Policy` | `no-referrer` | `no-referrer` |
