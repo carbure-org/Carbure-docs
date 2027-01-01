@@ -743,7 +743,8 @@ Le portail en tire les listes de mois et d'années.
 
 Transactions récurrentes d'un mois : retrouvées environ une fois par mois vers le même jour
 (salaire, loyer, abonnements, factures). Une série regroupe les transactions de même sens
-(débit ou crédit) dont le libellé, chiffres retirés (références, dates), est le même. Elle
+(débit ou crédit) dont le libellé, chiffres et références retirés (dates, numéros, mandat
+SEPA : mots de lettres et de chiffres de 8 caractères au moins, dont 3 chiffres), est le même. Elle
 est récurrente si elle apparaît dans 3 mois au moins de la période, 1,5 fois par mois au
 plus, 3 fois sur 4 à 5 jours près du même jour, et encore active (vue dans le mois ou le
 mois précédent). Un paiement par carte doit en plus garder le même montant à 20 % près
@@ -757,10 +758,13 @@ mois précédent). Un paiement par carte doit en plus garder le même montant à
 Réponse, triée par jour : `[{"label", "category", "amount" (dernier montant), "average",
 "variable" (montant changeant de plus de 10 %), "day" (jour habituel), "months" (nombre de
 mois où elle apparaît), "last" (date de la dernière), "ids" (ses transactions du mois),
-"date" (date de sa première transaction du mois, `null` si aucune), "status", "id", "frequency", "source"}]`. `status` vaut `received`, ou `expected` si elle n'est pas encore dans le mois.
+"date" (date de sa première transaction du mois, `null` si aucune), "status", "id", "frequency", "source", "key"}]`. `status` vaut `received`, ou `expected` si elle n'est pas encore dans le mois.
 `source` vaut `detected` (détection, `id` `null`) ou `saved` : une série enregistrée
 (`GET /recurring`) suit sa propre fréquence, elle est renvoyée les mois où elle est reçue ou
 attendue ; `last` est `null` si aucune transaction n'a été vue. Une série ignorée n'est pas renvoyée.
+`key` est la clé de la série (sens et libellé sans ses chiffres), celle des `series_key` de
+`GET /transaction/search` ; `null` pour une série enregistrée reconnue par un texte contenu
+dans le libellé.
 
 ```bash
 curl "https://exemple.fr/api/transaction/recurring?month=10&year=2026" -H "Authorization: Bearer $TOKEN"
@@ -817,6 +821,11 @@ faut au moins un (`400 search_too_short` sinon).
 
 Les parts d'une transaction répartie sont cherchées comme les autres lignes : avec `categories`,
 une part de la catégorie est trouvée sans sa transaction d'origine.
+
+Chaque transaction porte en plus `series_key` : la clé de la série récurrente à laquelle
+elle appartiendrait (`key` de `GET /transaction/recurring`), `null` pour une part d'une
+transaction répartie. Le portail marque ainsi d'un badge « Mensuelle » les résultats qui
+sont dans une série récurrente du mois choisi.
 
 ```bash
 curl "https://exemple.fr/api/transaction/search?query=amazon" -H "Authorization: Bearer $TOKEN"

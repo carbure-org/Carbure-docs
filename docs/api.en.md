@@ -735,7 +735,8 @@ The portal builds its month and year lists from it.
 
 Recurring transactions of a month: found about once a month around the same day
 (salary, rent, subscriptions, bills). A series groups the transactions in the same direction
-(debit or credit) whose label, with digits removed (references, dates), is the same. It
+(debit or credit) whose label, with digits and references removed (dates, numbers, SEPA
+mandate: words of letters and digits of 8 characters at least, 3 of them digits), is the same. It
 is recurring if it appears in at least 3 months of the period, at most 1.5 times per month,
 3 times out of 4 within 5 days of the same day, and is still active (seen in the month or the
 previous month). A card payment must also keep the same amount within 20%
@@ -749,10 +750,13 @@ previous month). A card payment must also keep the same amount within 20%
 Response, sorted by day: `[{"label", "category", "amount" (last amount), "average",
 "variable" (amount changing by more than 10%), "day" (usual day), "months" (number of
 months it appears in), "last" (date of the last one), "ids" (its transactions in the month),
-"date" (date of its first transaction in the month, `null` if none), "status", "id", "frequency", "source"}]`. `status` is `received`, or `expected` if it is not in the month yet.
+"date" (date of its first transaction in the month, `null` if none), "status", "id", "frequency", "source", "key"}]`. `status` is `received`, or `expected` if it is not in the month yet.
 `source` is `detected` (detection, `id` `null`) or `saved`: a saved series (`GET /recurring`)
 follows its own frequency, it is returned in the months where it is received or expected;
 `last` is `null` if no transaction was seen. An ignored series is not returned.
+`key` is the key of the series (direction and label without its digits), the one of the
+`series_key` of `GET /transaction/search`; `null` for a saved series found by a text
+contained in the label.
 
 ```bash
 curl "https://exemple.fr/api/transaction/recurring?month=10&year=2026" -H "Authorization: Bearer $TOKEN"
@@ -809,6 +813,11 @@ needed (`400 search_too_short` otherwise).
 
 The parts of a split transaction are searched like the other rows: with `categories`, a part
 of the category is found without its original transaction.
+
+Each transaction also has `series_key`: the key of the recurring series it would belong to
+(`key` of `GET /transaction/recurring`), `null` for a part of a split transaction. The
+portal shows this way a "Monthly" badge on the results that are in a recurring series of
+the chosen month.
 
 ```bash
 curl "https://exemple.fr/api/transaction/search?query=amazon" -H "Authorization: Bearer $TOKEN"
