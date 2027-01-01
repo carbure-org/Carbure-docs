@@ -144,10 +144,12 @@ sequenceDiagram
 
 ## Web portal { #portail-web }
 
-The portal (`portal/`) is a Vue 3 application with no build step: `index.html` loads Vue,
+The portal (`portal/`) is a Vue 3 application with no bundler: `index.html` loads Vue,
 `i18n.js` (loading of the `i18n/<langue>.json` texts before display) and the `app.js`
 module. State and methods are split into *mixins* (`portal/modules/`), HTTP calls are
-centralized in `portal/services/apiService.js`. See [Web portal](portail.md).
+centralized in `portal/services/apiService.js`. The templates (`index.html`,
+`portal/components/`) are compiled beforehand into `portal/templates.js` by `tools/templates`:
+this file is versioned, an installation has nothing to compile. See [Web portal](portail.md).
 
 ## Installation and schema updates { #installation-et-mises-a-jour-du-schema }
 

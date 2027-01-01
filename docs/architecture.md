@@ -145,11 +145,13 @@ sequenceDiagram
 
 ## Portail web
 
-Le portail (`portal/`) est une application Vue 3 sans étape de build : `index.html`
+Le portail (`portal/`) est une application Vue 3 sans bundler : `index.html`
 charge Vue, `i18n.js` (chargement des textes `i18n/<langue>.json` avant l'affichage) et
 le module `app.js`. L'état et les méthodes sont répartis en
 *mixins* (`portal/modules/`), les appels HTTP sont centralisés dans
-`portal/services/apiService.js`. Voir [Portail web](portail.md).
+`portal/services/apiService.js`. Les modèles (`index.html`, `portal/components/`) sont compilés
+d'avance dans `portal/templates.js` par `tools/templates` : ce fichier est versionné, une
+installation n'a rien à compiler. Voir [Portail web](portail.md).
 
 ## Installation et mises à jour du schéma
 

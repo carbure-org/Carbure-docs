@@ -56,6 +56,8 @@ upgrade of the package takes care of them (see
 
 - When an administrator resets the two-factor authentication of a user, their devices are
   forgotten and their sessions closed: a lost phone no longer skips the code.
+- The portal no longer evaluates code in the browser: its security policy (CSP) does not need
+  `'unsafe-eval'` any more. Its files are also compressed by the Docker image.
 - The Docker image moves to PHP 8.6.
 
 **When upgrading**
@@ -66,6 +68,7 @@ upgrade of the package takes care of them (see
 - **Duplicate Boursorama loans**: if the same instalment (`ECH PRET:…`) comes back at each
   synchronization, add the rule described in [Configuration](configuration.md) to your
   configuration file.
+- **Existing web server**: you can remove `'unsafe-eval'` from the CSP of the portal.
 - **Mobile apps**: they do not ask for the code of a bank yet. Synchronize these banks from
   the portal.
 

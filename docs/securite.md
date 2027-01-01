@@ -240,7 +240,7 @@ son rôle.
 
 | En-tête | API (PHP, toute installation) | Portail (nginx) |
 |---|---|---|
-| `Content-Security-Policy` | `default-src 'none'; frame-ancestors 'none'` | ressources du serveur uniquement ; `'unsafe-eval'` (Vue compile les modèles dans le navigateur) et styles en ligne |
+| `Content-Security-Policy` | `default-src 'none'; frame-ancestors 'none'` | ressources du serveur uniquement, sans évaluation de code (les modèles sont compilés d'avance) ; styles en ligne permis |
 | `X-Content-Type-Options` | `nosniff` | `nosniff` |
 | `X-Frame-Options` | `DENY` | `DENY` |
 | `Referrer-Policy` | `no-referrer` | `no-referrer` |

@@ -57,6 +57,8 @@ Sauvegardez la base avant chaque mise à jour.
 
 - Quand un administrateur réinitialise la double authentification d'un utilisateur, ses
   appareils sont oubliés et ses sessions fermées : un téléphone perdu ne dispense plus du code.
+- Le portail n'évalue plus de code dans le navigateur : sa politique de sécurité (CSP) n'a plus
+  besoin de `'unsafe-eval'`. Ses fichiers sont aussi compressés par l'image Docker.
 - L'image Docker passe à PHP 8.6.
 
 **À la mise à jour**
@@ -67,6 +69,7 @@ Sauvegardez la base avant chaque mise à jour.
 - **Prêts Boursorama en double** : si une même échéance (`ECH PRET:…`) revient à chaque
   synchronisation, ajoutez la règle décrite dans [Configuration](configuration.md) à votre
   fichier de configuration.
+- **Serveur web existant** : vous pouvez retirer `'unsafe-eval'` de la CSP du portail.
 - **Applications mobiles** : elles ne demandent pas encore le code d'une banque. Synchronisez
   ces banques depuis le portail.
 
