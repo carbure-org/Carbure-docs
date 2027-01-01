@@ -750,14 +750,28 @@ abonnements cachés par carte… Une fois l'option activée :
   requête conditionnelle (ETag) : il ne le télécharge à nouveau que s'il a changé. Rien n'est envoyé sur l'instance ni sur ses
   transactions ; un téléchargement qui échoue garde la liste précédente, et l'onglet affiche
   l'erreur ;
-- seuls les **libellés** sont vérifiés : la normalisation du référentiel (majuscules, sans
+- les **libellés** sont vérifiés en premier : la normalisation du référentiel (majuscules, sans
   accents, préfixes de la banque et dates retirés), les motifs de ses entrées sur leur canal
   (carte, prélèvement SEPA, virement reçu, PayPal, déduit du type de l'opération ou de son
-  libellé) et sa liste blanche. Les heuristiques de score ne sont pas appliquées ;
+  libellé) et sa liste blanche ;
 - une transaction qui correspond porte un badge **Signalé** dans la liste ; son détail
   explique le type d'arnaque, le conseil et que faire (textes du référentiel, en français),
   la fiabilité du signal, les signalements publics et où signaler une fraude ;
-- une nouvelle transaction synchronisée qui correspond est notifiée au foyer (type
+- une dépense dont personne n'a signalé le libellé reçoit un **score**, calculé sur le serveur
+  avec les poids et les seuils du référentiel. Elle porte alors un badge **À vérifier** (à
+  partir de 2 points) ou **Suspect** (à partir de 4), et son détail liste les signes relevés.
+  Seule compte une dépense chez un créancier **nouveau** pour le foyer, après au moins 60 jours
+  d'historique :
+
+    | Signe | Poids |
+    | --- | --- |
+    | Premier prélèvement SEPA de ce créancier | 1 |
+    | Montant souvent relevé dans des arnaques | 1 |
+    | Motif suspect dans le libellé (intermédiaire de paiement suivi d'un site, société au nom générique de service, termes d'abonnement) | 1 à 3 |
+    | Nouveau prélèvement dans les 30 jours après un virement reçu de 5 centimes au plus | 3 |
+    | Deuxième paiement de 20 à 80 € dans les 60 jours après un premier de 5 € au plus, si le libellé ou le montant est déjà un signe | 3 |
+
+- une nouvelle transaction synchronisée qui correspond, ou dont le score atteint **Suspect**, est notifiée au foyer (type
   **Libellé signalé comme arnaque** de [Mon profil](#mon-profil) > Notifications, push par
   défaut).
 
