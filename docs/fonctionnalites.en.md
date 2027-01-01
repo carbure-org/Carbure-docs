@@ -263,6 +263,21 @@ subscriptions, bills, reimbursements…
 - A **calendar of the month** (**Calendar** button) places them day by day: received,
   expected or late, with the total of what already came and of what is still to come.
 
+**Recurring tab**: it completes the detection (from version 1.15.0).
+
+- The recurring transactions found are **suggestions** there: **Confirm** opens their
+  settings, **Ignore** leaves them out (a false positive), until "Stop ignoring".
+- A **saved** one has a **frequency** (monthly, quarterly, half-yearly, yearly, or only once
+  for a planned payment), a first due date, and optionally an end, an amount and a category.
+  Its card shows the next due date, or the one that has not arrived 5 days after its date.
+- The **+** button adds one by hand; in the detail of a transaction, **Mark as recurring**
+  starts from that transaction. Its transactions are found by the **same label without its
+  digits**, or by a **text that the label contains**.
+- It is expected in the months of its due dates only, stays recognized even if its day or its
+  amount changes, and its badge gives its frequency. Paid within 10 days of the due date but
+  in another month, it does not count as missing.
+- They are shared by the household; a read-only account only reads them.
+
 **Detection rules**, over the last 6 months:
 
 - transactions are grouped by **direction** (debit or credit) and by **label without its
@@ -722,8 +737,7 @@ users open **AI agent** from their menu.
 - **One currency** per instance (`currency` setting, euro by default), only displayed:
   no conversion, no multiple currencies; the mobile apps always show euros.
 - The banks covered are those of **woob**, mostly French.
-- Recurring transactions are **detected**, not **scheduled**: no bill
-  schedule and no balance forecast.
+- Recurring transactions have their due dates, but there is no **balance forecast**.
 - No **savings goals**.
 - The [iPhone and Android apps](applications-mobiles.md) are for day-to-day tracking;
   administration and statement import are done in the web portal, which is used in

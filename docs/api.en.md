@@ -98,7 +98,7 @@ is enough (see below).
 
 | Kind | Bumped by |
 |---|---|
-| `transactions` | synchronization (new or modified transaction, category found), `POST /transaction/import`, `POST /transaction`, `PUT /transaction`, `PUT /transaction/category`, `PUT /transaction/categories`, `PUT /transaction/comment`, `PUT /transaction/date`, `PUT /transaction/pointed`, `PUT /transaction/split`, `PUT /transaction/tags`, `DELETE /tag`, `DELETE /transaction`, rules applied to the history, `DELETE /category` |
+| `transactions` | synchronization (new or modified transaction, category found), `POST /transaction/import`, `POST /transaction`, `PUT /transaction`, `PUT /transaction/category`, `PUT /transaction/categories`, `PUT /transaction/comment`, `PUT /transaction/date`, `PUT /transaction/pointed`, `PUT /transaction/split`, `PUT /transaction/tags`, `POST`/`PUT`/`DELETE /recurring`, `DELETE /tag`, `DELETE /transaction`, rules applied to the history, `DELETE /category` |
 | `accounts` | synchronization (account in error, repaired or another error), `POST`/`PUT`/`DELETE /bank`, `/bank/backend` |
 | `categories` | `POST`/`PUT`/`DELETE /category`, `/category/keyword`, `PUT /category/keyword/settings`, `POST`/`PUT`/`DELETE /rule`, `PUT /rule/order` |
 | `budgets` | `POST /budget`, `POST /budget/copy`, `DELETE /category` |
@@ -727,11 +727,47 @@ previous month). A card payment must also keep the same amount within 20%
 Response, sorted by day: `[{"label", "category", "amount" (last amount), "average",
 "variable" (amount changing by more than 10%), "day" (usual day), "months" (number of
 months it appears in), "last" (date of the last one), "ids" (its transactions in the month),
-"date" (date of its first transaction in the month, `null` if none), "status"}]`. `status` is `received`, or `expected` if it is not in the month yet.
+"date" (date of its first transaction in the month, `null` if none), "status", "id", "frequency", "source"}]`. `status` is `received`, or `expected` if it is not in the month yet.
+`source` is `detected` (detection, `id` `null`) or `saved`: a saved series (`GET /recurring`)
+follows its own frequency, it is returned in the months where it is received or expected;
+`last` is `null` if no transaction was seen. An ignored series is not returned.
 
 ```bash
 curl "https://exemple.fr/api/transaction/recurring?month=10&year=2026" -H "Authorization: Bearer $TOKEN"
 ```
+
+### `GET /recurring` { #get-recurring }
+
+Saved recurring transactions and suggestions of the detection: `{"ready", "series",
+"suggestions"}`. `ready` is `false` until the migration `2027-01-01_recurring_series` is
+applied. `series`: `[{"id", "label", "pattern", "match", "direction", "category",
+"frequency", "start_date", "end_date", "amount", "status", "last" ({"date", "amount"} of the
+last transaction, or null), "next" (next due date, or null), "late" (due date past for more
+than 5 days without a transaction, or null)}]`. `suggestions` has the format of
+`GET /transaction/recurring`.
+
+### `POST /recurring`, `PUT /recurring`, `DELETE /recurring` { #post-recurring-put-recurring-delete-recurring }
+
+Saves, modifies (`id` required, every field replaced) or deletes (`id` only) a series. `POST`
+and `PUT` return the series.
+
+| Parameter | Required | Description |
+|---|---|---|
+| `label` | yes | Name shown (1 to 100 characters) |
+| `pattern` | yes | Label of a transaction of the series, or text searched (300 characters at most) |
+| `match` | no | `label` (same label without its digits, default) or `contains` (the label contains `pattern`) |
+| `direction` | yes | `debit` or `credit` |
+| `start_date` | yes | First due date (`YYYY-MM-DD`): gives the day and the months of the next ones |
+| `frequency` | no | `monthly` (default), `quarterly`, `half_yearly`, `yearly` or `once` |
+| `end_date` | no | Nothing is expected after it |
+| `amount` | no | Amount expected, without sign (empty: variable) |
+| `category` | no | Category shown until something is received |
+| `status` | no | `confirmed` (default) or `ignored` |
+
+Errors: `400` `recurring_label_invalid`, `recurring_pattern_invalid`,
+`recurring_option_invalid`, `recurring_date_invalid`, `recurring_period_invalid`,
+`recurring_amount_invalid`, `recurring_category_invalid`, `404` `recurring_not_found`, `409`
+`migration_pending`.
 
 ### `GET /transaction/search` { #get-transactionsearch }
 
@@ -1485,7 +1521,7 @@ The portal builds the ZIP of an export and reads the ZIP of an import: the API o
 JSON. Datasets (in dependency order): `categories`, `rules`, `category_rules`,
 `rule_conditions`, `budgets`,
 `insights`, `insight_alerts`, `balance_alerts`, `transactions`, `deleted_transactions`, `tags`,
-`transaction_tags`. The owner of a transaction (`user`), the author of a deletion and the
+`transaction_tags`, `recurring_series`. The owner of a transaction (`user`), the author of a deletion and the
 user of an insight or balance alert (`user_id`) are written as their username. `insight_alerts`
 (`user_id`, `insight_id`, `direction`, `threshold`, `notified_month`) is only offered once
 the migration `2026-11-03_insight_alert` is applied; before, it is ignored by the import.

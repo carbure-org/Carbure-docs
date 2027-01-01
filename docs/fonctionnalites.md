@@ -266,6 +266,22 @@ abonnements, factures, remboursements…
 - Un **calendrier du mois** (bouton **Calendrier**) les place jour par jour : reçues, attendues
   ou en retard, avec le total de ce qui est déjà passé et de ce qui reste à venir.
 
+**Onglet Récurrentes** : il complète la détection (à partir de la version 1.15.0).
+
+- Les récurrentes repérées y sont des **suggestions** : **Confirmer** ouvre leur réglage,
+  **Ignorer** les écarte (un faux positif), jusqu'à « Ne plus ignorer ».
+- Une récurrente **enregistrée** a une **fréquence** (mensuelle, trimestrielle, semestrielle,
+  annuelle, ou une seule fois pour un paiement prévu), une première échéance, et au choix
+  une fin, un montant et une catégorie. Sa carte montre la prochaine échéance, ou celle qui
+  n'est pas arrivée 5 jours après sa date.
+- Le bouton **+** en ajoute une à la main ; dans le détail d'une transaction, **Marquer comme
+  récurrente** part de cette transaction. Ses transactions sont retrouvées par le **même
+  libellé sans ses chiffres**, ou par un **texte que le libellé contient**.
+- Elle est attendue dans les mois de son échéance seulement, reste reconnue même si son jour
+  ou son montant change, et son badge donne sa fréquence. Payée dans les 10 jours autour de
+  l'échéance mais sur un autre mois, elle n'est pas comptée comme absente.
+- Elles sont partagées par le foyer ; un compte en lecture seule les consulte.
+
 **Règles de détection**, sur les 6 derniers mois :
 
 - les transactions sont regroupées par **sens** (débit ou crédit) et par **libellé sans ses
@@ -735,8 +751,7 @@ utilisateurs ouvrent **Agent IA** depuis leur menu.
   affichée : pas de conversion ni de plusieurs devises ; les apps mobiles affichent
   toujours des euros.
 - Les banques couvertes sont celles de **woob**, surtout françaises.
-- Les opérations récurrentes sont **détectées**, pas **planifiées** : pas d'échéancier de
-  factures ni de prévision du solde.
+- Les opérations récurrentes ont leurs échéances, mais il n'y a pas de **prévision du solde**.
 - Pas d'**objectifs d'épargne**.
 - Les [apps iPhone et Android](applications-mobiles.md) servent au suivi au quotidien ;
   l'administration et l'import de relevés se font dans le portail web, qui s'utilise dans

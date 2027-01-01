@@ -152,6 +152,9 @@ taskbar or the home screen.
   lists those that have not arrived yet ("Expected this month", with their usual day and
   amount, "≈" if it varies; "Missing this month" for a past month). Folding it removes
   that filter. The bar does not appear during a search.
+- **Recurring tab** (**Manage** button of the bar): suggestions of the detection to confirm or
+  ignore, saved recurring transactions with their next due date, ignored ones
+  (`GET /recurring`). The "Mark as recurring" button of the detail of a transaction creates one.
 - **Calendar of the recurring transactions**: the **Calendar** button opens the month shown
   as a calendar (weeks from Monday to Sunday, today highlighted). Each recurring
   transaction is on the day it arrived ("Received", a click opens its detail) or on its

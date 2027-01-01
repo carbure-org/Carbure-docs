@@ -62,7 +62,7 @@ formats de fichiers (ezBookkeeping).
 | Pointage des transactions | ✅ | ✅ rapprochement | ✅ rapprochement | ➖ | ⚠️ rapprochement du solde | ⚠️ relevés de rapprochement |
 | Graphiques et tendances | ✅ tendances, comparaisons, flux du mois avec ses transactions | ✅ rapports | ✅ rapports personnalisés | ✅ | ✅ flux de trésorerie, patrimoine | ✅ nombreux graphiques, comparaisons de périodes |
 | Indicateurs personnalisés | ✅ insights SQL | ➖ | ⚠️ rapports personnalisés | ➖ | ⚠️ insights automatiques | ✅ explorateur d'analyses |
-| Opérations récurrentes, factures | ⚠️ détectées automatiquement, attendues du mois ; pas d'échéancier | ✅ | ✅ échéances | ✅ | ✅ détectées automatiquement, factures | ✅ transactions planifiées |
+| Opérations récurrentes, factures | ✅ détectées automatiquement, échéances | ✅ | ✅ échéances | ✅ | ✅ détectées automatiquement, factures | ✅ transactions planifiées |
 | Objectifs d'épargne | ➖ | ✅ tirelires | ✅ modèles d'objectifs | ➖ | ✅ | ➖ |
 
 ## Foyer et appareils

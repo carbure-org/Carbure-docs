@@ -155,6 +155,10 @@ tâches ou l'écran d'accueil.
   mois-ci », avec leur jour habituel et leur montant, « ≈ » s'il varie ; « Absentes ce
   mois-ci » pour un mois passé). La replier retire ce filtre. La barre n'apparaît pas
   pendant une recherche.
+- **Onglet Récurrentes** (bouton **Gérer** de la barre) : suggestions de la détection à
+  confirmer ou ignorer, récurrentes enregistrées avec leur prochaine échéance, récurrentes
+  ignorées (`GET /recurring`). Le bouton « Marquer comme récurrente » du détail d'une
+  transaction en crée une.
 - **Calendrier des récurrentes** : le bouton **Calendrier** ouvre le mois affiché en
   calendrier (semaines du lundi au dimanche, aujourd'hui en couleur). Chaque transaction
   récurrente y est placée au jour de son arrivée (« Reçue », un clic ouvre son détail) ou
