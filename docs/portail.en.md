@@ -414,16 +414,17 @@ category (see the [categorization rules](fonctionnalites.md#regles-de-categorisa
   simple rule is shown by its keyword ("LOYER → Logement", with its amount if it has one),
   the others by the summary of their conditions ("Label starts with "CB" and amount < 50.00
   and debit → Food"). A bell marks the rules that notify.
-- **Order** (By priority view): the **move up** and **move down** arrows of each rule (buttons, usable with
+- **Order** (By priority view): the **handle** of a rule drags it to its new place, with the
+  mouse or a finger; the **move up** and **move down** arrows of each rule (buttons, usable with
   the keyboard) move the rule by one place; the order is saved for the whole household and
-  the new position is announced to screen readers. They are hidden while a filter is
+  the new position is announced to screen readers. The handle and the arrows are hidden while a filter is
   typed. Changing the order applies nothing again: **Resynchronize** does.
 - **Switch** of each rule: disables it ("Disabled", struck through) or enables it again,
   which applies it at once to the history.
 - **+**: adds a rule in a modal, also opened from the rule suggestion of a transaction (its
   label as the keyword, selected to be shortened). It follows two numbered steps, ① the
   conditions then ② the category:
-  - **Conditions**: one line per condition (field label, amount or direction; comparison;
+  - **Conditions**: one line per condition (field label, amount, direction, account or day of the month; comparison;
     value), **Add a condition** (10 at most), the trash of a line removes it;
   - with several conditions, **The rule applies when** every condition is met or at least
     one (the conditions are then joined by "and" or "or");

@@ -423,16 +423,17 @@ sa catégorie (voir les [règles de catégorisation](fonctionnalites.md#regles-d
   une règle simple s'affiche par son mot-clé (« LOYER → Logement », avec son montant s'il
   en a un), les autres par le résumé de leurs conditions (« Libellé commence par « CB » et
   montant < 50,00 € et débit → Alimentation »). Une cloche marque les règles qui notifient.
-- **Ordre** (vue Par priorité) : les flèches **monter** et **descendre** de chaque règle (boutons, utilisables
+- **Ordre** (vue Par priorité) : la **poignée** d'une règle la glisse à sa nouvelle place, à la
+  souris ou au doigt ; les flèches **monter** et **descendre** de chaque règle (boutons, utilisables
   au clavier) déplacent la règle d'une place ; l'ordre est enregistré pour tout le foyer et
-  la nouvelle position est annoncée aux lecteurs d'écran. Elles sont masquées tant qu'un
+  la nouvelle position est annoncée aux lecteurs d'écran. Poignée et flèches sont masquées tant qu'un
   filtre est saisi. Changer l'ordre ne réapplique rien : **Resynchroniser** le fait.
 - **Interrupteur** de chaque règle : la désactive (« Désactivée », barrée) ou la réactive,
   ce qui l'applique aussitôt à l'historique.
 - **+** : ajout d'une règle dans une modale, ouverte aussi depuis la suggestion de règle
   d'une transaction (son libellé en mot-clé, sélectionné pour être raccourci). Elle suit
   deux étapes numérotées, ① les conditions puis ② la catégorie :
-  - **Conditions** : une ligne par condition (champ libellé, montant ou sens ; comparaison ;
+  - **Conditions** : une ligne par condition (champ libellé, montant, sens, compte ou jour du mois ; comparaison ;
     valeur), **Ajouter une condition** (10 au plus), la corbeille d'une ligne la retire ;
   - avec plusieurs conditions, **La règle s'applique quand** toutes les conditions sont
     remplies ou au moins une (les conditions sont alors reliées par « et » ou « ou ») ;

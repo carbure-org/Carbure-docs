@@ -1354,8 +1354,12 @@ keyword rules above are simple rules (one "label contains" condition, at most on
 | `label` | `contains`, `starts_with`, `ends_with`, `equals`, `not_contains` | Text of 1 to 60 characters, saved in uppercase; accents matter, as for the keywords |
 | `amount` | `=`, `<>`, `<`, `<=`, `>`, `>=` | Amount compared in **absolute value** to the cent (`"50"`, `"10,50"`) |
 | `direction` | `=` | `debit` (negative amount) or `credit` (positive amount); a zero amount is neither |
+| `account` | `=`, `<>` | `bankId` of the account (`number@bank`, see `GET /bank`); a transaction without an account never matches |
+| `day` | `=`, `<>`, `<`, `<=`, `>`, `>=` | Day of the month, `1` to `31`, of the real date (`rdate`) of the transaction |
 
-No regular expressions; at most 10 conditions per rule. Before the migration, the read
+No regular expressions; at most 10 conditions per rule. The fields `account` and `day` exist
+since the migration `2027-01-01_rule_condition_fields` (`409` `rule_migration` before it).
+Before the migration `2026-11-29_category_rule`, the read
 routes return the keyword rules in this form and the write routes answer `409`
 (`rule_migration`).
 
@@ -1374,7 +1378,8 @@ is left unchanged. The rule is applied at once to the history where it is the fi
 to match (`applied`: recategorized transactions), with the same limits as
 `POST /category/keyword/apply`. Errors: `400` (`rule_conditions_empty`,
 `rule_conditions_limit`, `rule_condition_field_invalid`, `rule_condition_operator_invalid`,
-`keyword_length`, `rule_amount_invalid`, `rule_direction_invalid`, `rule_match_invalid`),
+`keyword_length`, `rule_amount_invalid`, `rule_direction_invalid`, `rule_account_invalid`,
+`rule_day_invalid`, `rule_match_invalid`),
 `404` (`category_not_found`, `rule_not_found`).
 
 ```bash
