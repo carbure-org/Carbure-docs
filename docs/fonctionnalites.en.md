@@ -711,7 +711,8 @@ users open **AI agent** from their menu.
   of the transactions with an open referential of labels reported as scams (SEPA direct
   debits without a mandate, hidden subscriptions), checked on GitHub once a week and
   downloaded only when it changed: **Reported** badge in the list, advice and sources in the detail, notification at the
-  synchronization. A signal, never a proof of fraud (see
+  synchronization. Expenses to a new creditor that look like a known scam (amount, transfer of
+  a few cents then a direct debit…) are marked **To check** or **Suspicious**. A signal, never a proof of fraud (see
   [Lab](portail.md#lab-menu-administration)).
 - **Database update**: when a new version changes the database, a banner
   reports it and applies it in one click (automatic with Docker).

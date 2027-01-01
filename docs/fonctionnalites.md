@@ -723,7 +723,9 @@ utilisateurs ouvrent **Agent IA** depuis leur menu.
   libellés des transactions à un référentiel ouvert de libellés signalés comme arnaques
   (prélèvements SEPA sans mandat, abonnements cachés), vérifié sur GitHub une fois par
   semaine et téléchargé seulement s'il a changé : badge **Signalé** dans la liste,
-  conseils et sources dans le détail, notification à la synchronisation. Un signal, jamais une preuve de fraude (voir
+  conseils et sources dans le détail, notification à la synchronisation. Les dépenses chez un
+  nouveau créancier qui ressemblent à une arnaque connue (montant, virement de quelques centimes
+  puis prélèvement…) sont marquées **À vérifier** ou **Suspect**. Un signal, jamais une preuve de fraude (voir
   [Lab](portail.md#lab-menu-administration)).
 - **Mise à jour de la base** : quand une nouvelle version modifie la base, un bandeau le
   signale et l'applique en un clic (automatique avec Docker).

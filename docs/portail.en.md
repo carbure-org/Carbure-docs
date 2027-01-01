@@ -735,14 +735,27 @@ card subscriptions… Once the option is enabled:
   synchronization or when the tab is opened) whether it changed, with a conditional request
   (ETag): it downloads it again only when it changed. Nothing about the instance or its transactions is sent; a
   failed download keeps the previous list, and the tab shows the error;
-- only the **labels** are checked: the normalization of the referential (upper case, no
+- the **labels** are checked first: the normalization of the referential (upper case, no
   accents, bank prefixes and dates removed), the patterns of its entries on their channel
   (card, SEPA direct debit, incoming transfer, PayPal, taken from the type of the transaction
-  or its label) and its allowlist. The scoring heuristics are not applied;
+  or its label) and its allowlist;
 - a matching transaction has a **Reported** badge in the list; its detail explains the kind
   of scam, the advice and what to do (texts of the referential, in French), the reliability
   of the signal, the public reports and where to report a fraud;
-- a new synchronized transaction that matches is notified to the household (type **Label
+- an expense whose label nobody reported gets a **score**, computed on the server with the
+  weights and the thresholds of the referential. It then has a **To check** badge (from
+  2 points) or a **Suspicious** one (from 4), and its detail lists the signs found. Only an
+  expense to a creditor **new** to the household counts, after at least 60 days of history:
+
+    | Sign | Weight |
+    | --- | --- |
+    | First SEPA direct debit of this creditor | 1 |
+    | Amount often seen in scams | 1 |
+    | Suspicious pattern in the label (payment processor followed by a website, company with a generic service name, subscription words) | 1 to 3 |
+    | New direct debit in the 30 days after a transfer received of 5 cents at most | 3 |
+    | Second payment of €20 to €80 in the 60 days after a first one of €5 at most, if the label or the amount is already a sign | 3 |
+
+- a new synchronized transaction that matches, or whose score reaches **Suspicious**, is notified to the household (type **Label
   reported as a scam** of [My profile](#mon-profil) > Notifications, push by default).
 
 A match is a **signal** ("label reported by other victims"), never a proof of fraud
