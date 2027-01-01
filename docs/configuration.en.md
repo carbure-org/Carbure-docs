@@ -70,6 +70,7 @@ this file (see [Settings in the database](#reglages-en-base)).
 ```ini
 regex_label["/FACTURE CARTE DU \d{6}\s*/"]="CB "
 regex_label["/(PRLV SEPA.*)(ECH.*|MDT.*)$/"]="$1"
+regex_label["/^(ECH PRET:\d+),.*$/"]="$1"
 ```
 
 Regular expressions applied, in order, to the uppercase label of each imported
@@ -81,6 +82,9 @@ transaction.
     Instances installed before 1.5.0 may still have the rule
     `regex_label["/\s(CARTE.*|CARTE|CART|CAR|CA|C)$/"]=""` (end of card labels), removed
     from the sample: keep it on an instance that already has transactions.
+    The `ECH PRET` rule (Boursorama loan instalments, whose reference changes at each
+    synchronization) is in the sample since 1.15.0: on an older instance with these
+    duplicates, add it to `prod.ini`, then delete the duplicates already created.
 
 ## `[auth]` { #auth }
 

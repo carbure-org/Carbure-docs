@@ -71,6 +71,7 @@ ce fichier (voir [Réglages en base](#reglages-en-base)).
 ```ini
 regex_label["/FACTURE CARTE DU \d{6}\s*/"]="CB "
 regex_label["/(PRLV SEPA.*)(ECH.*|MDT.*)$/"]="$1"
+regex_label["/^(ECH PRET:\d+),.*$/"]="$1"
 ```
 
 Expressions régulières appliquées, dans l'ordre, au libellé en majuscules de chaque
@@ -82,6 +83,9 @@ transaction importée.
     Les instances installées avant la 1.5.0 peuvent encore avoir la règle
     `regex_label["/\s(CARTE.*|CARTE|CART|CAR|CA|C)$/"]=""` (fin des libellés de carte),
     retirée de l'exemple : la garder sur une instance qui a déjà des transactions.
+    La règle `ECH PRET` (échéances de prêt Boursorama, dont la référence change à chaque
+    synchronisation) est dans l'exemple depuis la 1.15.0 : sur une instance plus ancienne
+    qui a ces doublons, l'ajouter à `prod.ini`, puis supprimer les doublons déjà créés.
 
 ## `[auth]`
 

@@ -45,6 +45,7 @@ icon: material/shield-lock-outline
     | Changement de mot de passe par l'utilisateur | Toutes les siennes, sauf celle qui fait le changement (elle reçoit un nouveau jeton) |
     | Mot de passe réinitialisé par un administrateur | Toutes celles de l'utilisateur |
     | « Se déconnecter partout » (`DELETE /user/sessions`) | Toutes celles de l'utilisateur ; un administrateur peut le faire pour un autre compte |
+    | Double authentification réinitialisée par un administrateur | Toutes celles de l'utilisateur (sauf si l'administrateur réinitialise la sienne) |
     | Utilisateur supprimé | Toutes les siennes |
 
     Deux révocations dans la même seconde ferment aussi la session ouverte entre les
@@ -114,10 +115,10 @@ l'activer pour lui seul depuis **Mon profil**.
   téléphone, à la base ou à une session déjà ouverte. Un nouvel appareil n'est
   enregistré qu'**après** le second facteur : un token inventé ne contourne rien. Limites :
   un appareil enregistré **avant** l'activation du second facteur (par exemple par un
-  attaquant qui avait déjà le mot de passe) reste connu, et la réinitialisation par
-  l'administrateur ne supprime pas les appareils : avant d'imposer la double
-  authentification, et après la perte d'un iPhone, chaque utilisateur vérifie et
-  supprime les appareils inconnus ou perdus dans son profil.
+  attaquant qui avait déjà le mot de passe) reste connu : avant d'imposer la double
+  authentification, chaque utilisateur vérifie et supprime les appareils inconnus dans son
+  profil. Après la perte d'un téléphone, la réinitialisation par l'administrateur supprime
+  tous les appareils de l'utilisateur et ferme ses sessions : plus aucun n'est connu.
 - **Clients sans double authentification** : seuls les clients qui l'annoncent
   (`mfa=true`, le portail) reçoivent le défi ; les autres reçoivent `403` avec un message
   explicite, plutôt qu'une réponse d'un format qu'ils ne connaissent pas. L'**app iOS**

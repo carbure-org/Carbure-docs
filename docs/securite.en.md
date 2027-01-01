@@ -45,6 +45,7 @@ icon: material/shield-lock-outline
     | Password changed by the user | All of theirs, except the one making the change (it receives a new token) |
     | Password reset by an administrator | All those of the user |
     | "Sign out everywhere" (`DELETE /user/sessions`) | All those of the user; an administrator can do it for another account |
+    | Two-factor authentication reset by an administrator | All those of the user (except when administrators reset their own) |
     | User deleted | All of theirs |
 
     Two revocations within the same second also close the session opened between them
@@ -113,10 +114,10 @@ enable it for themselves only from **My profile**.
   phone, the database or an already open session. A new device is only
   registered **after** the second factor: a made-up token bypasses nothing. Limits:
   a device registered **before** the second factor was enabled (for example by an
-  attacker who already had the password) stays known, and the reset by
-  the administrator does not delete devices: before requiring two-factor
-  authentication, and after losing an iPhone, each user checks and
-  deletes unknown or lost devices in their profile.
+  attacker who already had the password) stays known: before requiring two-factor
+  authentication, each user checks and deletes unknown devices in their profile. After
+  losing a phone, the reset by the administrator deletes all the devices of the user and
+  closes their sessions: none is known any more.
 - **Clients without two-factor authentication**: only clients that announce it
   (`mfa=true`, the portal) receive the challenge; the others receive `403` with an explicit
   message, rather than a response in a format they do not know. The current **iOS app**
