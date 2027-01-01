@@ -610,7 +610,27 @@ the bank is sent (`data: Bank message <backend>: <message>`), then the result: `
 <JSON list>` (same format as `/bank/discover`) or `Discovery failed: <cause>` (including
 `synchronization in progress`: never during a synchronization). The portal uses it after
 `POST /bank/backend` with `two_factor`, or when `GET /bank/discover` fails on a strong
-authentication request.
+authentication request. With `?questions=true`, a code asked by the bank is passed on as
+during a synchronization (see [`POST /bank/question`](#bank-question)).
+
+### `POST /bank/question` { #bank-question }
+
+Gives the code the bank asks for during a `GET /bank/sync?interactive=true&questions=true` or a
+`GET /bank/discover/interactive?questions=true` of the same user. The question comes in the
+stream, which waits for 5 minutes at most:
+
+```text
+data: Bank question <account>: {"id":"…","text":"Code received by SMS","hidden":false,"timeout":300}
+```
+
+- `id`: the id of the question;
+- `code`: the code, 1 to 100 characters; missing or `null`, the user gives up and the
+  synchronization fails at once (`The code asked by the bank was not given`).
+
+`hidden` is `true` when the typing must be masked. Errors: `400` (`bank_code_invalid`), `403`
+for a read-only member, `404` (`bank_question_not_found`: unknown question, of another user,
+already answered or expired). The code is given to woob; it is neither stored in the database
+nor logged.
 
 ### `GET /bank/sync` — SSE stream { #bank-sync }
 
@@ -637,6 +657,8 @@ pseudo-terminal (PHP's `proc_open`) and its messages are relayed as
 `data: Bank message <account>: <message>` while it waits for approval in the
 bank's app. Without this parameter, a bank that requires strong
 authentication fails with `…interactive mode to perform a two-factor authentication`.
+`?questions=true`, with `interactive=true`, says that the client can answer a bank that asks
+for a **code** (SMS, e-mail, card reader): see [`POST /bank/question`](#bank-question).
 
 Upcoming transactions are optional: if their woob call fails (other than
 strong authentication), the history is still synchronized, the failure is sent as

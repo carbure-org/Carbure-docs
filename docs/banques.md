@@ -39,7 +39,8 @@ administrateur installe en un clic depuis l'onglet **Comptes** du portail.
 1. **Connecter la banque** : dans le portail, un administrateur choisit la banque et saisit
    les champs que demande son module (identifiant, code secret…). Si la banque demande une
    **validation sur le téléphone** (authentification forte), le portail l'affiche et attend
-   que vous validiez dans l'application de la banque.
+   que vous validiez dans l'application de la banque ; si elle envoie un **code** (SMS…),
+   il affiche un champ pour le saisir.
 2. **Choisir les comptes** : woob liste les comptes de la connexion avec leur solde ; on
    coche ceux à suivre. Une même banque peut avoir plusieurs connexions (compte personnel,
    compte joint, compte professionnel).
