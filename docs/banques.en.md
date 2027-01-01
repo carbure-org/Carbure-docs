@@ -38,7 +38,7 @@ which an administrator installs in one click from the **Accounts** tab of the po
 1. **Connect the bank**: in the portal, an administrator picks the bank and fills in the
    fields its module asks for (user id, secret code…). If the bank asks for an **approval
    on your phone** (strong authentication), the portal shows it and waits while you approve
-   in the bank's app.
+   in the bank's app; if the bank sends a **code** (SMS…), it shows a field to type it.
 2. **Choose the accounts**: woob lists the accounts of the connection with their balance;
    you tick the ones to follow. A bank can have several connections (personal account,
    joint account, business account).

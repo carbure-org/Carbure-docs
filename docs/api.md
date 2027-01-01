@@ -617,7 +617,28 @@ minutes). Chaque message de la banque est envoyé (`data: Bank message <backend>
 <message>`), puis le résultat : `Accounts <liste JSON>` (même format que `/bank/discover`)
 ou `Discovery failed: <cause>` (dont `synchronization in progress` : jamais pendant une
 synchronisation). Le portail l'utilise après `POST /bank/backend` avec `two_factor`, ou
-quand `GET /bank/discover` échoue sur une demande d'authentification forte.
+quand `GET /bank/discover` échoue sur une demande d'authentification forte. Avec
+`?questions=true`, un code demandé par la banque est transmis comme pendant une
+synchronisation (voir [`POST /bank/question`](#bank-question)).
+
+### `POST /bank/question` { #bank-question }
+
+Donne le code que la banque demande pendant un `GET /bank/sync?interactive=true&questions=true`
+ou un `GET /bank/discover/interactive?questions=true` du même utilisateur. La question arrive
+dans le flux, qui attend 5 minutes au plus :
+
+```text
+data: Bank question <compte>: {"id":"…","text":"Code reçu par SMS","hidden":false,"timeout":300}
+```
+
+- `id` : l'identifiant de la question ;
+- `code` : le code, de 1 à 100 caractères ; absent ou `null`, l'utilisateur renonce et la
+  synchronisation échoue aussitôt (`The code asked by the bank was not given`).
+
+`hidden` vaut `true` quand la saisie doit être masquée. Erreurs : `400` (`bank_code_invalid`),
+`403` pour un membre en lecture seule, `404` (`bank_question_not_found` : question inconnue,
+d'un autre utilisateur, déjà répondue ou expirée). Le code est transmis à woob et n'est ni
+enregistré en base, ni journalisé.
 
 ### `GET /bank/sync` — flux SSE { #bank-sync }
 
@@ -644,6 +665,8 @@ pseudo-terminal (`proc_open` de PHP) et ses messages sont relayés en
 `data: Bank message <compte>: <message>` pendant qu'il attend la validation dans
 l'application de la banque. Sans ce paramètre, une banque qui exige une authentification
 forte échoue avec `…interactive mode to perform a two-factor authentication`.
+`?questions=true`, avec `interactive=true`, indique que le client sait répondre à une banque
+qui demande un **code** (SMS, e-mail, boîtier) : voir [`POST /bank/question`](#bank-question).
 
 Les opérations à venir sont facultatives : si leur appel à woob échoue (hors
 authentification forte), l'historique est quand même synchronisé, l'échec est envoyé en

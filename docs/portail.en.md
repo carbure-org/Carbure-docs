@@ -569,7 +569,11 @@ synchronization, for up to 10 minutes. If it is not given in time
 cancelled`), the account also switches to **Strong authentication needed**, without
 a retry: woob already waited for it.
 
-Authentications that ask you to **type a code** (SMS) are not supported yet.
+If the bank asks you to **type a code** instead (SMS, e-mail, card reader), its question is
+shown with a field during the interactive synchronization, or while the accounts of a new
+bank are listed: type the code, then **Send the code**. The synchronization waits for it for
+5 minutes; **Cancel** stops it at once. The code is given to the bank and never stored.
+The mobile apps do not offer this field yet.
 
 ## AI agent { #agent-ia }
 

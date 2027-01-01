@@ -582,7 +582,11 @@ synchronisation planifiée, jusqu'à 10 minutes. Si elle n'est pas faite à temp
 cancelled`), le compte passe aussi en **Authentification forte requise**, sans nouvelle
 tentative : woob l'a déjà attendue.
 
-Les authentifications qui demandent de **saisir un code** (SMS) ne sont pas encore gérées.
+Si la banque demande plutôt de **saisir un code** (SMS, e-mail, boîtier), sa question s'affiche
+avec un champ pendant la synchronisation interactive ou la liste des comptes d'une nouvelle
+banque : saisissez le code puis **Valider le code**. La synchronisation l'attend 5 minutes ;
+**Annuler** l'arrête aussitôt. Le code est transmis à la banque et n'est jamais enregistré.
+Les apps mobiles ne permettent pas encore cette saisie.
 
 ## Agent IA
 
