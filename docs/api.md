@@ -99,7 +99,7 @@ premier plan ; ensuite, l'en-tête de chaque réponse suffit (voir ci-dessous).
 
 | Type | Incrémenté par |
 |---|---|
-| `transactions` | synchronisation (transaction nouvelle ou modifiée, catégorie trouvée), `POST /transaction/import`, `POST /transaction`, `PUT /transaction`, `PUT /transaction/category`, `PUT /transaction/categories`, `PUT /transaction/comment`, `PUT /transaction/date`, `PUT /transaction/pointed`, `PUT /transaction/split`, `PUT /transaction/tags`, `DELETE /tag`, `DELETE /transaction`, règles appliquées à l'historique, `DELETE /category` |
+| `transactions` | synchronisation (transaction nouvelle ou modifiée, catégorie trouvée), `POST /transaction/import`, `POST /transaction`, `PUT /transaction`, `PUT /transaction/category`, `PUT /transaction/categories`, `PUT /transaction/comment`, `PUT /transaction/date`, `PUT /transaction/pointed`, `PUT /transaction/split`, `PUT /transaction/tags`, `POST`/`PUT`/`DELETE /recurring`, `DELETE /tag`, `DELETE /transaction`, règles appliquées à l'historique, `DELETE /category` |
 | `accounts` | synchronisation (compte en erreur, réparé ou autre erreur), `POST`/`PUT`/`DELETE /bank`, `/bank/backend` |
 | `categories` | `POST`/`PUT`/`DELETE /category`, `/category/keyword`, `PUT /category/keyword/settings`, `POST`/`PUT`/`DELETE /rule`, `PUT /rule/order` |
 | `budgets` | `POST /budget`, `POST /budget/copy`, `DELETE /category` |
@@ -734,11 +734,47 @@ mois précédent). Un paiement par carte doit en plus garder le même montant à
 Réponse, triée par jour : `[{"label", "category", "amount" (dernier montant), "average",
 "variable" (montant changeant de plus de 10 %), "day" (jour habituel), "months" (nombre de
 mois où elle apparaît), "last" (date de la dernière), "ids" (ses transactions du mois),
-"date" (date de sa première transaction du mois, `null` si aucune), "status"}]`. `status` vaut `received`, ou `expected` si elle n'est pas encore dans le mois.
+"date" (date de sa première transaction du mois, `null` si aucune), "status", "id", "frequency", "source"}]`. `status` vaut `received`, ou `expected` si elle n'est pas encore dans le mois.
+`source` vaut `detected` (détection, `id` `null`) ou `saved` : une série enregistrée
+(`GET /recurring`) suit sa propre fréquence, elle est renvoyée les mois où elle est reçue ou
+attendue ; `last` est `null` si aucune transaction n'a été vue. Une série ignorée n'est pas renvoyée.
 
 ```bash
 curl "https://exemple.fr/api/transaction/recurring?month=10&year=2026" -H "Authorization: Bearer $TOKEN"
 ```
+
+### `GET /recurring`
+
+Transactions récurrentes enregistrées et suggestions de la détection : `{"ready", "series",
+"suggestions"}`. `ready` vaut `false` tant que la migration `2027-01-01_recurring_series` n'est
+pas appliquée. `series` : `[{"id", "label", "pattern", "match", "direction", "category",
+"frequency", "start_date", "end_date", "amount", "status", "last" ({"date", "amount"} de la
+dernière transaction, ou null), "next" (prochaine échéance, ou null), "late" (échéance passée
+depuis plus de 5 jours sans transaction, ou null)}]`. `suggestions` a le format de
+`GET /transaction/recurring`.
+
+### `POST /recurring`, `PUT /recurring`, `DELETE /recurring`
+
+Enregistre, modifie (`id` requis, tous les champs remplacés) ou supprime (`id` seul) une série.
+`POST` et `PUT` renvoient la série.
+
+| Paramètre | Requis | Description |
+|---|---|---|
+| `label` | oui | Nom affiché (1 à 100 caractères) |
+| `pattern` | oui | Libellé d'une transaction de la série, ou texte cherché (300 caractères au plus) |
+| `match` | non | `label` (même libellé sans ses chiffres, par défaut) ou `contains` (le libellé contient `pattern`) |
+| `direction` | oui | `debit` ou `credit` |
+| `start_date` | oui | Première échéance (`YYYY-MM-DD`) : donne le jour et les mois des suivantes |
+| `frequency` | non | `monthly` (par défaut), `quarterly`, `half_yearly`, `yearly` ou `once` |
+| `end_date` | non | Plus rien n'est attendu après elle |
+| `amount` | non | Montant attendu, sans signe (vide : variable) |
+| `category` | non | Catégorie affichée tant que rien n'est reçu |
+| `status` | non | `confirmed` (par défaut) ou `ignored` |
+
+Erreurs : `400` `recurring_label_invalid`, `recurring_pattern_invalid`,
+`recurring_option_invalid`, `recurring_date_invalid`, `recurring_period_invalid`,
+`recurring_amount_invalid`, `recurring_category_invalid`, `404` `recurring_not_found`, `409`
+`migration_pending`.
 
 ### `GET /transaction/search`
 
@@ -1497,7 +1533,7 @@ Le portail fabrique le ZIP d'un export et lit celui d'un import : l'API n'échan
 JSON. Données (dans l'ordre de leurs dépendances) : `categories`, `rules`, `category_rules`,
 `rule_conditions`, `budgets`,
 `insights`, `insight_alerts`, `balance_alerts`, `transactions`, `deleted_transactions`, `tags`,
-`transaction_tags`. Le propriétaire d'une transaction (`user`), l'auteur d'une suppression
+`transaction_tags`, `recurring_series`. Le propriétaire d'une transaction (`user`), l'auteur d'une suppression
 et l'utilisateur d'une alerte d'insight ou de solde (`user_id`) sont écrits par leur identifiant de
 connexion. `insight_alerts` (`user_id`, `insight_id`, `direction`, `threshold`,
 `notified_month`) n'est proposé qu'une fois la migration `2026-11-03_insight_alert`

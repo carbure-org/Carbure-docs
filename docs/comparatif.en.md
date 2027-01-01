@@ -61,7 +61,7 @@ advanced analysis and the import of almost every file format (ezBookkeeping).
 | Checking off transactions | ✅ | ✅ reconciliation | ✅ reconciliation | ➖ | ⚠️ balance reconciliation | ⚠️ reconciliation statements |
 | Charts and trends | ✅ trends, comparisons, monthly flow with its transactions | ✅ reports | ✅ custom reports | ✅ | ✅ cash flow, net worth | ✅ many charts, period comparisons |
 | Custom indicators | ✅ SQL insights | ➖ | ⚠️ custom reports | ➖ | ⚠️ automatic insights | ✅ insights explorer |
-| Recurring transactions, bills | ⚠️ detected automatically, expected this month; no schedule | ✅ | ✅ schedules | ✅ | ✅ detected automatically, bills | ✅ scheduled transactions |
+| Recurring transactions, bills | ✅ detected automatically, schedule | ✅ | ✅ schedules | ✅ | ✅ detected automatically, bills | ✅ scheduled transactions |
 | Savings goals | ➖ | ✅ piggy banks | ✅ goal templates | ➖ | ✅ | ➖ |
 
 ## Household and devices { #foyer-et-appareils }
