@@ -58,7 +58,7 @@ formats de fichiers (ezBookkeeping).
 |---|---|---|---|---|---|---|
 | Budgets mensuels par catégorie | ✅ | ✅ | ✅ enveloppes | ✅ | ✅ | ➖ |
 | Sous-catégories additionnées dans leur parent | ✅ | ➖ catégories à plat, étiquettes | ⚠️ groupes de catégories | ➖ | ✅ | ⚠️ deux niveaux de catégories |
-| Règles de catégorisation automatique | ✅ mots-clés ou conditions (libellé, montant, sens), ordonnées, proposées après un choix manuel | ✅ moteur de règles riche | ✅ | ✅ | ✅ moteur de règles, catégorisation par IA | ⚠️ correspondances à l'import, reconnaissance par IA |
+| Règles de catégorisation automatique | ✅ mots-clés ou conditions (libellé, montant, sens, compte, jour), ordonnées, proposées après un choix manuel | ✅ moteur de règles riche | ✅ | ✅ | ✅ moteur de règles, catégorisation par IA | ⚠️ correspondances à l'import, reconnaissance par IA |
 | Pointage des transactions | ✅ | ✅ rapprochement | ✅ rapprochement | ➖ | ⚠️ rapprochement du solde | ⚠️ relevés de rapprochement |
 | Graphiques et tendances | ✅ tendances, comparaisons, flux du mois avec ses transactions | ✅ rapports | ✅ rapports personnalisés | ✅ | ✅ flux de trésorerie, patrimoine | ✅ nombreux graphiques, comparaisons de périodes |
 | Indicateurs personnalisés | ✅ insights SQL | ➖ | ⚠️ rapports personnalisés | ➖ | ⚠️ insights automatiques | ✅ explorateur d'analyses |

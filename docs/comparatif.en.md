@@ -57,7 +57,7 @@ advanced analysis and the import of almost every file format (ezBookkeeping).
 |---|---|---|---|---|---|---|
 | Monthly budgets per category | ✅ | ✅ | ✅ envelopes | ✅ | ✅ | ➖ |
 | Subcategories added up in their parent | ✅ | ➖ flat categories, tags | ⚠️ category groups | ➖ | ✅ | ⚠️ two levels of categories |
-| Automatic categorization rules | ✅ keywords or conditions (label, amount, direction), ordered, suggested after a manual choice | ✅ rich rule engine | ✅ | ✅ | ✅ rule engine, AI categorization | ⚠️ matching at import, AI recognition |
+| Automatic categorization rules | ✅ keywords or conditions (label, amount, direction, account, day), ordered, suggested after a manual choice | ✅ rich rule engine | ✅ | ✅ | ✅ rule engine, AI categorization | ⚠️ matching at import, AI recognition |
 | Checking off transactions | ✅ | ✅ reconciliation | ✅ reconciliation | ➖ | ⚠️ balance reconciliation | ⚠️ reconciliation statements |
 | Charts and trends | ✅ trends, comparisons, monthly flow with its transactions | ✅ reports | ✅ custom reports | ✅ | ✅ cash flow, net worth | ✅ many charts, period comparisons |
 | Custom indicators | ✅ SQL insights | ➖ | ⚠️ custom reports | ➖ | ⚠️ automatic insights | ✅ insights explorer |

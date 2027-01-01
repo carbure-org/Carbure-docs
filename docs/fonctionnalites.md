@@ -354,10 +354,12 @@ courante est une règle simple, un **mot-clé** : toute transaction dont le libe
 - **Conditions** (10 au plus par règle) : sur le **libellé** (contient, commence par, finit
   par, est égal à, ne contient pas ; texte enregistré en majuscules, comme les libellés, les
   accents comptent), sur le **montant en valeur absolue et au centime près** (=, ≠, <, ≤, >,
-  ≥ : « 10 » reconnaît une dépense de -10,00 € comme un revenu de 10,00 €) et sur le
-  **sens** (débit ou crédit). Pas d'expression régulière.
+  ≥ : « 10 » reconnaît une dépense de -10,00 € comme un revenu de 10,00 €), sur le
+  **sens** (débit ou crédit), sur le **compte** (ce compte, ou tous sauf lui) et sur le
+  **jour du mois** de la date affichée (=, ≠, <, ≤, >, ≥). Pas d'expression régulière.
 - La règle s'applique quand **toutes** ses conditions sont remplies, ou **au moins une**.
-  Exemple : « libellé contient AMAZON, montant > 50, débit » → Équipement.
+  Exemple : « libellé contient AMAZON, montant > 50, débit » → Équipement ; « compte est Compte joint,
+  jour du mois ≤ 5, débit » → Logement.
 - **Affichage** : l'onglet Règles montre l'**arborescence des catégories**, comme l'onglet
   Catégories (dépenses, revenus, hors budget, puis chaque catégorie suivie de ses
   sous-catégories), chacune **repliable** avec son nombre de règles. Les règles d'une
@@ -365,8 +367,8 @@ courante est une règle simple, un **mot-clé** : toute transaction dont le libe
   « + Règle » en ajoute une à la catégorie. La vue **Par priorité** les liste dans l'ordre ;
   le navigateur retient la vue et les catégories repliées.
 - **Ordre des règles** : quand plusieurs règles reconnaissent une transaction, **la première
-  dans l'ordre l'emporte**. L'ordre se change dans la vue Par priorité de l'onglet Règles (flèches monter et
-  descendre, au clavier comme à la souris) ; une nouvelle règle se place à la fin, sauf une règle simple avec
+  dans l'ordre l'emporte**. L'ordre se change dans la vue Par priorité de l'onglet Règles (en glissant la poignée
+  d'une règle, ou par les flèches monter et descendre, utilisables au clavier) ; une nouvelle règle se place à la fin, sauf une règle simple avec
   un montant (mot-clé + montant), placée avant la première règle sans montant. Deux
   règles peuvent ainsi partager un mot-clé : « PAYPAL · 10,00 € » → Spotify, ajoutée après
   « PAYPAL » → Shopping, se place tout de même avant elle. Les règles existantes gardent l'ordre d'avant la version 1.14.0

@@ -348,10 +348,12 @@ keyword receives the category ("CARREFOUR" → Supermarket).
 - **Conditions** (at most 10 per rule): on the **label** (contains, starts with, ends with,
   is equal to, does not contain; text stored in uppercase, like the labels, accents count),
   on the **amount in absolute value and to the cent** (=, ≠, <, ≤, >, ≥: "10" matches an
-  expense of -10.00 as well as an income of 10.00) and on the **direction** (debit or
-  credit). No regular expressions.
+  expense of -10.00 as well as an income of 10.00), on the **direction** (debit or
+  credit), on the **account** (this account, or every other one) and on the **day of the
+  month** of the date shown (=, ≠, <, ≤, >, ≥). No regular expressions.
 - The rule applies when **all** its conditions are met, or **at least one**. Example:
-  "label contains AMAZON, amount > 50, debit" → Equipment.
+  "label contains AMAZON, amount > 50, debit" → Equipment; "account is Joint account, day of
+  the month ≤ 5, debit" → Housing.
 - **Display**: the Rules tab shows the **tree of the categories**, as the Categories tab
   (expenses, income, off-budget, then each category followed by its sub-categories), each
   one **foldable** with its number of rules. The rules of a category are chips there, with
@@ -359,8 +361,8 @@ keyword receives the category ("CARREFOUR" → Supermarket).
   category. The **By priority** view lists them in order; the browser remembers the view
   and the folded categories.
 - **Order of the rules**: when several rules match a transaction, **the first one in the
-  order wins**. The order is changed in the By priority view of the Rules tab (move up and move down arrows, with
-  the keyboard as with the mouse); a new rule goes at the end, except a simple rule with an amount
+  order wins**. The order is changed in the By priority view of the Rules tab (by dragging the handle of a
+  rule, or with the move up and move down arrows, usable with the keyboard); a new rule goes at the end, except a simple rule with an amount
   (keyword + amount), placed before the first rule without an amount. Two rules can
   thus share a keyword: "PAYPAL · 10.00" → Spotify, added after "PAYPAL" → Shopping, still
   goes before it. The existing

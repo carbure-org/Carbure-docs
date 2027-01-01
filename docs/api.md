@@ -1363,8 +1363,12 @@ Une condition est `{"field", "operator", "value"}` :
 | `label` | `contains`, `starts_with`, `ends_with`, `equals`, `not_contains` | Texte de 1 à 60 caractères, enregistré en majuscules ; les accents comptent, comme pour les mots-clés |
 | `amount` | `=`, `<>`, `<`, `<=`, `>`, `>=` | Montant comparé en **valeur absolue** au centime près (`"50"`, `"10,50"`) |
 | `direction` | `=` | `debit` (montant négatif) ou `credit` (montant positif) ; un montant nul n'est ni l'un ni l'autre |
+| `account` | `=`, `<>` | `bankId` du compte (`numero@banque`, voir `GET /bank`) ; une transaction sans compte ne correspond jamais |
+| `day` | `=`, `<>`, `<`, `<=`, `>`, `>=` | Jour du mois, de `1` à `31`, de la date réelle (`rdate`) de la transaction |
 
-Pas d'expression régulière ; 10 conditions au plus par règle. Avant la migration, les
+Pas d'expression régulière ; 10 conditions au plus par règle. Les champs `account` et `day`
+existent depuis la migration `2027-01-01_rule_condition_fields` (`409` `rule_migration`
+avant elle). Avant la migration `2026-11-29_category_rule`, les
 routes de lecture renvoient les règles par mot-clé sous cette forme et les routes
 d'écriture répondent `409` (`rule_migration`).
 
@@ -1383,7 +1387,8 @@ d'autre) se place avant la première règle sans montant. `PUT` prend aussi `id`
 elle est la première à correspondre (`applied` : transactions recatégorisées), avec les
 mêmes limites que `POST /category/keyword/apply`. Erreurs : `400` (`rule_conditions_empty`,
 `rule_conditions_limit`, `rule_condition_field_invalid`, `rule_condition_operator_invalid`,
-`keyword_length`, `rule_amount_invalid`, `rule_direction_invalid`, `rule_match_invalid`),
+`keyword_length`, `rule_amount_invalid`, `rule_direction_invalid`, `rule_account_invalid`,
+`rule_day_invalid`, `rule_match_invalid`),
 `404` (`category_not_found`, `rule_not_found`).
 
 ```bash
